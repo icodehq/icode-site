@@ -461,11 +461,14 @@
       }
     },
     "home": {
-      "alts": {},
+      "alts": {
+        "9ba22ec14de3": "iCode Workbench con las sesiones de una rama de función en la barra lateral, un diff de código en el centro y el inspector Changes a la derecha"
+      },
       "blocks": {
         "00ae30436e25": "¿Nuevo con los agentes en paralelo? Lee <a href=\"/guides/parallel-agents/\">cómo ejecutar varios agentes sin caos de fusiones</a>. ¿Comparas herramientas? Consulta <a href=\"/compare/orca/\">iCode Workbench vs Orca</a>.",
         "04739ca743ee": "Atención, no scraping",
         "0f9a03991a12": "Ejecuta tus agentes en cualquier lugar. Revisa cada cambio.",
+        "0fa98f826c1b": "Las sesiones del worktree en la barra lateral, el diff en revisión en el centro y Changes en el inspector.",
         "17244edadf7e": "Cuatro harnesses de primera clase con informes de actividad nativos",
         "1f0e34ffd42c": "<strong>Orientativa por diseño.</strong> La actividad nunca cambia el estado del proceso, y un reinicio del host la restablece en lugar de mostrar trabajo obsoleto.",
         "28a5e96d2a54": "Cada máquina",
@@ -525,9 +528,13 @@
       }
     },
     "workbench": {
-      "alts": {},
+      "alts": {
+        "72e1f0aefb66": "El inspector Files con un explorador del worktree y Monaco abierto en un módulo de autenticación TypeScript junto al diff; la barra del editor muestra Blame, History, Save y Copy path.",
+        "e36fc5685ea1": "iCode Workbench con hosts, worktrees y sesiones en la barra lateral, un diff de código en el centro y el inspector Changes a la derecha"
+      },
       "blocks": {
         "0a046cdfef2f": "Descarga la última versión",
+        "0b652b54c517": "Abre Files junto al diff y trabaja en el worktree que el agente está editando. Monaco aporta edición, diffs rápidos contra HEAD, blame en línea cuando lo quieras e historial de archivos; el explorador permite crear, renombrar, mover, enviar a la papelera, restaurar y deshacer.",
         "0b8f02ec1be5": "Control de código fuente tiene alcance de worktree; no gestiona stashes, etiquetas, submódulos ni checkouts de ramas arbitrarias.",
         "0c77991f082d": "Ver en GitHub",
         "126808a24492": "Una sesión sin proveedor se ejecuta con la configuración CLI del propio host: su inicio de sesión, sus ajustes y su entorno. Un proveedor es una sobrescritura explícita por sesión con un endpoint de modelo y una clave, gestionada en Ajustes. Un proveedor que se eliminó falla con un mensaje claro, no con un error genérico del host.",
@@ -553,6 +560,8 @@
         "4f17d3d2f83b": "Los detalles de empaquetado y las notas de plataforma están en el <a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">README del repositorio</a>. Para el agente de terminal disponible públicamente, consulta <a href=\"../agent/\">iCode Agent</a>.",
         "5192a62b748d": "iCode no envía notificaciones del sistema operativo. Las sesiones en espera y no leídas aparecen en la lista de Atención de la aplicación y en las filas de sesión.",
         "52d4909750a9": "El inicio de sesión de la máquina, o tu propio endpoint.",
+        "561444de118b": "El mismo checkout, sin cambiar de herramienta.",
+        "569f3d2db5b9": "Files y Monaco en el worktree, con el diff a una pestaña de distancia.",
         "57537e00b444": "Pre-1.0 · Windows x64 · Linux x64 (WSL2/WSLg) · macOS x64 / arm64",
         "5c0b30066a1a": "Harnesses",
         "61fc1c5addec": "Cambios, Archivos e Historial comparten el inspector persistente. Los diffs se abren junto a la terminal; prepara o retira del stage por archivo, carpeta o fragmento; descarta lo que no deba publicarse; luego confirma o enmienda. Fetch, pull, push, publish, merge y las fusiones con conflictos están en la misma superficie.",
@@ -587,6 +596,8 @@
         "d5052793aa48": "<strong>OpenCode.</strong> El plugin de estado TUI gestionado. Trabajando, esperas de permiso y de preguntas, y resultados de turno.",
         "dbeeff85c446": "Revisa donde trabajó el agente.",
         "e29a79fe0c34": "Revisión",
+        "e82d38b67ee5": "Archivos y editor",
+        "ebaba80efb36": "Hosts, worktrees y sesiones a la izquierda; el diff en revisión en el centro; Changes en el inspector.",
         "f5171c931c5c": "Barra lateral",
         "fff8462087ea": "Edita en el mismo checkout."
       },

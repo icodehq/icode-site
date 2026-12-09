@@ -461,11 +461,14 @@
       }
     },
     "home": {
-      "alts": {},
+      "alts": {
+        "9ba22ec14de3": "Die iCode Workbench mit den Sitzungen eines Feature-Branches in der Seitenleiste, einem Quellcode-Diff in der Mitte und dem Changes-Inspector rechts"
+      },
       "blocks": {
         "00ae30436e25": "Neu bei parallelen Agenten? Lies <a href=\"/guides/parallel-agents/\">wie du mehrere Agenten ohne Merge-Chaos betreibst</a>. Vergleichst du Tools? Sieh dir <a href=\"/compare/orca/\">iCode Workbench vs. Orca</a> an.",
         "04739ca743ee": "Aufmerksamkeit statt Screen-Scraping",
         "0f9a03991a12": "Betreibe deine Agenten überall. Überprüfe jede Änderung.",
+        "0fa98f826c1b": "Die Sitzungen des Worktrees in der Seitenleiste, der Diff zur Prüfung in der Mitte und Changes im Inspector.",
         "17244edadf7e": "Vier erstklassige Harnesses mit nativer Aktivitätsmeldung",
         "1f0e34ffd42c": "<strong>Bewusst rein informativ.</strong> Aktivität ändert nie den Prozesszustand, und ein Host-Neustart setzt sie zurück, statt veraltete Arbeit anzuzeigen.",
         "28a5e96d2a54": "Jeder Rechner",
@@ -525,9 +528,13 @@
       }
     },
     "workbench": {
-      "alts": {},
+      "alts": {
+        "72e1f0aefb66": "Der Files-Inspector mit einem Worktree-Explorer und Monaco auf einem TypeScript-Auth-Modul neben dem Diff; in der Editorleiste stehen Blame, History, Save und Copy path.",
+        "e36fc5685ea1": "Die iCode Workbench mit Hosts, Worktrees und Sitzungen in der Seitenleiste, einem Quellcode-Diff in der Mitte und dem Changes-Inspector rechts"
+      },
       "blocks": {
         "0a046cdfef2f": "Die neueste Version herunterladen",
+        "0b652b54c517": "Öffne Files neben dem Diff und arbeite im Worktree, den der Agent gerade bearbeitet. Monaco bietet Bearbeiten, schnelle Diffs gegen HEAD, Inline-Blame bei Bedarf und Dateiverlauf; der Explorer kann erstellen, umbenennen, verschieben, in den Papierkorb legen, wiederherstellen und rückgängig machen.",
         "0b8f02ec1be5": "Die Quellcodeverwaltung ist auf den Worktree beschränkt; sie verwaltet keine Stashes, Tags, Submodule oder beliebige Branch-Checkouts.",
         "0c77991f082d": "Auf GitHub ansehen",
         "126808a24492": "Eine Sitzung ohne Provider läuft mit der CLI-Konfiguration des Hosts: seinem Login, seinen Einstellungen und seiner Umgebung. Ein Provider ist ein ausdrücklicher Override pro Sitzung mit Modell-Endpunkt und Schlüssel, verwaltet in den Einstellungen. Ein Provider, der entfernt wurde, schlägt mit einer klaren Meldung fehl, nicht mit einem allgemeinen Host-Fehler.",
@@ -553,6 +560,8 @@
         "4f17d3d2f83b": "Details zur Paketierung und Hinweise zu Plattformen stehen im <a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">README des Repositories</a>. Den öffentlich verfügbaren Terminal-Agenten findest du unter <a href=\"../agent/\">iCode Agent</a>.",
         "5192a62b748d": "iCode sendet keine Betriebssystem-Benachrichtigungen. Wartende und ungelesene Sitzungen erscheinen in der Aufmerksamkeitsliste der App und in den Sitzungszeilen.",
         "52d4909750a9": "Das Login des Rechners oder dein eigener Endpunkt.",
+        "561444de118b": "Derselbe Checkout, ohne das Werkzeug zu wechseln.",
+        "569f3d2db5b9": "Files und Monaco im Worktree, der Diff nur einen Tab entfernt.",
         "57537e00b444": "Pre-1.0 · Windows x64 · Linux x64 (WSL2/WSLg) · macOS x64 / arm64",
         "5c0b30066a1a": "Harnesses",
         "61fc1c5addec": "Änderungen, Dateien und Verlauf teilen sich den dauerhaften Inspektor. Diffs öffnen sich neben dem Terminal; Dateien, Ordner oder Hunks lassen sich stagen oder unstagen; verwirf, was nicht ausgeliefert werden soll; dann committen oder amendieren. Fetch, Pull, Push, Publish, Merge und konfliktbehaftete Merges befinden sich in derselben Oberfläche.",
@@ -587,6 +596,8 @@
         "d5052793aa48": "<strong>OpenCode.</strong> Das verwaltete TUI-Status-Plugin. Arbeitet, Wartezeiten auf Berechtigungen und Antworten sowie Turn-Ergebnisse.",
         "dbeeff85c446": "Überprüfe dort, wo der Agent gearbeitet hat.",
         "e29a79fe0c34": "Überprüfung",
+        "e82d38b67ee5": "Dateien und Editor",
+        "ebaba80efb36": "Links Hosts, Worktrees und Sitzungen; in der Mitte der Diff zur Prüfung; im Inspector Changes.",
         "f5171c931c5c": "Seitenleiste",
         "fff8462087ea": "Bearbeite im selben Checkout."
       },

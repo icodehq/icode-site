@@ -461,11 +461,14 @@
       }
     },
     "home": {
-      "alts": {},
+      "alts": {
+        "9ba22ec14de3": "O iCode Workbench com as sessões de um branch de feature na barra lateral, um diff de código no centro e o inspetor Changes à direita"
+      },
       "blocks": {
         "00ae30436e25": "É novo em agentes paralelos? Leia <a href=\"/guides/parallel-agents/\">como executar vários agentes sem caos de merge</a>. Comparando ferramentas? Veja <a href=\"/compare/orca/\">iCode Workbench vs Orca</a>.",
         "04739ca743ee": "Atenção, não raspagem de tela",
         "0f9a03991a12": "Execute seus agentes em qualquer lugar. Revise cada mudança.",
+        "0fa98f826c1b": "As sessões do worktree na barra lateral, o diff em revisão no centro e Changes no inspetor.",
         "17244edadf7e": "Quatro harnesses de primeira classe com relato nativo de atividade",
         "1f0e34ffd42c": "<strong>Informativa por design.</strong> A atividade nunca altera o estado do processo, e uma reinicialização do host a redefine em vez de mostrar trabalho obsoleto.",
         "28a5e96d2a54": "Cada máquina",
@@ -525,9 +528,13 @@
       }
     },
     "workbench": {
-      "alts": {},
+      "alts": {
+        "72e1f0aefb66": "O inspetor Files com um explorador do worktree e o Monaco aberto em um módulo de autenticação TypeScript ao lado do diff; a barra do editor mostra Blame, History, Save e Copy path.",
+        "e36fc5685ea1": "O iCode Workbench com hosts, worktrees e sessões na barra lateral, um diff de código no centro e o inspetor Changes à direita"
+      },
       "blocks": {
         "0a046cdfef2f": "Baixe a versão mais recente",
+        "0b652b54c517": "Abra Files ao lado do diff e trabalhe no worktree que o agente está editando. O Monaco oferece edição, diffs rápidos contra HEAD, blame em linha quando quiser e histórico de arquivos; o explorador permite criar, renomear, mover, enviar para a lixeira, restaurar e desfazer.",
         "0b8f02ec1be5": "O Controle de código-fonte é limitado ao worktree; ele não gerencia stashes, tags, submódulos nem checkouts arbitrários de branches.",
         "0c77991f082d": "Ver no GitHub",
         "126808a24492": "Uma sessão sem provedor roda com a configuração da própria CLI do host: login, configurações e ambiente. Um provedor é uma substituição explícita por sessão, com endpoint de modelo e chave, gerenciada em Configurações. Um provedor que foi removido falha com uma mensagem clara, não com um erro genérico do host.",
@@ -553,6 +560,8 @@
         "4f17d3d2f83b": "Detalhes de empacotamento e notas de plataforma estão no <a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">README do repositório</a>. Para o agente de terminal disponível publicamente, veja o <a href=\"../agent/\">iCode Agent</a>.",
         "5192a62b748d": "O iCode não envia notificações do sistema operacional. Sessões aguardando e não lidas aparecem na lista de Atenção do aplicativo e nas linhas de sessão.",
         "52d4909750a9": "O login da máquina ou seu próprio endpoint.",
+        "561444de118b": "O mesmo checkout, sem trocar de ferramenta.",
+        "569f3d2db5b9": "Files e Monaco no worktree, com o diff a uma aba de distância.",
         "57537e00b444": "Pre-1.0 · Windows x64 · Linux x64 (WSL2/WSLg) · macOS x64 / arm64",
         "5c0b30066a1a": "Harnesses",
         "61fc1c5addec": "Alterações, Arquivos e Histórico compartilham o inspetor persistente. Diffs abrem ao lado do terminal; faça stage ou unstage por arquivo, pasta ou hunk; descarte o que não deve ser enviado; depois faça commit ou amend. Fetch, pull, push, publish, merge e merges com conflito ficam na mesma superfície.",
@@ -587,6 +596,8 @@
         "d5052793aa48": "<strong>OpenCode.</strong> O plugin de status de TUI gerenciado. Trabalhando, esperas por permissão e por resposta e resultados de turno.",
         "dbeeff85c446": "Revise onde o agente trabalhou.",
         "e29a79fe0c34": "Revisão",
+        "e82d38b67ee5": "Arquivos e editor",
+        "ebaba80efb36": "Hosts, worktrees e sessões à esquerda; o diff em revisão no centro; Changes no inspetor.",
         "f5171c931c5c": "Barra lateral",
         "fff8462087ea": "Edite no mesmo checkout."
       },

@@ -33,6 +33,15 @@
         <a class="button" href="https://github.com/icodehq/icode-workbench" rel="noopener">View on GitHub</a>
       </div>
       <p class="hero-note">Pre-1.0 · Windows x64 · Linux x64 (WSL2/WSLg) · macOS x64 / arm64</p>
+
+      <figure class="product-shot hero-shot">
+        <picture>
+          <source type="image/avif" srcset="/assets/workbench/shell-640.avif 640w, /assets/workbench/shell-1280.avif 1280w, /assets/workbench/shell-1600.avif 1600w" sizes="(max-width: 808px) calc(100vw - 3rem), 712px" />
+          <source type="image/webp" srcset="/assets/workbench/shell-640.webp 640w, /assets/workbench/shell-1280.webp 1280w, /assets/workbench/shell-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 3rem), 712px" />
+          <img src="../assets/workbench/shell.png" width="1600" height="1000" fetchpriority="high" decoding="async" alt="The iCode Workbench with hosts, worktrees, and sessions in the sidebar, a source diff in the center, and the Changes inspector on the right" />
+        </picture>
+        <figcaption>Hosts, worktrees, and sessions on the left; the diff under review in the center; Changes in the inspector.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -182,6 +191,23 @@
         deleted, stops running ones first, and keeps the branch unless deletion
         is requested.
       </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-wide">
+      <p class="eyebrow">Files and editor</p>
+      <h2>The same checkout, without swapping tools.</h2>
+      <p class="lede container-lede">
+        Open Files beside the diff and work in the worktree the agent is
+        editing. Monaco adds editing, quick diffs against HEAD, inline blame
+        when you want it, and file history; the explorer can create, rename,
+        move, trash, restore, and undo.
+      </p>
+      <figure class="product-shot">
+        <img src="../assets/workbench/files-editor.png" width="1600" height="1000" loading="lazy" decoding="async" alt="The Files inspector with a worktree explorer, and Monaco open on a TypeScript auth module beside the diff; Blame, History, Save, and Copy path are in the editor toolbar." />
+        <figcaption>Files and Monaco in the worktree, with the diff one tab away.</figcaption>
+      </figure>
     </div>
   </section>
 

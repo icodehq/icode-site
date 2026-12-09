@@ -1648,11 +1648,14 @@
       }
     },
     "home": {
-      "alts": {},
+      "alts": {
+        "9ba22ec14de3": "The iCode Workbench with a feature branch's sessions in the sidebar, a source diff in the center, and the Changes inspector on the right"
+      },
       "blocks": {
         "00ae30436e25": "New to parallel agents? Read <a href=\"/guides/parallel-agents/\">how to run multiple agents without merge chaos</a>. Comparing tools? See <a href=\"/compare/orca/\">iCode Workbench vs Orca</a>.",
         "04739ca743ee": "Attention, not scraping",
         "0f9a03991a12": "Run your agents anywhere. Review every change.",
+        "0fa98f826c1b": "A worktree's sessions in the sidebar, the diff under review in the center, and Changes in the inspector.",
         "17244edadf7e": "Four first-class harnesses with native activity reporting",
         "1f0e34ffd42c": "<strong>Advisory by design.</strong> Activity never changes process state, and a host restart resets it instead of showing stale work.",
         "28a5e96d2a54": "Every machine",
@@ -1778,9 +1781,13 @@
       }
     },
     "workbench": {
-      "alts": {},
+      "alts": {
+        "72e1f0aefb66": "The Files inspector with a worktree explorer, and Monaco open on a TypeScript auth module beside the diff; Blame, History, Save, and Copy path are in the editor toolbar.",
+        "e36fc5685ea1": "The iCode Workbench with hosts, worktrees, and sessions in the sidebar, a source diff in the center, and the Changes inspector on the right"
+      },
       "blocks": {
         "0a046cdfef2f": "Download the latest release",
+        "0b652b54c517": "Open Files beside the diff and work in the worktree the agent is editing. Monaco adds editing, quick diffs against HEAD, inline blame when you want it, and file history; the explorer can create, rename, move, trash, restore, and undo.",
         "0b8f02ec1be5": "Source Control is worktree-scoped; it does not manage stashes, tags, submodules, or arbitrary branch checkouts.",
         "0c77991f082d": "View on GitHub",
         "126808a24492": "A session without a provider runs on the host's own CLI configuration: its login, settings, and environment. A provider is an explicit per-session override with a model endpoint and key, managed in Settings. A provider that was removed fails with a clear message, not a generic host error.",
@@ -1806,6 +1813,8 @@
         "4f17d3d2f83b": "Packaging details and platform notes are in the <a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">repository README</a>. For the publicly available terminal agent, see <a href=\"../agent/\">iCode Agent</a>.",
         "5192a62b748d": "iCode does not send OS notifications. Waiting and unread sessions appear in the in-app Attention list and session rows.",
         "52d4909750a9": "The machine's login, or your own endpoint.",
+        "561444de118b": "The same checkout, without swapping tools.",
+        "569f3d2db5b9": "Files and Monaco in the worktree, with the diff one tab away.",
         "57537e00b444": "Pre-1.0 · Windows x64 · Linux x64 (WSL2/WSLg) · macOS x64 / arm64",
         "5c0b30066a1a": "Harnesses",
         "61fc1c5addec": "Changes, Files, and History share the persistent inspector. Diffs open beside the terminal; stage or unstage by file, folder, or hunk; discard what should not ship; then commit or amend. Fetch, pull, push, publish, merge, and conflicted merges are in the same surface.",
@@ -1840,6 +1849,8 @@
         "d5052793aa48": "<strong>OpenCode.</strong> The managed TUI status plugin. Working, permission and question waits, and turn outcomes.",
         "dbeeff85c446": "Review where the agent worked.",
         "e29a79fe0c34": "Review",
+        "e82d38b67ee5": "Files and editor",
+        "ebaba80efb36": "Hosts, worktrees, and sessions on the left; the diff under review in the center; Changes in the inspector.",
         "f5171c931c5c": "Sidebar",
         "fff8462087ea": "Edit in the same checkout."
       },

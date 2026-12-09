@@ -266,6 +266,22 @@ def _og_image() -> str:
     return SITE_ORIGIN + OG_DEFAULT_PATH
 
 
+def hero_preload(route: str) -> str:
+    if route not in ("", "workbench"):
+        return ""
+    srcset = (
+        "/assets/workbench/shell-640.avif 640w, "
+        "/assets/workbench/shell-1280.avif 1280w, "
+        "/assets/workbench/shell-1600.avif 1600w"
+    )
+    return (
+        '<link rel="preload" as="image" type="image/avif" fetchpriority="high" '
+        'href="/assets/workbench/shell-1280.avif" '
+        f'imagesrcset="{srcset}" '
+        'imagesizes="(max-width: 808px) calc(100vw - 3rem), 712px" />'
+    )
+
+
 def social_meta(locale: dict, route: str, meta: dict, ui: dict) -> str:
     page_url = absolute_url(locale, route)
     image = _og_image()
@@ -440,6 +456,7 @@ def json_ld(locale: dict, route: str, meta: dict, ui: dict) -> str:
 
 def head_extra(locale: dict, route: str, meta: dict, ui: dict) -> str:
     parts = [
+        hero_preload(route),
         head_links(locale, route),
         social_meta(locale, route, meta, ui),
         json_ld(locale, route, meta, ui),
@@ -870,9 +887,10 @@ def social_meta_ok() -> list[str]:
                         issues.append(f"{page}: WebPage URL/language mismatch")
 
         if route in ("", "workbench"):
-            # Product screenshots are intentionally absent until the 0.48
-            # workbench UI is captured; no hero source is required.
-            pass
+            if not any("shell-1600.avif" in value for value in meta.srcsets):
+                issues.append(f"{page}: missing AVIF hero srcset")
+            if not any("shell-1280.avif" in value for value in meta.links):
+                issues.append(f"{page}: missing AVIF hero preload")
 
     return issues
 

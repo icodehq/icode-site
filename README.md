@@ -47,8 +47,7 @@ vercel.json             Vercel config (framework: null, output: _site)
 - **The terminal demo is labelled illustrative.** It shows the tool loop; it is
   not a recorded run.
 - **Workbench screenshots are real UI captures.** They show the app, not a mockup.
-  Keep their captions tied to what is visible. The pre-0.48 captures are no
-  longer used on the rewritten product pages; new captures are pending.
+  Keep their captions tied to what is visible. The product pages use 0.48 captures from a demo repository.
 - **Workbench is pre-1.0.** Its source is public under AGPL-3.0-only.
   Unsigned installers are published on GitHub Releases; public pages point to
   the Releases page and the build-from-source path, and state the expected

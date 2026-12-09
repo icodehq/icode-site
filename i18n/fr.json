@@ -461,11 +461,14 @@
       }
     },
     "home": {
-      "alts": {},
+      "alts": {
+        "9ba22ec14de3": "iCode Workbench avec les sessions d’une branche de fonctionnalité dans la barre latérale, un diff de code au centre et l’inspecteur Changes à droite"
+      },
       "blocks": {
         "00ae30436e25": "Nouveau avec les agents en parallèle ? Lisez <a href=\"/guides/parallel-agents/\">comment exécuter plusieurs agents sans chaos de fusion</a>. Vous comparez des outils ? Consultez <a href=\"/compare/orca/\">iCode Workbench vs Orca</a>.",
         "04739ca743ee": "L’attention, pas la lecture du terminal",
         "0f9a03991a12": "Exécutez vos agents n’importe où. Relisez chaque changement.",
+        "0fa98f826c1b": "Les sessions du worktree dans la barre latérale, le diff en cours de relecture au centre et Changes dans l’inspecteur.",
         "17244edadf7e": "Quatre harness de premier ordre dotés d’un rapport d’activité natif",
         "1f0e34ffd42c": "<strong>Indicatif par conception.</strong> L’activité ne modifie jamais l’état du processus, et un redémarrage de l’hôte la réinitialise au lieu d’afficher un travail obsolète.",
         "28a5e96d2a54": "Chaque machine",
@@ -525,9 +528,13 @@
       }
     },
     "workbench": {
-      "alts": {},
+      "alts": {
+        "72e1f0aefb66": "L’inspecteur Files avec l’explorateur du worktree et Monaco ouvert sur un module d’authentification TypeScript à côté du diff ; la barre de l’éditeur affiche Blame, History, Save et Copy path.",
+        "e36fc5685ea1": "iCode Workbench avec les hôtes, worktrees et sessions dans la barre latérale, un diff de code au centre et l’inspecteur Changes à droite"
+      },
       "blocks": {
         "0a046cdfef2f": "Télécharger la dernière version",
+        "0b652b54c517": "Ouvrez Files à côté du diff et travaillez dans le worktree que l’agent modifie. Monaco apporte l’édition, des diffs rapides par rapport à HEAD, le blame en ligne quand vous le souhaitez et l’historique des fichiers ; l’explorateur permet de créer, renommer, déplacer, mettre à la corbeille, restaurer et annuler.",
         "0b8f02ec1be5": "Le Contrôle de code source est limité au worktree ; il ne gère pas les stash, les tags, les sous-modules ni les checkouts de branches arbitraires.",
         "0c77991f082d": "Voir sur GitHub",
         "126808a24492": "Une session sans fournisseur s’exécute avec la configuration CLI propre à l’hôte : son authentification, ses paramètres et son environnement. Un fournisseur est une substitution explicite, propre à la session, avec un endpoint de modèle et une clé, gérée dans les paramètres. Un fournisseur supprimé échoue avec un message clair, et non avec une erreur d’hôte générique.",
@@ -553,6 +560,8 @@
         "4f17d3d2f83b": "Les détails de packaging et les notes par plateforme se trouvent dans le <a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">README du dépôt</a>. Pour l’agent terminal disponible publiquement, voir <a href=\"../agent/\">iCode Agent</a>.",
         "5192a62b748d": "iCode n’envoie pas de notifications système. Les sessions en attente et non lues apparaissent dans la liste Attention de l’application et dans les lignes de session.",
         "52d4909750a9": "L’authentification de la machine, ou votre propre endpoint.",
+        "561444de118b": "Le même checkout, sans changer d’outil.",
+        "569f3d2db5b9": "Files et Monaco dans le worktree, avec le diff à un onglet.",
         "57537e00b444": "Pre-1.0 · Windows x64 · Linux x64 (WSL2/WSLg) · macOS x64 / arm64",
         "5c0b30066a1a": "Harness",
         "61fc1c5addec": "Modifications, Fichiers et Historique partagent l’inspecteur persistant. Les diffs s’ouvrent à côté du terminal ; indexez ou retirez de l’index par fichier, dossier ou hunk ; abandonnez ce qui ne doit pas être livré ; puis committez ou amendez. Le fetch, le pull, le push, la publication et les fusions, y compris les fusions en conflit, se trouvent dans la même surface.",
@@ -587,6 +596,8 @@
         "d5052793aa48": "<strong>OpenCode.</strong> Le plugin de statut TUI géré. En cours, attentes d’autorisation et de réponse, et issue des tours.",
         "dbeeff85c446": "Relisez là où l’agent a travaillé.",
         "e29a79fe0c34": "Révision",
+        "e82d38b67ee5": "Fichiers et éditeur",
+        "ebaba80efb36": "Hôtes, worktrees et sessions à gauche ; le diff en cours de relecture au centre ; Changes dans l’inspecteur.",
         "f5171c931c5c": "Barre latérale",
         "fff8462087ea": "Modifiez dans le même checkout."
       },
