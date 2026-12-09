@@ -467,7 +467,6 @@
       "blocks": {
         "00ae30436e25": "Nouveau avec les agents en parallèle ? Lisez <a href=\"/guides/parallel-agents/\">comment exécuter plusieurs agents sans chaos de fusion</a>. Vous comparez des outils ? Consultez <a href=\"/compare/orca/\">iCode Workbench vs Orca</a>.",
         "04739ca743ee": "L’attention, pas la lecture du terminal",
-        "0f9a03991a12": "Exécutez vos agents n’importe où. Relisez chaque changement.",
         "0fa98f826c1b": "Les sessions du worktree dans la barre latérale, le diff en cours de relecture au centre et Changes dans l’inspecteur.",
         "17244edadf7e": "Quatre harness de premier ordre dotés d’un rapport d’activité natif",
         "1f0e34ffd42c": "<strong>Indicatif par conception.</strong> L’activité ne modifie jamais l’état du processus, et un redémarrage de l’hôte la réinitialise au lieu d’afficher un travail obsolète.",
@@ -520,11 +519,12 @@
         "f2eafd6de36e": "Application de bureau et client web auto-hébergé",
         "f5613dba7e7b": "L'environnement de développement d'agents open source",
         "f7574d138f5e": "Chaque worktree géré a sa propre branche et son propre checkout. Les sessions, fichiers et diffs sont limités au worktree que vous avez ouvert, et la suppression d’un worktree affiche un aperçu des fichiers modifiés et des commits non fusionnés avant toute suppression.",
+        "f8f7124c9462": "Pilotez une flotte d’agents. Un seul atelier. Gardez le jugement.",
         "fa5e4cd05e6f": "<strong>Une ligne par session.</strong> Un point d’état coloré et l’activité de l’agent, avec une mise en évidence des éléments non lus."
       },
       "meta": {
         "description": "iCode Workbench est l’environnement de développement d’agents open source pour Claude Code, Codex, OpenCode et Pi. Hôtes locaux, WSL et distants dans un seul workbench, avec vrais terminaux, worktrees Git et revue sur place.",
-        "title": "iCode — exécutez vos agents partout. Gardez le jugement."
+        "title": "iCode — pilotez une flotte d’agents. Gardez le jugement."
       }
     },
     "workbench": {
@@ -554,7 +554,6 @@
         "3d2302a44e93": "Quatre agents de premier ordre.",
         "40d4170e94d3": "Le statut vient de l’agent, pas de l’écran.",
         "43165c8de740": "Un seul environnement, du premier prompt au changement relu.",
-        "463516b160db": "Un workbench pour chaque agent, chaque machine.",
         "4a215bf99f6d": "<strong>Compiler depuis les sources.</strong> Prérequis : Node 24.x (le dépôt épingle la version 24.15.0), Corepack avec pnpm 11.16.0, Go 1.26, Git et au moins un harness dans le <code>PATH</code>. Linux nécessite aussi <code>build-essential</code> et <code>python3</code> ; macOS nécessite les Xcode Command Line Tools.",
         "4cd09b21b568": "Les lignes de session portent un point d’état coloré et une seule ligne de statut : <strong>En cours · outil</strong>, <strong>Vous attend</strong>, <strong>Autorisation requise</strong>, <strong>Réponse attendue</strong>, <strong>Terminée</strong>, <strong>Terminée avec erreurs</strong>, <strong>Arrêtée</strong> (avec un vrai code de sortie) ou <strong>Échouée</strong>. L’activité non lue est mise en évidence.",
         "4f17d3d2f83b": "Les détails de packaging et les notes par plateforme se trouvent dans le <a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">README du dépôt</a>. Pour l’agent terminal disponible publiquement, voir <a href=\"../agent/\">iCode Agent</a>.",
@@ -598,12 +597,13 @@
         "e29a79fe0c34": "Révision",
         "e82d38b67ee5": "Fichiers et éditeur",
         "ebaba80efb36": "Hôtes, worktrees et sessions à gauche ; le diff en cours de relecture au centre ; Changes dans l’inspecteur.",
+        "ec5f9d4b6940": "Une salle de contrôle pour une flotte d’agents CLI.",
         "f5171c931c5c": "Barre latérale",
         "fff8462087ea": "Modifiez dans le même checkout."
       },
       "meta": {
         "description": "iCode Workbench est l’environnement de développement d’agents open source pour Claude Code, Codex, OpenCode et Pi. Hôtes locaux, WSL et distants dans un workbench, avec worktrees, vrais terminaux et revue sur place.",
-        "title": "iCode Workbench — vos agents partout. Gardez le jugement."
+        "title": "iCode Workbench — pilotez une flotte d’agents. Gardez le jugement."
       }
     }
   },

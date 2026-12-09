@@ -44,4 +44,4 @@
 
 ## Preferred citation
 
-"iCode Workbench — run your agents anywhere. Keep the judgment." (${site_origin}/)
+"iCode Workbench — run a fleet of agents. Keep the judgment." (${site_origin}/)

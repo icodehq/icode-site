@@ -467,7 +467,6 @@
       "blocks": {
         "00ae30436e25": "¿Nuevo con los agentes en paralelo? Lee <a href=\"/guides/parallel-agents/\">cómo ejecutar varios agentes sin caos de fusiones</a>. ¿Comparas herramientas? Consulta <a href=\"/compare/orca/\">iCode Workbench vs Orca</a>.",
         "04739ca743ee": "Atención, no scraping",
-        "0f9a03991a12": "Ejecuta tus agentes en cualquier lugar. Revisa cada cambio.",
         "0fa98f826c1b": "Las sesiones del worktree en la barra lateral, el diff en revisión en el centro y Changes en el inspector.",
         "17244edadf7e": "Cuatro harnesses de primera clase con informes de actividad nativos",
         "1f0e34ffd42c": "<strong>Orientativa por diseño.</strong> La actividad nunca cambia el estado del proceso, y un reinicio del host la restablece en lugar de mostrar trabajo obsoleto.",
@@ -520,11 +519,12 @@
         "f2eafd6de36e": "Aplicación de escritorio y cliente web autoalojado",
         "f5613dba7e7b": "El entorno de desarrollo de agentes de código abierto",
         "f7574d138f5e": "Cada worktree gestionado tiene su propia rama y checkout. Las sesiones, los archivos y los diffs se limitan al worktree que abriste, y al eliminar un worktree se muestra una vista previa de los archivos sin confirmar y los commits sin fusionar antes de borrar nada.",
+        "f8f7124c9462": "Ejecuta una flota de agentes. Un solo banco de trabajo. Conserva el criterio.",
         "fa5e4cd05e6f": "<strong>Una línea por sesión.</strong> Un punto de estado de color y la actividad del agente, con énfasis en lo no leído."
       },
       "meta": {
         "description": "iCode Workbench es el entorno de desarrollo de agentes de código abierto para Claude Code, Codex, OpenCode y Pi. Hosts locales, WSL y remotos en un solo workbench, con terminales reales, worktrees de Git y revisión en el mismo checkout.",
-        "title": "iCode — ejecuta tus agentes en cualquier lugar. Conserva el criterio."
+        "title": "iCode — ejecuta una flota de agentes. Conserva el criterio."
       }
     },
     "workbench": {
@@ -554,7 +554,6 @@
         "3d2302a44e93": "Cuatro agentes de primera clase.",
         "40d4170e94d3": "El estado viene del agente, no de la pantalla.",
         "43165c8de740": "Un entorno, desde el primer prompt hasta el cambio revisado.",
-        "463516b160db": "Un workbench para cada agente y cada máquina.",
         "4a215bf99f6d": "<strong>Compila desde el código fuente.</strong> Requisitos: Node 24.x (el repositorio fija 24.15.0), Corepack con pnpm 11.16.0, Go 1.26, Git y al menos un harness en el <code>PATH</code>. Linux también necesita <code>build-essential</code> y <code>python3</code>; macOS necesita Xcode Command Line Tools.",
         "4cd09b21b568": "Las filas de sesión llevan un punto de estado de color y una línea de estado: <strong>Trabajando · herramienta</strong>, <strong>Te necesita</strong>, <strong>Necesita permiso</strong>, <strong>Necesita una respuesta</strong>, <strong>Terminada</strong>, <strong>Terminada con errores</strong>, <strong>Detenida</strong> (con un código de salida real) o <strong>Fallida</strong>. La actividad no leída se destaca.",
         "4f17d3d2f83b": "Los detalles de empaquetado y las notas de plataforma están en el <a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">README del repositorio</a>. Para el agente de terminal disponible públicamente, consulta <a href=\"../agent/\">iCode Agent</a>.",
@@ -598,12 +597,13 @@
         "e29a79fe0c34": "Revisión",
         "e82d38b67ee5": "Archivos y editor",
         "ebaba80efb36": "Hosts, worktrees y sesiones a la izquierda; el diff en revisión en el centro; Changes en el inspector.",
+        "ec5f9d4b6940": "Una sala de control para una flota de agentes CLI.",
         "f5171c931c5c": "Barra lateral",
         "fff8462087ea": "Edita en el mismo checkout."
       },
       "meta": {
         "description": "iCode Workbench es el entorno de desarrollo de agentes de código abierto para Claude Code, Codex, OpenCode y Pi. Hosts locales, WSL y remotos en un solo workbench, con worktrees, terminales reales y revisión en el mismo checkout.",
-        "title": "iCode Workbench — ejecuta tus agentes en cualquier lugar. Conserva el criterio."
+        "title": "iCode Workbench — ejecuta una flota de agentes. Conserva el criterio."
       }
     }
   },

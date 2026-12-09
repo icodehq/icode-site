@@ -1654,7 +1654,6 @@
       "blocks": {
         "00ae30436e25": "New to parallel agents? Read <a href=\"/guides/parallel-agents/\">how to run multiple agents without merge chaos</a>. Comparing tools? See <a href=\"/compare/orca/\">iCode Workbench vs Orca</a>.",
         "04739ca743ee": "Attention, not scraping",
-        "0f9a03991a12": "Run your agents anywhere. Review every change.",
         "0fa98f826c1b": "A worktree's sessions in the sidebar, the diff under review in the center, and Changes in the inspector.",
         "17244edadf7e": "Four first-class harnesses with native activity reporting",
         "1f0e34ffd42c": "<strong>Advisory by design.</strong> Activity never changes process state, and a host restart resets it instead of showing stale work.",
@@ -1707,11 +1706,12 @@
         "f2eafd6de36e": "Desktop app and a self-hosted web client",
         "f5613dba7e7b": "The open-source agent development environment",
         "f7574d138f5e": "Each managed worktree has its own branch and checkout. Sessions, files, and diffs are scoped to the worktree you opened, and a worktree removal previews dirty files and unmerged commits before anything is deleted.",
+        "f8f7124c9462": "Run a fleet of agents. One workbench. Keep the judgment.",
         "fa5e4cd05e6f": "<strong>One line per session.</strong> A colored state dot and the agent's activity, with unread emphasis."
       },
       "meta": {
         "description": "iCode Workbench is the open-source agent development environment for Claude Code, Codex, OpenCode, and Pi. Local, WSL, and remote hosts in one workbench, with real terminals, Git worktrees, and review in place.",
-        "title": "iCode — run your agents anywhere. Keep the judgment."
+        "title": "iCode — run a fleet of agents. Keep the judgment."
       }
     },
     "privacy": {
@@ -1807,7 +1807,6 @@
         "3d2302a44e93": "Four first-class agents.",
         "40d4170e94d3": "Status from the agent, not from the screen.",
         "43165c8de740": "One environment, from first prompt to reviewed change.",
-        "463516b160db": "A workbench for every agent, every machine.",
         "4a215bf99f6d": "<strong>Build from source.</strong> Requirements: Node 24.x (the repository pins 24.15.0), Corepack with pnpm 11.16.0, Go 1.26, Git, and at least one harness on <code>PATH</code>. Linux also needs <code>build-essential</code> and <code>python3</code>; macOS needs Xcode Command Line Tools.",
         "4cd09b21b568": "Session rows carry a colored state dot and one status line: <strong>Working · tool</strong>, <strong>Needs you</strong>, <strong>Needs permission</strong>, <strong>Needs an answer</strong>, <strong>Finished</strong>, <strong>Finished with errors</strong>, <strong>Stopped</strong> (with a real exit code), or <strong>Failed</strong>. Unread activity is emphasized.",
         "4f17d3d2f83b": "Packaging details and platform notes are in the <a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">repository README</a>. For the publicly available terminal agent, see <a href=\"../agent/\">iCode Agent</a>.",
@@ -1851,12 +1850,13 @@
         "e29a79fe0c34": "Review",
         "e82d38b67ee5": "Files and editor",
         "ebaba80efb36": "Hosts, worktrees, and sessions on the left; the diff under review in the center; Changes in the inspector.",
+        "ec5f9d4b6940": "A control room for a fleet of CLI agents.",
         "f5171c931c5c": "Sidebar",
         "fff8462087ea": "Edit in the same checkout."
       },
       "meta": {
         "description": "iCode Workbench is the open-source agent development environment for Claude Code, Codex, OpenCode, and Pi. Local, WSL, and remote hosts in one workbench, with worktrees, real terminals, and review in place.",
-        "title": "iCode Workbench — run your agents anywhere. Keep the judgment."
+        "title": "iCode Workbench — run a fleet of agents. Keep the judgment."
       }
     },
     "workbench/agents/claude-code": {

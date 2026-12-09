@@ -467,7 +467,6 @@
       "blocks": {
         "00ae30436e25": "刚开始使用并行智能体？请阅读<a href=\"/guides/parallel-agents/\">如何在没有合并混乱的情况下运行多个智能体</a>。正在比较工具？请查看 <a href=\"/compare/orca/\">iCode Workbench 与 Orca 对比</a>。",
         "04739ca743ee": "靠关注，不靠抓屏",
-        "0f9a03991a12": "在任何地方运行你的智能体。审查每一处更改。",
         "0fa98f826c1b": "侧边栏中工作树的会话、中央正在审查的 diff，以及检查器中的 Changes。",
         "17244edadf7e": "四个原生支持的 harness，可原生报告活动",
         "1f0e34ffd42c": "<strong>设计上仅供参考。</strong>活动信息永远不会改变进程状态，宿主重启会重置它，而不是显示过时的工作状态。",
@@ -520,11 +519,12 @@
         "f2eafd6de36e": "桌面应用与自托管 Web 客户端",
         "f5613dba7e7b": "开源智能体开发环境",
         "f7574d138f5e": "每个托管工作树都有自己的分支和检出。会话、文件和 diff 都以你打开的工作树为范围，移除工作树时会先预览未提交的文件和未合并的提交，然后再删除任何内容。",
+        "f8f7124c9462": "运行一支智能体舰队。一个工作台。保留判断权。",
         "fa5e4cd05e6f": "<strong>每个会话一行。</strong>一个彩色状态点和智能体的活动，并强调未读内容。"
       },
       "meta": {
         "description": "iCode Workbench 是面向 Claude Code、Codex、OpenCode 和 Pi 的开源智能体开发环境。本地、WSL 和远程宿主汇聚于一个工作台，配备真实终端、Git 工作树和就地审查。",
-        "title": "iCode — 在任何地方运行你的智能体。保留判断权。"
+        "title": "iCode — 运行一支智能体舰队，保留判断权。"
       }
     },
     "workbench": {
@@ -554,7 +554,6 @@
         "3d2302a44e93": "四个原生支持的智能体。",
         "40d4170e94d3": "状态来自智能体，而不是来自屏幕。",
         "43165c8de740": "一个环境，从第一条提示词到经过审核的改动。",
-        "463516b160db": "为每个智能体、每台机器打造的工作台。",
         "4a215bf99f6d": "<strong>从源码构建。</strong>要求：Node 24.x（仓库固定为 24.15.0）、带 pnpm 11.16.0 的 Corepack、Go 1.26、Git，以及 <code>PATH</code> 中至少一个 harness。Linux 还需要 <code>build-essential</code> 和 <code>python3</code>；macOS 需要 Xcode Command Line Tools。",
         "4cd09b21b568": "会话行带有一个彩色状态点和一行状态信息：<strong>工作中 · 工具</strong>、<strong>需要你</strong>、<strong>需要权限</strong>、<strong>需要回答</strong>、<strong>已完成</strong>、<strong>已完成但有错误</strong>、<strong>已停止</strong>（带真实退出代码）或<strong>失败</strong>。未读活动会突出显示。",
         "4f17d3d2f83b": "打包细节和平台说明见<a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">仓库 README</a>。公开可用的终端智能体请参见 <a href=\"../agent/\">iCode Agent</a>。",
@@ -598,12 +597,13 @@
         "e29a79fe0c34": "审核",
         "e82d38b67ee5": "文件与编辑器",
         "ebaba80efb36": "左侧是主机、工作树和会话；中央是正在审查的 diff；检查器中是 Changes。",
+        "ec5f9d4b6940": "CLI 智能体舰队的控制室。",
         "f5171c931c5c": "侧边栏",
         "fff8462087ea": "在同一个检出中编辑。"
       },
       "meta": {
         "description": "iCode Workbench 是面向 Claude Code、Codex、OpenCode 和 Pi 的开源智能体开发环境。本地、WSL 和远程宿主汇聚于一个工作台，配备工作树、真实终端和就地审查。",
-        "title": "iCode Workbench — 在任何地方运行你的智能体。保留判断权。"
+        "title": "iCode Workbench — 运行一支智能体舰队，保留判断权。"
       }
     }
   },
