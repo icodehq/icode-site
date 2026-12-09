@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>How to run Claude Code in parallel — iCode Workbench</title>
-  <meta name="description" content="A step-by-step guide to running multiple Claude Code sessions in parallel without file collisions: worktrees, task scoping, queueing, and review." />
+  <meta name="description" content="A step-by-step guide to running multiple Claude Code sessions in parallel without file collisions: worktrees, task scoping, monitoring, and review." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../assets/styles.css" />
@@ -149,19 +149,19 @@ claude --worktree feature-billing</pre></div>
         them. The important part is not the UI; it is that you can see:
       </p>
       <ul class="feature-list">
-        <li>which task is running, queued, or waiting for you;</li>
+        <li>which session is running, waiting for you, or finished;</li>
         <li>which checkout each session owns;</li>
         <li>which session has finished but not been reviewed.</li>
       </ul>
       <p>
         With two sessions, a pair of terminals can work. With three or more, use
-        a queue: a list with explicit states, a slot limit, and a review
-        decision. The queue is what keeps “running” from being confused with
-        “done.”
+        a workbench that keeps each session scoped to its worktree and shows
+        harness-reported activity, so “running” is not confused with “waiting
+        for you,” and a finished turn is not confused with a reviewed change.
       </p>
       <p>
-        For the queue model, read
-        <a href="/guides/queue-coding-agent-tasks/">how to queue coding agent tasks</a>.
+        For the parallel setup, read
+        <a href="/guides/parallel-agents/">how to run multiple coding agents in parallel</a>.
       </p>
     </div>
   </section>
@@ -262,17 +262,17 @@ git merge --ff-only feature-auth</pre></div>
         Two sessions in two terminals can work. The setup starts to break when:
       </p>
       <ul class="feature-list">
-        <li>you have more tasks than terminals and track states in your head;</li>
+        <li>you have more sessions than terminals and track states in your head;</li>
         <li>a session is waiting while another is running and you miss the waiting one;</li>
-        <li>review becomes the bottleneck and you need a visible queue of unreviewed diffs;</li>
-        <li>you want the task state to survive an app restart.</li>
+        <li>review becomes the bottleneck and the unreviewed diffs are scattered across terminals;</li>
+        <li>you want the session to survive an app restart.</li>
       </ul>
       <p>
         A workbench is not a different workflow; it makes the workflow the
-        default: worktrees, explicit task states, a bounded queue, and review in
-        the session checkout. If the two-session setup is working, keep it. If
-        you are losing track, move the queue into a tool before you add a third
-        session.
+        default: worktrees, sessions scoped to their checkout, harness-reported
+        activity, and review in that checkout. If the two-session setup is
+        working, keep it. If you are losing track, move the work into a
+        workbench before you add a third session.
       </p>
     </div>
   </section>

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The review gate: reviewing agent code before merge — iCode</title>
-  <meta name="description" content="A green task is not a reviewed task. What to check in an agent's diff, how to leave line notes, and why review must be separate from process exit." />
+  <meta name="description" content="A green task is not a reviewed task. What to check in an agent's diff, how to verify it yourself, and why review must be separate from process exit." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../assets/styles.css" />
@@ -220,20 +220,16 @@
     <div class="container">
       <h2>How Workbench supports the gate</h2>
       <p>
-        Workbench puts the review where the work happened. Files, Search, and
-        Source Control share the session checkout, and the diff is against the
-        task's baseline. A reviewer can leave line notes, stage changes, inspect
-        inline diffs, and commit, amend, push, cherry-pick, revert, or reset.
+        Workbench puts the review where the work happened. Changes, Files, and
+        History share the worktree checkout, and the diff is read beside the
+        terminal that produced it. A reviewer can stage or unstage by file,
+        folder, or hunk, discard what should not ship, and commit or amend as
+        their own action.
       </p>
       <p>
-        The review decision is separate from process exit. Accepting records the
-        judgment; it does not merge, push, or delete anything. A retry is a new
-        attempt, and a completed task can still be rejected.
-      </p>
-      <p>
-        Mira can read the real queue and record a non-binding review
-        recommendation, but she cannot decide a review, approve a proposal, merge,
-        push, or edit project code. The judgment stays with the person.
+        The review decision is separate from process exit. A finished session is
+        not an accepted change; committing and pushing are still actions a person
+        takes. Workbench never commits, merges, or pushes on your behalf.
       </p>
       <p>
         That division is the point. A tool can make the diff easier to read and
@@ -262,7 +258,7 @@
       <div class="actions">
         <a class="button button-primary" href="/workbench/">Explore iCode Workbench</a>
         <a class="button" href="/guides/parallel-agents/">Run a fleet in parallel</a>
-        <a class="button" href="/blog/agent-task-queue/">Read the queue essay</a>
+        <a class="button" href="/blog/context-management/">Read the context essay</a>
         <a class="button" href="/compare/orca/">Compare with Orca</a>
         <a class="button" href="/get-started/">Get started</a>
       </div>

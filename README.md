@@ -47,15 +47,17 @@ vercel.json             Vercel config (framework: null, output: _site)
 - **The terminal demo is labelled illustrative.** It shows the tool loop; it is
   not a recorded run.
 - **Workbench screenshots are real UI captures.** They show the app, not a mockup.
-  Keep their captions tied to what is visible.
+  Keep their captions tied to what is visible. The pre-0.48 captures are no
+  longer used on the rewritten product pages; new captures are pending.
 - **Workbench is pre-1.0.** Its source is public under AGPL-3.0-only.
   Unsigned installers are published on GitHub Releases; public pages point to
   the Releases page and the build-from-source path, and state the expected
   Windows SmartScreen and macOS Gatekeeper warnings.
 - Claims about context mechanics are backed by `evidence/context-management.md`,
   which cites the exact source files.
-- Harness counts (44 launchable, 21 managed hooks, 3 native) are backed by
-  `evidence/harness-catalog.md`, which cites the catalog and hook registry.
+- Harness support and activity sources (four first-class harnesses, each with
+  its documented activity channel) are backed by `evidence/harness-catalog.md`,
+  which cites the catalog and activity packages.
 - Product limits are stated in `public/workbench/` and in the Agent FAQ rather
   than hidden.
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>iCode — run a fleet of agents. Keep the judgment.</title>
-  <meta name="description" content="iCode Workbench runs Claude Code, Codex, OpenCode, and 40+ CLI agents in parallel, each in its own Git worktree. Review every change and keep the judgment." />
+  <title>iCode — run your agents anywhere. Keep the judgment.</title>
+  <meta name="description" content="iCode Workbench is the open-source agent development environment for Claude Code, Codex, OpenCode, and Pi. Local, WSL, and remote hosts in one workbench, with real terminals, Git worktrees, and review in place." />
   <meta name="theme-color" content="#ffffff" />
   <meta name="google-site-verification" content="_OnRq2GimsNzZHTnZFGV-zIrWjEi4xl2hxerXBrnTKc" />
   <meta name="msvalidate.01" content="1111C951BD53BAD47E930C830BDC1616" />
@@ -20,28 +20,19 @@
   <section class="hero">
     <div class="container">
       <p class="eyebrow">The open-source agent development environment</p>
-      <h1>Run a fleet of agents. One workbench. Keep the judgment.</h1>
+      <h1>Run your agents anywhere. Review every change.</h1>
       <p class="lede">
-        iCode Workbench runs Claude Code, Codex, OpenCode, and 40+ more CLI
-        agents in parallel, each in its own Git worktree. Queue durable tasks,
-        review every change in the checkout where it was made, and keep terminals
-        alive across app restarts — while Mira watches every project and tells you
-        what needs you.
+        iCode Workbench runs Claude Code, Codex, OpenCode, and Pi in real
+        terminals across your machines — a local host, a managed WSL distro,
+        and remote machines enrolled with <code>icodelet</code>. Each managed
+        worktree gets its own branch and checkout, and every change is reviewed
+        in the checkout where the agent worked.
       </p>
       <div class="actions">
         <a class="button button-primary" href="./workbench/">Explore iCode Workbench</a>
         <a class="button" href="./agent/">Meet iCode Agent</a>
       </div>
-      <p class="hero-note">Local-first · Pre-1.0 · Workbench and Agent available today</p>
-
-      <figure class="product-shot hero-shot">
-        <picture>
-          <source type="image/avif" srcset="/assets/workbench/shell-640.avif 640w, /assets/workbench/shell-1280.avif 1280w, /assets/workbench/shell-1600.avif 1600w" sizes="(max-width: 808px) calc(100vw - 3rem), 712px" />
-          <source type="image/webp" srcset="/assets/workbench/shell-640.webp 640w, /assets/workbench/shell-1280.webp 1280w, /assets/workbench/shell-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 3rem), 712px" />
-          <img src="./assets/workbench/shell.png" width="1600" height="1000" fetchpriority="high" decoding="async" alt="The iCode Workbench with the project and task sidebar, session and app tabs, a live terminal, and a Source Control diff in the inspector" />
-        </picture>
-        <figcaption>One sidebar for every project, a live terminal, and a Source Control diff in the inspector.</figcaption>
-      </figure>
+      <p class="hero-note">Local-first · Pre-1.0 · Windows, Linux, macOS · Desktop and browser</p>
     </div>
   </section>
 
@@ -50,24 +41,26 @@
       <p class="eyebrow">Two surfaces</p>
       <h2>One environment for the whole loop.</h2>
       <p class="lede container-lede">
-        Workbench is the desktop control room for a fleet of CLI agents. Agent is
-        the focused terminal surface for one task at a time. Both work in your
-        real repository, and both leave the decisions to you.
+        Workbench is the control room for the CLI agents you already run, on
+        every machine you work on. Agent is the focused terminal surface for one
+        task at a time. Both work in your real repository, and both leave the
+        decisions to you.
       </p>
       <div class="grid product-grid">
         <article class="card product-card">
           <span class="tag">Desktop · Open source · Pre-1.0</span>
           <h3>iCode Workbench</h3>
           <p>
-            Run a fleet of CLI agents in parallel, queue durable tasks, review
-            changes in the session checkout, and manage any session from its own
-            row. A persistent inspector holds Files, Search and Source Control,
-            while a detached host keeps terminals alive across app restarts.
+            Run Claude Code, Codex, OpenCode, and Pi in real PTYs across local,
+            WSL, and remote hosts. Projects expand into Git worktrees; each
+            worktree opens as a workspace with terminals, files, and diffs; and
+            a persistent inspector holds Changes, Files, and History. Closing the
+            window does not stop an agent.
           </p>
           <ul class="mini-list">
-            <li>44 launchable CLI agents — Claude Code, Codex, and OpenCode with native provider injection</li>
-            <li>21 harnesses with managed status hooks</li>
-            <li>Tasks, approvals, schedules, and task history</li>
+            <li>Four first-class harnesses with native activity reporting</li>
+            <li>Worktree-scoped tabs and review in the agent's checkout</li>
+            <li>Desktop app and a self-hosted web client</li>
           </ul>
           <a class="more" href="./workbench/">Explore iCode Workbench →</a>
         </article>
@@ -94,31 +87,42 @@
   <section class="section">
     <div class="container-wide split">
       <div>
-        <p class="eyebrow">Meet Mira</p>
-        <h2>A teammate who watches all your projects.</h2>
+        <p class="eyebrow">Every machine</p>
+        <h2>Your code does not all live on one host.</h2>
         <p>
-          Mira is a person in the sidebar, not another project tab. One
-          conversation spans every repository: she reads the real queue, answers
-          “what needs me?”, and can create, cancel, retry, or archive work
-          through validated actions.
-        </p>
-        <p>
-          She has no shell and no project working directory. She cannot approve a
-          proposal, accept a review, merge, or push. Those stay human decisions.
+          The sidebar is a tree of hosts, projects, worktrees, and sessions. A
+          host can be this machine, a WSL distribution, or another computer
+          running <code>icodelet</code>. Sessions run where the code lives, and
+          every client comes through the same API.
         </p>
         <ul class="feature-list">
-          <li><strong>She comes to you</strong> — approvals, failures, waiting tasks, and review-ready work arrive with a sidebar badge and an OS notification when no window is focused.</li>
-          <li><strong>She acts with limits</strong> — low-risk tasks can auto-dispatch under a daily cap; protected paths and keywords wait for a person.</li>
-          <li><strong>She remembers</strong> — durable preferences live in Settings, visible and removable.</li>
+          <li><strong>One workbench.</strong> Local, WSL, and remote hosts share one sidebar, one set of projects, and one review surface.</li>
+          <li><strong>Worktrees are the unit.</strong> The primary checkout stays available; managed worktrees get their own branch and checkout, so parallel work never edits the same files.</li>
+          <li><strong>Terminals outlive the window.</strong> A detached host owns every PTY. Quit iCode, reopen, and the agents are still there.</li>
         </ul>
         <div class="actions">
-          <a class="button" href="./workbench/#mira">How Mira works</a>
+          <a class="button" href="./workbench/">See how the workbench works</a>
         </div>
       </div>
-      <figure class="product-shot">
-        <img src="./assets/workbench/mira.png" width="1600" height="1000" loading="lazy" decoding="async" alt="Mira answering a cross-project question with a Needs a decision and In flight summary, beside the live project and task sidebar" />
-        <figcaption>Mira reads the real queue: review-ready work, running sessions, and uncommitted changes.</figcaption>
-      </figure>
+      <div>
+        <p class="eyebrow">Attention, not scraping</p>
+        <h2>Know what the agent is doing — and what needs you.</h2>
+        <p>
+          Claude Code hooks, OpenCode's managed TUI plugin, and native OSC 7501
+          status from Codex and Pi feed the session row and the needs-attention
+          list. A session shows <strong>Working · tool</strong>,
+          <strong>Needs you</strong>, <strong>Finished</strong>, or
+          <strong>Failed</strong> without iCode reading the terminal output.
+        </p>
+        <ul class="feature-list">
+          <li><strong>One line per session.</strong> A colored state dot and the agent's activity, with unread emphasis.</li>
+          <li><strong>A real queue.</strong> Waiting, unread, and failed sessions collect in Attention above the tree; opening one marks it read.</li>
+          <li><strong>Advisory by design.</strong> Activity never changes process state, and a host restart resets it instead of showing stale work.</li>
+        </ul>
+        <div class="actions">
+          <a class="button" href="./workbench/#attention">How attention works</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -129,31 +133,30 @@
       <div class="grid">
         <article class="card">
           <span class="tag">Isolation</span>
-          <h3>Agents do not share a checkout.</h3>
+          <h3>Agents do not share a checkout by accident.</h3>
           <p>
-            Every new session gets its own Git worktree and branch at the current
-            HEAD. Two agents in the same repository never edit the same files by
-            accident. Its sidebar row carries details, sleep or wake, restart,
-            pin, and remove; removal names the work at risk and keeps the
-            branch.
+            Each managed worktree has its own branch and checkout. Sessions,
+            files, and diffs are scoped to the worktree you opened, and a
+            worktree removal previews dirty files and unmerged commits before
+            anything is deleted.
           </p>
         </article>
         <article class="card">
           <span class="tag">Judgment</span>
           <h3>Review is a gate, not a formality.</h3>
           <p>
-            Task work shows its changes against a baseline, and a review decision
-            is separate from process exit. Accepting records the judgment; it does
-            not merge, push, or delete anything.
+            Stage, inspect, and commit the change yourself. iCode never commits,
+            merges, or pushes on your behalf; a diff is reviewed in the checkout
+            where the agent made it.
           </p>
         </article>
         <article class="card">
           <span class="tag">Local-first</span>
           <h3>Your machine holds the state.</h3>
           <p>
-            Projects, sessions, worktrees, tasks, and schedules live in local
-            SQLite. There is no telemetry and no hosted service; model traffic
-            belongs to the harness you chose.
+            Projects, worktrees, and sessions live in SQLite on each host. There
+            is no telemetry and no hosted service; model traffic belongs to the
+            harness you chose.
           </p>
         </article>
       </div>
@@ -164,9 +167,9 @@
     <div class="container">
       <h2>Start with the surface that fits.</h2>
       <p class="lede">
-        Use Workbench when you want a fleet and a control room. Use Agent when
-        you want one focused session in the terminal. Neither takes the judgment
-        away from you.
+        Use Workbench when you want your agents, your machines, and your review
+        in one place. Use Agent when you want one focused session in the
+        terminal. Neither takes the judgment away from you.
       </p>
       <div class="actions">
         <a class="button button-primary" href="./workbench/#install">Get iCode Workbench</a>
@@ -180,7 +183,7 @@
       <p class="eyebrow">Go deeper</p>
       <p class="lede">
         New to parallel agents? Read
-        <a href="/guides/parallel-agents/">how to run a fleet without merge chaos</a>.
+        <a href="/guides/parallel-agents/">how to run multiple agents without merge chaos</a>.
         Comparing tools? See
         <a href="/compare/orca/">iCode Workbench vs Orca</a>.
       </p>

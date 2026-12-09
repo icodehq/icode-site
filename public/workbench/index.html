@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>iCode Workbench — run a fleet of agents. Keep the judgment.</title>
-  <meta name="description" content="iCode Workbench is the open-source environment for 44 CLI agents, each in an isolated Git worktree. Queue tasks, review changes, keep the judgment." />
+  <title>iCode Workbench — run your agents anywhere. Keep the judgment.</title>
+  <meta name="description" content="iCode Workbench is the open-source agent development environment for Claude Code, Codex, OpenCode, and Pi. Local, WSL, and remote hosts in one workbench, with worktrees, real terminals, and review in place." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../assets/styles.css" />
@@ -18,13 +18,14 @@
   <section class="hero">
     <div class="container">
       <p class="eyebrow">iCode Workbench · Open-source agent development environment</p>
-      <h1>A control room for a fleet of CLI agents.</h1>
+      <h1>A workbench for every agent, every machine.</h1>
       <p class="lede">
-        iCode Workbench runs Claude Code, Codex, OpenCode, and 40+ more CLI
-        agents in parallel, each in its own Git worktree. Queue durable tasks,
-        review changes where the agent worked, manage any session from its own
-        row, and keep terminals alive when the app restarts — while Mira watches
-        every repository and tells you what needs you.
+        iCode Workbench runs Claude Code, Codex, OpenCode, and Pi in real
+        terminals across local, WSL, and remote hosts. Projects expand into Git
+        worktrees; each worktree opens as a workspace with terminals, files, and
+        diffs; and the persistent inspector keeps Changes, Files, and History
+        beside the work. The agent keeps its TUI, credentials, and permission
+        prompts. You keep the review.
       </p>
       <div class="actions">
         <a class="button button-primary" href="#workbench">Explore the workbench</a>
@@ -32,15 +33,6 @@
         <a class="button" href="https://github.com/icodehq/icode-workbench" rel="noopener">View on GitHub</a>
       </div>
       <p class="hero-note">Pre-1.0 · Windows x64 · Linux x64 (WSL2/WSLg) · macOS x64 / arm64</p>
-
-      <figure class="product-shot hero-shot">
-        <picture>
-          <source type="image/avif" srcset="/assets/workbench/shell-640.avif 640w, /assets/workbench/shell-1280.avif 1280w, /assets/workbench/shell-1600.avif 1600w" sizes="(max-width: 808px) calc(100vw - 3rem), 712px" />
-          <source type="image/webp" srcset="/assets/workbench/shell-640.webp 640w, /assets/workbench/shell-1280.webp 1280w, /assets/workbench/shell-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 3rem), 712px" />
-          <img src="../assets/workbench/shell.png" width="1600" height="1000" fetchpriority="high" decoding="async" alt="The iCode Workbench with the project and task sidebar, session and app tabs, a live terminal, and a Source Control diff in the inspector" />
-        </picture>
-        <figcaption>One sidebar for every project, a live terminal, and a Source Control diff in the inspector.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -51,32 +43,36 @@
       <div class="grid feature-grid">
         <article class="card">
           <span class="tag">Sidebar</span>
-          <h3>One sidebar for the whole portfolio.</h3>
+          <h3>Hosts, projects, worktrees, sessions.</h3>
           <p>
-            Pinned projects, direct sessions grouped by worktree, the
-            cross-project task queue, and live counts share one sidebar. Every
-            row opens its own menu: a session row carries details, sleep or wake,
-            restart, pin, and remove without switching to it first.
+            One tree covers every machine you enrolled. A host can be this
+            computer, a managed WSL distribution, or another machine running
+            <code>icodelet</code>. Rows show online state, preparation progress,
+            worktree lifecycle, and each session's live activity. Drag rows to
+            reorder within a level; the context menu's Move up and Move down
+            cover keyboards and touch.
           </p>
         </article>
         <article class="card">
           <span class="tag">Harnesses</span>
-          <h3>44 CLI agents, one workbench.</h3>
+          <h3>Four first-class agents.</h3>
           <p>
-            Claude Code, Codex, and OpenCode get native provider injection and
-            Mira's native conversation. 21 harnesses have managed status hooks.
-            44 are launchable — from GitHub Copilot and Gemini to Cursor, Cline,
-            Aider, Goose, Qwen Code, and more.
+            Claude Code, Codex, OpenCode, and Pi run as themselves in a real
+            terminal. Launch detection is target-aware: a CLI installed on
+            Windows but missing inside a WSL distro is reported correctly, and an
+            unavailable harness explains why. Resume uses each harness's own
+            conversation flags.
           </p>
         </article>
         <article class="card">
-          <span class="tag">Isolation</span>
-          <h3>Every session gets its own worktree.</h3>
+          <span class="tag">Worktrees</span>
+          <h3>The branch and checkout are the workspace.</h3>
           <p>
-            A new session starts on its own branch at the current HEAD, so two
-            agents in the same repository never edit the same checkout. Sleep a
-            direct session to stop the process while keeping the checkout and
-            resume token; wake it to continue where the harness supports it.
+            Every repository has its primary checkout plus any number of managed
+            Git worktrees on their own branches. Sessions, files, diffs, and
+            history are scoped to the worktree you opened, so parallel work never
+            edits the same checkout by accident. One worktree can hold more than
+            one session.
           </p>
         </article>
         <article class="card">
@@ -85,81 +81,90 @@
           <p>
             A detached host owns the PTYs, terminal emulation, and exit truth.
             Closing the window or quitting the app does not stop a live session;
-            reopening reattaches to the same PTY with its scrollback and
-            alternate-screen state intact. Terminals follow the app appearance,
-            with a light ANSI palette on the light canvas.
-          </p>
-        </article>
-        <article class="card">
-          <span class="tag">Tasks</span>
-          <h3>Durable work, not terminal tabs.</h3>
-          <p>
-            Queue tasks with a global 1–4 slot limit. They move through queued,
-            dispatching, running, waiting, completed, failed, and cancelled. A
-            retry is a new attempt; a review decision is separate from process
-            exit. Schedules create ordinary queued tasks on a cadence.
+            reopening reattaches to the same process with its scrollback and
+            alternate-screen state intact. A slow UI is flow-controlled rather
+            than allowed to block the agent.
           </p>
         </article>
         <article class="card">
           <span class="tag">Review</span>
           <h3>Review where the agent worked.</h3>
           <p>
-            Files, Search, and Source Control share the persistent inspector, and
-            the task workbench gives Files and Source Control full-width tabs.
-            Changes are scoped to the session checkout: stage, inspect inline
-            diffs, send line notes back to the agent, and commit, amend, push,
-            cherry-pick, revert, or reset.
+            Changes, Files, and History share the persistent inspector. Diffs
+            open beside the terminal; stage or unstage by file, folder, or hunk;
+            discard what should not ship; then commit or amend. Fetch, pull,
+            push, publish, merge, and conflicted merges are in the same surface.
           </p>
         </article>
         <article class="card">
           <span class="tag">Editing</span>
           <h3>Edit in the same checkout.</h3>
           <p>
-            Open Files beside the terminal and work in the same worktree the agent
-            is editing. Explore, rename, duplicate, move, and search; Monaco adds
-            editing, quick diffs against HEAD, inline blame, and file history.
+            Open Files beside the terminal and work in the same worktree the
+            agent is editing. Create, rename, duplicate, move, trash, and undo;
+            search the tree; Monaco adds editing, quick diffs against HEAD,
+            inline blame, and file history. Unsaved buffers survive an ordinary
+            restart through hot exit.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">Providers</span>
+          <h3>The machine's login, or your own endpoint.</h3>
+          <p>
+            A session without a provider runs on the host's own CLI
+            configuration: its login, settings, and environment. A provider is an
+            explicit per-session override with a model endpoint and key, managed
+            in Settings. A provider that was removed fails with a clear message,
+            not a generic host error.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">Web</span>
+          <h3>Desktop and browser, one source of truth.</h3>
+          <p>
+            The desktop app embeds the host and API. The same web client can be
+            served by a standalone <code>icode-api</code>: sign in from a
+            browser, use the responsive mobile layout, and manage users and roles
+            from Settings. Every client goes through the API and shares the
+            host's durable state.
           </p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="mira">
+  <section class="section" id="attention">
     <div class="container-wide split">
       <div>
-        <p class="eyebrow">Mira · Cross-project assistant</p>
-        <h2>She watches all of it. You keep the decisions.</h2>
+        <p class="eyebrow">Attention</p>
+        <h2>Status from the agent, not from the screen.</h2>
         <p>
-          Mira is a person in the sidebar, not another project tab. One
-          conversation spans every repository, and her answers come from the real
-          projects, tasks, sessions, diffs, and review state.
+          Session rows carry a colored state dot and one status line:
+          <strong>Working · tool</strong>, <strong>Needs you</strong>,
+          <strong>Needs permission</strong>, <strong>Needs an answer</strong>,
+          <strong>Finished</strong>, <strong>Finished with errors</strong>,
+          <strong>Stopped</strong> (with a real exit code), or
+          <strong>Failed</strong>. Unread activity is emphasized.
         </p>
-        <ul class="feature-list">
-          <li><strong>She can act.</strong> Through validated actions she creates, cancels, retries, and archives tasks, messages task sessions and project supervisors, and records non-binding review recommendations.</li>
-          <li><strong>She is bounded.</strong> She has no shell and no project working directory. She cannot approve a proposal, decide a review, merge, push, or edit project code.</li>
-          <li><strong>She comes to you.</strong> Approvals, failures, waiting tasks, and review-ready work become proactive messages with a sidebar badge and an OS notification when no window is focused. Deduplication, an hourly budget, and quiet hours keep it from becoming noise.</li>
-        </ul>
+        <p>
+          The Attention list above the tree collects waiting, unread, and failed
+          sessions across projects. Opening a session marks it read; a failed or
+          unexpected exit can be acknowledged and dismissed.
+        </p>
       </div>
-      <figure class="product-shot">
-        <img src="../assets/workbench/mira.png" width="1600" height="1000" loading="lazy" alt="Mira answering a cross-project question with a Needs a decision and In flight summary, beside the live project and task sidebar" />
-        <figcaption>Mira reads the real queue: review-ready work, running sessions, and uncommitted changes.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container-wide">
-      <p class="eyebrow">In practice</p>
-      <h2>See the task, then see the change.</h2>
-      <div class="shot-row">
-        <figure class="product-shot">
-          <img src="../assets/workbench/tasks.png" width="1600" height="1000" loading="lazy" alt="The task workbench showing a finished task waiting for review, its changes against the baseline, and the review decision" />
-          <figcaption>The task workbench: the instruction, the session, changes against the baseline, and a review decision.</figcaption>
-        </figure>
-        <figure class="product-shot">
-          <img src="../assets/workbench/task-review.png" width="1600" height="1000" loading="lazy" alt="Source Control in the task workbench showing a committed rate-limit source file as a side-by-side diff" />
-          <figcaption>Source Control in the task worktree: a committed diff side by side, with the file list one toggle away.</figcaption>
-        </figure>
+      <div>
+        <p class="eyebrow">Sources</p>
+        <h3>Honest coverage, by harness.</h3>
+        <ul class="feature-list">
+          <li><strong>Claude Code.</strong> Managed HTTP hooks (2.1.63+), native OSC 7501, and terminal titles. Tool names, permission and question waits, and turn outcomes.</li>
+          <li><strong>Codex.</strong> Native OSC 7501 and titles. Working, needs you, and finished; no tool name.</li>
+          <li><strong>OpenCode.</strong> The managed TUI status plugin. Working, permission and question waits, and turn outcomes.</li>
+          <li><strong>Pi.</strong> Native OSC 7501 (1.1.0+, <code>PI_PROGRAM_STATUS=1</code>). Manual compaction is recognized and does not become a completed turn.</li>
+        </ul>
+        <p class="muted">
+          Activity is advisory. It never changes process state, and a host restart
+          resets it to <code>unknown</code> rather than showing stale work.
+        </p>
       </div>
     </div>
   </section>
@@ -169,59 +174,14 @@
       <p class="eyebrow">Session lifecycle</p>
       <h2>Manage the session without opening it.</h2>
       <p class="lede container-lede">
-        Details, sleep or wake, restart, pin, and remove are one right-click away.
-        Lifecycle actions target the row's session even when another session is on
-        screen, and an unavailable action explains why. If uncommitted or unmerged
-        work is at risk, removal names the files or the retained branch and keeps
-        the branch — there is no name to copy or type.
+        Every host, project, worktree, and session row has a context menu. A
+        session offers Open, Stop, Resume, Restart, Rename, and Remove depending
+        on its lifecycle. Removing a session stops a live PTY first and keeps its
+        worktree and files. A worktree can be removed from its own menu even when
+        sessions are attached: the confirmation names how many sessions will be
+        deleted, stops running ones first, and keeps the branch unless deletion
+        is requested.
       </p>
-      <div class="shot-row">
-        <figure class="product-shot">
-          <img src="../assets/workbench/session-menu.png" width="1600" height="1000" loading="lazy" alt="A session row context menu with Session details, Sleep session, Restart session, Pin to top, and Remove session" />
-          <figcaption>A session row's menu: details, sleep or wake, restart, pin, and remove. The action applies to that row, not to whichever session is open.</figcaption>
-        </figure>
-        <figure class="product-shot">
-          <img src="../assets/workbench/session-removal.png" width="1600" height="1000" loading="lazy" alt="The session removal dialog naming an uncommitted file with a single Delete changes and remove button" />
-          <figcaption>Work that would be lost is named before anything is deleted. The branch is retained; branch deletion stays a separate action.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container-wide split">
-      <div>
-        <p class="eyebrow">Schedules</p>
-        <h2>Recurring work joins the same queue.</h2>
-        <p>
-          Schedules create ordinary queued tasks on a cadence — once, daily,
-          weekdays, weekly, or every few hours — with queue-or-skip overlap
-          handling and run-now. Pausing a schedule leaves tasks already created
-          untouched, and every occurrence lands in the same task queue as work
-          you queued by hand.
-        </p>
-      </div>
-      <figure class="product-shot">
-        <img src="../assets/workbench/schedules.png" width="1600" height="1000" loading="lazy" alt="The Schedules tab with an enabled nightly dependency audit and a paused six-hour provider refresh" />
-        <figcaption>An enabled nightly audit and a paused six-hour refresh. Each occurrence becomes an ordinary queued task.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container-wide">
-      <p class="eyebrow">Deeper in the workbench</p>
-      <h2>Terminal and editor, in the same checkout.</h2>
-      <div class="shot-row">
-        <figure class="product-shot">
-          <img src="../assets/workbench/session-terminal.png" width="1600" height="1000" loading="lazy" alt="A real shell session in its worktree, showing recent commits and a short prompt" />
-          <figcaption>A real PTY in the session worktree; the detached host keeps it alive. The terminal follows the app appearance, with a light ANSI palette on the light canvas.</figcaption>
-        </figure>
-        <figure class="product-shot">
-          <img src="../assets/workbench/files-editor.png" width="1600" height="1000" loading="lazy" alt="The task Files tab with a worktree explorer and Monaco editor open on the new rate-limit source file" />
-          <figcaption>Files and Monaco beside the terminal, in the same worktree.</figcaption>
-        </figure>
-      </div>
     </div>
   </section>
 
@@ -243,27 +203,30 @@
       </div>
       <p>
         <strong>Build from source.</strong> Requirements: Node 24.x (the
-        repository pins 24.15.0), Corepack with pnpm 11.16.0, Git, and at least
-        one harness on <code>PATH</code>. Linux also needs
+        repository pins 24.15.0), Corepack with pnpm 11.16.0, Go 1.26, Git, and at
+        least one harness on <code>PATH</code>. Linux also needs
         <code>build-essential</code> and <code>python3</code>; macOS needs Xcode
         Command Line Tools.
       </p>
       <div class="code-block" data-copy><pre>git clone https://github.com/icodehq/icode-workbench.git
 cd icode-workbench
 corepack enable
-pnpm install
-pnpm dev</pre></div>
+(cd web && pnpm install --ignore-workspace --frozen-lockfile)
+(cd desktop/renderer && pnpm install --ignore-workspace --frozen-lockfile)
+(cd desktop && pnpm install --ignore-workspace --frozen-lockfile --config.strict-dep-builds=false)
+(cd server && go build ./...)
+node desktop/scripts/package.cjs --platform linux --arch x64</pre></div>
       <p>
-        Then choose <strong>Add project</strong>, start a session, queue a task,
-        or open <strong>Mira</strong> and ask what needs you.
+        Then install the build, enroll a host, open a project, create a
+        worktree, and start a session in it. The in-app <strong>Settings →
+        Updates</strong> page checks for, downloads, and installs new releases;
+        on Windows the update runs silently and relaunches iCode.
       </p>
       <p class="muted">
         Go deeper:
-        <a href="/guides/parallel-agents/">run a fleet in parallel</a>,
-        <a href="/compare/orca/">compare with Orca</a>,
-        <a href="/blog/agent-review-workflow/">review the gate</a>,
-        <a href="/blog/agent-task-queue/">run a task queue</a>, or
-        <a href="/blog/mira-cross-project-assistant/">meet Mira</a>.
+        <a href="/guides/parallel-agents/">run multiple agents in parallel</a>,
+        <a href="/compare/orca/">compare with Orca</a>, or read
+        <a href="/blog/agent-review-workflow/">why the review gate matters</a>.
       </p>
       <p class="muted">
         Packaging details and platform notes are in the
@@ -279,11 +242,11 @@ pnpm dev</pre></div>
       <div class="notice">
         <p><strong>Current limits, deliberately stated.</strong></p>
         <ul class="feature-list">
-          <li>Managed status hooks cover 21 harnesses; harnesses without a hook stay <code>unknown</code>.</li>
-          <li>Mira’s streamed Markdown reply is Claude Code only. Codex and OpenCode show run stages and the final reply.</li>
-          <li>Tasks are supervised, not autonomous: a permission prompt still waits for a person.</li>
-          <li>Schedules are in-process timers and need iCode Workbench running.</li>
+          <li>Four harnesses are first-class: Claude Code, Codex, OpenCode, and Pi. Activity detail varies by harness; rows without activity show lifecycle state only.</li>
+          <li>iCode does not send OS notifications. Waiting and unread sessions appear in the in-app Attention list and session rows.</li>
+          <li>Activity is advisory and resets to <code>unknown</code> when the host restarts.</li>
           <li>Source Control is worktree-scoped; it does not manage stashes, tags, submodules, or arbitrary branch checkouts.</li>
+          <li>The desktop and web clients share the same workbench, but the desktop app is the only bundled shell today.</li>
         </ul>
       </div>
       <div class="actions">

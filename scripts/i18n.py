@@ -425,6 +425,9 @@ def validate(
                 if "<" in str(page.get("meta", {}).get(field, "")):
                     issues.append(f"i18n/{code}: {route} meta.{field} contains markup")
             for key, translated in page.get("blocks", {}).items():
+                if key not in source_page["blocks"]:
+                    # Reported as an unknown key above; do not crash the check.
+                    continue
                 if not str(translated).strip():
                     issues.append(f"i18n/{code}: {route} empty block {key}")
                     continue

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>What is an agent development environment? — iCode Workbench</title>
-  <meta name="description" content="An agent development environment (ADE) runs multiple CLI coding agents in isolated worktrees, with task queues and review. What it is and when you need one." />
+  <meta name="description" content="An agent development environment (ADE) runs multiple CLI coding agents in isolated Git worktrees, with real terminals and review in place. What it is and when you need one." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../assets/styles.css" />
@@ -66,10 +66,10 @@
               <td>One worktree per task</td>
             </tr>
             <tr>
-              <th>Task model</th>
-              <td>A process</td>
-              <td>A file</td>
-              <td>A durable task with states</td>
+              <th>Work model</th>
+              <td>A process in a terminal</td>
+              <td>A file in an editor</td>
+              <td>A session inside a worktree</td>
             </tr>
             <tr>
               <th>Review</th>
@@ -133,8 +133,8 @@
         This is the difference between a terminal tab and a queue. The tab tells
         you a process exists. The queue tells you what work exists, what needs
         you, and what can wait. See
-        <a href="/blog/agent-task-queue/">durable tasks, not terminal tabs</a>,
-        and <a href="/guides/queue-coding-agent-tasks/">how to queue coding agent tasks</a>.
+        <a href="/workbench/">the worktree-first workbench</a>,
+        and <a href="/guides/parallel-agents/">how to run multiple coding agents in parallel</a>.
       </p>
 
       <h3>3. Review</h3>
@@ -292,9 +292,10 @@
       <h2>How to evaluate one</h2>
       <p>A short checklist:</p>
       <ol class="feature-list">
-        <li><strong>Isolation:</strong> does each task get its own worktree, or only a branch?</li>
-        <li><strong>Task model:</strong> are there explicit states, retries, and schedules?</li>
-        <li><strong>Review:</strong> can you review the diff in the checkout, and is the review decision separate from process exit?</li>
+        <li><strong>Isolation:</strong> does each workstream get its own worktree and branch, or only a shared checkout?</li>
+        <li><strong>Work model:</strong> is a session scoped to its worktree, with its own terminals, files, and diffs?</li>
+        <li><strong>Review:</strong> can you review the diff in the checkout, and are commit/push still your actions?</li>
+        <li><strong>Activity:</strong> does it report what the agent is doing from the harness, or guess from screen output?</li>
         <li><strong>Data:</strong> does the state live locally, and is there telemetry?</li>
         <li><strong>Agents:</strong> does it support the CLI agents and subscriptions you already use?</li>
         <li><strong>License and platform:</strong> does the license fit your organization, and does it run on your OS?</li>

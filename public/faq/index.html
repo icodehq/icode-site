@@ -30,7 +30,7 @@
       </details>
       <details>
         <summary><strong>How are iCode Workbench and iCode Agent different?</strong></summary>
-        <p><a href="../workbench/">iCode Workbench</a> (pre-1.0) is the open-source desktop environment for a fleet of CLI agents: 44 are launchable — including Claude Code, Codex, OpenCode, and 40+ more — each in its own Git worktree, with tasks, review, and Mira across projects. iCode Agent is the focused terminal agent described in this FAQ. They are separate products, and either works on its own.</p>
+        <p><a href="../workbench/">iCode Workbench</a> (pre-1.0) is the open-source agent development environment for Claude Code, Codex, OpenCode, and Pi. It connects local, WSL, and remote hosts in one tree of projects, Git worktrees, and sessions; each worktree opens as a workspace with terminals, files, and diffs, and review happens in the checkout where the agent worked. iCode Agent is the focused terminal agent described in this FAQ. They are separate products, and either works on its own.</p>
       </details>
       <details>
         <summary><strong>Do I need Workbench to use Agent?</strong></summary>
@@ -94,7 +94,7 @@
       </details>
       <details>
         <summary><strong>Can I run more than one Agent session in the same repository?</strong></summary>
-        <p>Use a separate Git worktree per session. Two agents in one checkout will collide. The <a href="/guides/parallel-agents/">parallel-agents guide</a> covers worktrees, task scoping, and merge order; Workbench automates the same model for a fleet.</p>
+        <p>Use a separate Git worktree per session. Two agents in one checkout will collide. The <a href="/guides/parallel-agents/">parallel-agents guide</a> covers worktrees, task scoping, and merge order; Workbench provides managed worktrees, sessions, and review in the same checkout.</p>
       </details>
       <details>
         <summary><strong>What should I put in AGENTS.md?</strong></summary>

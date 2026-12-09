@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Run multiple coding agents in parallel — iCode Workbench</title>
-  <meta name="description" content="Run multiple coding agents in parallel without merge chaos. Set up worktrees, scope tasks, queue the fleet, and review every change. Read the guide." />
+  <meta name="description" content="Run multiple coding agents in parallel without merge chaos. Set up worktrees, scope tasks, run the fleet, and review every change. Read the guide." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../assets/styles.css" />
@@ -82,7 +82,7 @@
         <li><strong>File collisions.</strong> Two agents edit the same file in the same checkout. One overwrites the other, or both report success and the second write wins. A worktree per task fixes this.</li>
         <li><strong>Merge conflicts.</strong> Worktrees prevent overwrites, not conflicts. Two branches can change the same shared file — a route table, a manifest, an export list — and the merge fails or silently drops one side. Scoping and merge order fix most of it.</li>
         <li><strong>Unreviewed output.</strong> The agent exits zero, the task turns green, and the diff reaches main without a person reading it. A green run proves the process exited; it does not prove the change is correct. The review gate fixes this.</li>
-        <li><strong>Lost sessions.</strong> The terminal dies, the app restarts, or the laptop sleeps, and the agent's work disappears with the process. A detached host and durable task state fix this.</li>
+        <li><strong>Lost sessions.</strong> The terminal dies, the app restarts, or the laptop sleeps, and the agent's work disappears with the process. A detached host and a durable session record fix this.</li>
       </ol>
       <p>
         Each failure has a different fix, and they compose in order: isolate the
@@ -246,60 +246,47 @@ Extract the report formatter from src/report/builder.ts into its own module.
     <div class="container">
       <h2>Run the fleet</h2>
       <p>
-        Once the worktrees exist, manage the work as a queue rather than a pile
-        of terminals. A useful task queue gives you:
+        Once the worktrees exist, manage the work by worktree and session rather
+        than by a pile of terminals. A workable setup gives you:
       </p>
       <ul class="feature-list">
-        <li><strong>A bounded concurrency limit.</strong> Workbench uses a global 1–4 slot limit. Start at two; add slots only when review keeps up.</li>
-        <li><strong>Explicit states.</strong> Queued, dispatching, running, waiting, completed, failed, cancelled. “Running” is not the same as “reviewed.”</li>
-        <li><strong>Retries as new attempts.</strong> A retry does not erase the failed attempt, and it does not count as a review.</li>
-        <li><strong>Review as a separate decision.</strong> Process exit is not approval. A task can complete and still be rejected.</li>
-        <li><strong>Sessions that outlive the window.</strong> A detached host owns the terminal process, so closing the app does not kill a running agent. Sleep a session to stop the process and keep the checkout, then wake it to resume where the harness supports it.</li>
+        <li><strong>One tree of hosts, projects, worktrees, and sessions.</strong> Every session belongs to a checkout, so you can see what is running where instead of guessing from window titles.</li>
+        <li><strong>Worktree-scoped tabs.</strong> Terminals, files, and diffs for one branch share a workspace; switching worktrees switches the whole context.</li>
+        <li><strong>Review as a separate decision.</strong> Process exit is not approval. A session can finish and its diff can still be rejected; committing and merging are your actions.</li>
+        <li><strong>Sessions that outlive the window.</strong> A detached host owns the terminal process, so closing the app does not kill a running agent. Reopen the app and the same session is still there.</li>
+        <li><strong>Harness-reported activity.</strong> A session row shows whether the agent is working, waiting for you, finished, or failed, without iCode scraping terminal output.</li>
       </ul>
       <p>
-        <a href="/workbench/">iCode Workbench</a> is built around this model: 44
-        CLI agents, each session in its own worktree, a cross-project task queue,
-        and a sidebar that shows every session's state. 21 harnesses have managed
-        status hooks; the rest stay unknown rather than guessing. That distinction
-        matters when you are scanning a fleet — a false “running” is worse than
-        “unknown.”
+        <a href="/workbench/">iCode Workbench</a> is built around this model: four
+        first-class harnesses, one tree for local, WSL, and remote hosts, a
+        workspace per worktree, and one status line per session. Claude Code
+        reports through managed hooks, OpenCode through a managed TUI plugin, and
+        Codex and Pi through native OSC 7501. A harness without a recent report
+        stays <code>unknown</code> rather than guessing — a false “running” is
+        worse than “unknown.”
       </p>
       <p>
         Per-agent setup:
         <a href="/workbench/agents/claude-code/">Claude Code</a>,
         <a href="/workbench/agents/codex/">Codex</a>,
-        <a href="/workbench/agents/opencode/">OpenCode</a>,
-        <a href="/workbench/agents/cursor-cli/">Cursor CLI</a>,
-        <a href="/workbench/agents/gemini-cli/">Gemini CLI</a>, and
-        <a href="/workbench/agents/copilot/">GitHub Copilot</a>.
+        <a href="/workbench/agents/opencode/">OpenCode</a>, and Pi.
       </p>
       <p>
-        For the state model, read
-        <a href="/guides/agent-task-states/">agent task states, retries, and schedules</a>.
+        For the status model, read
+        <a href="/workbench/#attention">how session activity and attention work</a>.
         For sizing, read
         <a href="/guides/how-many-agents-in-parallel/">how many coding agents to run in parallel</a>.
       </p>
       <p>
-        The queue also changes how you think about context. Each task gets a
-        bounded session and its own checkout, so the agent does not carry
-        unrelated branch state or another task's tool output. For the per-session
-        view, see
+        Worktrees also change how you think about context. Each session gets one
+        checkout, so the agent does not carry unrelated branch state or another
+        worktree's output. For the per-session view, see
         <a href="/blog/context-management/">managing context in long coding-agent sessions</a>.
       </p>
       <p>
-        Recurring work belongs in the same queue. A schedule creates an ordinary
-        queued task on a cadence — once, daily, weekdays, weekly, or every few
-        hours — with queue-or-skip overlap handling. That keeps a nightly audit
-        from becoming a separate automation with its own failure modes. In
-        Workbench, Mira reads the real queue and surfaces review-ready work,
-        approvals, and failures; she has no shell and cannot approve, merge,
-        push, or edit code. The judgment stays with you.
-      </p>
-      <p>
-        For the task model behind that queue, read
-        <a href="/blog/agent-task-queue/">durable tasks, not terminal tabs</a>,
-        and for the practical setup, read
-        <a href="/guides/queue-coding-agent-tasks/">how to queue coding agent tasks</a>.
+        And when a worktree's work is done, review it before it reaches main.
+        Workbench does not create schedules, dispatch bots, or merge on its own;
+        recurring work is just another session you start when it is due.
       </p>
     </div>
   </section>
@@ -309,22 +296,21 @@ Extract the report formatter from src/report/builder.ts into its own module.
       <h2>Review where the agent worked</h2>
       <p>
         Review is the gate that makes parallelism safe. Do it in the checkout the
-        agent used, against the baseline the task started from. A sequence that
+        agent used, against the baseline the worktree started from. A sequence that
         works:
       </p>
       <ol class="feature-list">
         <li><strong>Read the task and the diff first.</strong> Not the agent's summary. The summary tells you what it intended; the diff tells you what it did.</li>
         <li><strong>Check the owned paths, then the files it touched anyway.</strong> Drift is the norm, not the exception.</li>
         <li><strong>Run the verification command yourself.</strong> A passing test in the agent's shell is evidence; a passing test in yours is proof.</li>
-        <li><strong>Leave line notes for anything that needs another pass.</strong> A note attached to the line is easier to act on than a paragraph in chat.</li>
-        <li><strong>Stage, commit, amend, or reject.</strong> Keep the review decision separate from process exit, and do not let a green task auto-merge.</li>
+        <li><strong>Stage, commit, or amend.</strong> Keep the review decision separate from process exit, and do not let a finished session auto-merge.</li>
       </ol>
       <p>
-        Workbench puts Files, Search, and Source Control in the same checkout,
-        with the diff against the session baseline, line notes, and
-        commit/amend/push actions. The point is not that the UI reviews for you.
-        The point is that the review happens where the work happened, before the
-        branch disappears into main.
+        Workbench puts Changes, Files, and History in the same checkout, with
+        diffs beside the terminal and commit, amend, push, pull, and merge
+        actions. The point is not that the UI reviews for you. The point is that
+        the review happens where the work happened, before the branch disappears
+        into main.
       </p>
       <p>
         If you run different harnesses, review them the same way. The harness
@@ -509,7 +495,7 @@ git worktree prune</pre></div>
       </details>
       <details>
         <summary><strong>Can I run different CLI agents in the same repository?</strong></summary>
-        <p>Yes. Worktrees are harness-agnostic. Workbench runs 44 CLI agents, including Claude Code, Codex, and OpenCode, each session in its own worktree, with one review surface. The harness still decides how it edits and compacts; the worktree and the review gate stay the same.</p>
+        <p>Yes. Worktrees are harness-agnostic. Workbench runs Claude Code, Codex, OpenCode, and Pi as first-class harnesses, with sessions scoped to a worktree and one review surface. The harness still decides how it edits and compacts; the worktree and the review gate stay the same.</p>
       </details>
       <details>
         <summary><strong>Should I use worktrees or containers?</strong></summary>

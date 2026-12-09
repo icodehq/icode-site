@@ -44,67 +44,57 @@
       <p>
         Packaged builds check for updates shortly after launch and every six
         hours; the check can be disabled in <strong>Settings → Updates</strong>.
-        Windows NSIS and packaged AppImage builds download on request and install
-        after a restart. The first build with in-app updates still needs one
-        manual install.
+        Download is explicit. Windows installs the update silently and relaunches
+        iCode; macOS and Linux replace the app in place. The first build with
+        in-app updates still needs one manual install.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <h2>0.27.0 — 2026-11-24</h2>
+      <h2>0.48.6 — 2026-12-09</h2>
       <ul class="feature-list">
-        <li><strong>Sessions repair their own workspaces.</strong> Opening or retrying a session probes its checkout with filesystem evidence, rebuilds a lost Git registration or index when safe, and recreates a missing checkout from its branch; a background sweep repairs the rest without blocking the window.</li>
-        <li><strong>A plain recovery panel.</strong> A session that cannot be repaired shows <strong>Try again</strong>, <strong>Remove session</strong>, and <strong>Start fresh (keep old files)</strong>; the old directory is moved beside the new one, never deleted.</li>
-        <li><strong>Four session states.</strong> The sidebar, header, and details now say <strong>Starting</strong>, <strong>Running</strong>, <strong>Stopped</strong>, and <strong>Needs attention</strong>; worktree, host, branch, and path vocabulary moved behind <strong>Technical details</strong>.</li>
-        <li><strong>Copy diagnostics.</strong> Paths, branches, baselines, host authority, and raw errors sit behind a collapsed <strong>Technical details</strong> section with a <strong>Copy diagnostics</strong> button.</li>
-        <li><strong>Fewer false failures.</strong> A host or PTY startup failure no longer marks the checkout failed, and the redundant <strong>Check host</strong> action is gone.</li>
-        <li><strong>Long Windows paths.</strong> Worktree Git commands pass <code>core.longpaths</code>, so deep checkouts under <code>%APPDATA%</code> are less likely to fail.</li>
+        <li><strong>Cold-cache Git status.</strong> <code>git status</code> gets the 30-second mutation budget instead of the 10-second read budget, and the status API waits long enough, so the first Review load on a slow Windows-mounted checkout no longer fails with a timeout.</li>
       </ul>
 
-      <h2>0.26.1 — 2026-11-24</h2>
+      <h2>0.48.5 — 2026-12-09</h2>
       <ul class="feature-list">
-        <li><strong>Worktree row actions.</strong> Right-clicking anywhere on a worktree row opens <strong>Worktree actions</strong>; before, only the branch label answered the right-click.</li>
-        <li><strong>Pointer cursor.</strong> Controls that answer a click now show the hand cursor; disabled controls and drag handles keep their own cursors.</li>
+        <li><strong>One status line per session.</strong> A live session shows its activity — working, needs you, finished — instead of a separate "Running" line above it.</li>
       </ul>
 
-      <h2>0.26.0 — 2026-11-24</h2>
+      <h2>0.48.4 — 2026-12-09</h2>
       <ul class="feature-list">
-        <li><strong>Large monorepos no longer freeze the window.</strong> Generated directories are skipped at any depth, so a package-level <code>node_modules</code> no longer creates tens of thousands of watchers.</li>
-        <li><strong>WSL checkouts use polling.</strong> Files and Source Control no longer watch a WSL repository through Windows; they use the existing two-second polling fallback.</li>
-        <li><strong>Watchers run outside the main process.</strong> A dedicated watcher child owns every physical watch; a crash or failed subscription falls back to polling instead of stalling the window.</li>
-        <li><strong>Native recursive watching.</strong> Local watches prefer the operating system's native watcher and prune generated directories; chokidar remains an automatic fallback.</li>
-        <li><strong>Files watches only visible directories.</strong> Collapsed folders drop their watch, reducing descriptor pressure.</li>
+        <li><strong>Session status dots and activity.</strong> Sidebar session rows show a colored state dot again, plus the agent's activity as a third line for live sessions.</li>
       </ul>
 
-      <h2>0.25.0 — 2026-11-23</h2>
+      <h2>0.48.2 — 2026-12-09</h2>
       <ul class="feature-list">
-        <li><strong>Updates unblocked.</strong> Historical <code>unavailable</code> sessions no longer block an install; only a session whose own host cannot prove its state does.</li>
-        <li><strong>Update downloads follow the proxy.</strong> A proxy configured inside iCode now applies to electron-updater's own network session.</li>
-        <li><strong>Timeouts and cancel.</strong> A stalled check or download no longer leaves the app in <code>checking</code> forever; the banner offers Cancel while downloading.</li>
-        <li><strong>Install errors surfaced.</strong> The backend verifies the installer exists and records the attempt; failures show their session/process detail.</li>
-        <li><strong>Packaged update E2E.</strong> CI can install an older build, serve the new installer, and verify the relaunched version.</li>
+        <li><strong>Silent Windows updates.</strong> Updates install silently and relaunch iCode instead of opening the NSIS installer wizard.</li>
       </ul>
 
-      <h2>0.24.0 — 2026-11-23</h2>
+      <h2>0.48.1 — 2026-12-09</h2>
       <ul class="feature-list">
-        <li><strong>Resizable Projects and Tasks panes.</strong> Drag the seam to set the Tasks height; double-click to return to content-sized; the height survives a relaunch.</li>
-        <li><strong>Project groups start collapsed.</strong> Expand a project with its chevron; expansion is remembered while the window runs.</li>
+        <li><strong>Remove a worktree with its sessions.</strong> The worktree context menu offers removal even when sessions are attached; the confirmation reports the count, stops running sessions first, and deletes their records with the checkout.</li>
       </ul>
 
-      <h2>0.23.1 — 2026-11-23</h2>
+      <h2>0.48.0 — 2026-12-09</h2>
       <ul class="feature-list">
-        <li><strong>WSL responsiveness.</strong> Source Control, Files, and checkout resolution share guest calls instead of spawning one <code>wsl.exe</code> per request; the steady-state poll drops below one spawn per second.</li>
+        <li><strong>Sidebar reordering.</strong> Hosts, projects, worktrees, and sessions can be reordered by dragging within their level, with Move up / Move down in the context menu. The order is remembered per client and the primary worktree stays first.</li>
       </ul>
 
-      <h2>0.23.0 — 2026-11-23</h2>
+      <h2>0.47.2 — 2026-12-09</h2>
       <ul class="feature-list">
-        <li><strong>In-app updates.</strong> iCode checks the release feed shortly after launch and every six hours; Windows NSIS and packaged AppImage builds download on request and install after a restart.</li>
-        <li><strong>Restart safety.</strong> Restarting asks before ending live sessions, sleeps them first, and stops the detached host and WSL holders so the installer can replace the app.</li>
+        <li><strong>Terminal fit.</strong> The terminal pane no longer clips its last row; the fit addon measures a border-box container, so the inset moved outside the measured terminal element.</li>
+      </ul>
+
+      <h2>0.47.1 — 2026-12-09</h2>
+      <ul class="feature-list">
+        <li><strong>The rewrite ships.</strong> The desktop app is now a thin Electron shell around the Go host and API; the legacy Electron app is removed. The release also adds in-app update controls, machine-configuration sessions without a required provider, a truthful attention queue, clearer session rows, harness avatars, and silent data migration.</li>
       </ul>
     </div>
   </section>
+
 
   <section class="section">
     <div class="container">

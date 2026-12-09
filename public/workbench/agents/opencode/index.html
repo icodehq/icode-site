@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OpenCode in iCode Workbench — parallel CLI sessions</title>
-  <meta name="description" content="Run OpenCode in iCode Workbench: one worktree per session, a durable queue, native provider injection, and a review gate. Setup, resume, and limits." />
+  <title>OpenCode in iCode Workbench — real terminals, worktree review</title>
+  <meta name="description" content="Run OpenCode in iCode Workbench: a real terminal inside a Git worktree, managed TUI activity, resume by session id, and review in the checkout where the agent worked." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../../assets/styles.css" />
@@ -20,10 +20,10 @@
       <p class="eyebrow">iCode Workbench · Harness · OpenCode</p>
       <h1>OpenCode in iCode Workbench</h1>
       <p class="lede">
-        OpenCode is an open-source CLI coding agent built to work with many
-        model providers. In Workbench it runs as a primary harness: each session
-        gets its own Git worktree, the task sits in a durable queue, and the
-        result is reviewed in the checkout where it was made.
+        OpenCode is the open-source CLI coding agent. In Workbench it runs as
+        itself in a real PTY inside a Git worktree: its TUI, credentials, and
+        permission prompts stay intact, and the result is reviewed in the
+        checkout where it was made.
       </p>
       <!-- BEGIN:article-meta -->
       <!-- END:article-meta -->
@@ -35,13 +35,14 @@
     <div class="container">
       <h2>What OpenCode is good at</h2>
       <ul class="feature-list">
-        <li><strong>Provider choice.</strong> OpenCode is designed to work with many providers, including OpenAI, DeepSeek, Kimi, Zhipu, Qwen, OpenRouter, and local or OpenAI-compatible endpoints.</li>
-        <li><strong>Open-source workflow.</strong> It is a terminal-native agent; you keep your provider account, your keys, and your model choice.</li>
+        <li><strong>Open models and providers.</strong> OpenCode connects to many model providers; Workbench does not replace the model or the agent loop.</li>
+        <li><strong>Tool-using tasks.</strong> It reads the repository, edits files, runs commands, and iterates on failures in a terminal-native workflow.</li>
         <li><strong>Resumable sessions.</strong> OpenCode keeps its own conversation state; Workbench can resume a session by id.</li>
       </ul>
       <p>
-        Workbench changes where the session runs and how the result is tracked;
-        it does not change OpenCode's model behavior or permissions.
+        Workbench changes where the session runs, how its activity is reported,
+        and where the result is reviewed; it does not change OpenCode's model
+        behavior or permissions.
       </p>
     </div>
   </section>
@@ -50,10 +51,11 @@
     <div class="container">
       <h2>Why run it in Workbench</h2>
       <ul class="feature-list">
-        <li><strong>One worktree per session.</strong> Two OpenCode sessions in one checkout can overwrite each other; Workbench gives each its own branch and working directory.</li>
-        <li><strong>A durable queue.</strong> A session is a process; a task has states. Workbench tracks queued, running, waiting, completed, and failed work.</li>
-        <li><strong>Native provider injection.</strong> OpenCode is one of the three harnesses (with Claude Code and Codex) that support provider endpoint injection and Mira's native assistant.</li>
-        <li><strong>Review in place.</strong> Files, Search, and Source Control live beside the terminal, scoped to the session checkout, with line notes and a separate review decision.</li>
+        <li><strong>Worktree-scoped sessions.</strong> Run OpenCode inside a managed worktree on its own branch. Files, diffs, and history stay scoped to that checkout, so parallel work does not collide.</li>
+        <li><strong>A real terminal that survives the window.</strong> The harness's own TUI runs in a PTY owned by a detached host. Quit the app, reopen it, and the session is still there.</li>
+        <li><strong>Managed TUI activity.</strong> Workbench installs an app-owned OpenCode TUI plugin that reports working, permission and question waits, and turn outcomes, so the session row shows one honest status line.</li>
+        <li><strong>Review in place.</strong> Changes, Files, and History live beside the terminal in the same worktree; stage, discard, commit, and push as your own action.</li>
+        <li><strong>Your configuration or a provider.</strong> Leave the session on the machine's own OpenCode login and settings, or choose an explicit provider override in New Session.</li>
       </ul>
     </div>
   </section>
@@ -63,14 +65,15 @@
       <h2>Setup</h2>
       <ol class="feature-list">
         <li><strong>Install OpenCode</strong> using its official instructions, then confirm <code>opencode --version</code> works in your shell.</li>
-        <li><strong>Configure a provider</strong> in OpenCode outside Workbench and run one session, so the CLI's authentication and model selection are in place.</li>
-        <li><strong>Add the repository to Workbench</strong> and open it. The harness keeps its own credentials; Workbench does not store your provider keys.</li>
+        <li><strong>Run it once</strong> in a repository outside Workbench, so the CLI's authentication and settings are in place.</li>
+        <li><strong>Enroll the host that holds the repository</strong> and open the project in Workbench.</li>
+        <li><strong>Create or open a worktree</strong> and start a New Session there.</li>
       </ol>
       <p>
         If OpenCode is installed but Workbench does not see it, check that the
-        <code>opencode</code> executable is on the <code>PATH</code> of the shell
-        Workbench launches. On Windows, a WSL target needs OpenCode installed
-        inside the distro, not only on Windows.
+        <code>opencode</code> executable is on the <code>PATH</code> of the host
+        that runs the session. The managed TUI plugin needs OpenCode's full TUI;
+        a mini or headless mode skips it.
       </p>
     </div>
   </section>
@@ -79,34 +82,43 @@
     <div class="container">
       <h2>Launch and resume</h2>
       <p>
-        Create a new session from <strong>New worktree</strong>, choose OpenCode,
-        and give the task a scope. Workbench launches <code>opencode</code> in the
-        session checkout. Each session is independent: its own branch, its own
-        terminal, its own context.
+        Create a session from the worktree's <strong>New session…</strong> menu,
+        choose OpenCode, and either keep the machine configuration or pick a
+        provider. Workbench launches <code>opencode</code> in that worktree.
       </p>
       <p>
-        Workbench uses OpenCode's resume recipe: <code>--session $TOKEN</code>
-        when a session id was captured, and <code>--continue</code> as the
-        fallback. If the app restarts, the detached host keeps the PTY alive;
-        sleep a session to stop the process and keep the checkout, then wake it
-        to resume where the harness supports it.
+        Resume uses OpenCode's own recipe: <code>--session $TOKEN</code> when a
+        session id was captured, with <code>--continue</code> as the fallback.
+        Stopping a session keeps it in the tree; <strong>Resume</strong> relaunches
+        the harness, and the detached host keeps a live PTY alive across app
+        restarts.
+      </p>
+      <p>
+        OpenCode keeps its own permission prompts by default. If you explicitly
+        choose <strong>Start without prompts</strong>, Workbench passes
+        <code>--auto</code> for that session.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <h2>Task and review</h2>
+      <h2>Review the work</h2>
       <p>
-        Give the session a task statement with a goal, owned paths, a done-when
-        command, and an out-of-scope list. When the session finishes, review the
-        diff in its checkout: run the done-when command yourself, check files
-        outside the owned paths, and decide accept, revise, or reject.
+        Give the session a clear scope: a goal, owned paths, a verification
+        command, and an out-of-scope list. The statement is what makes the review
+        possible; without it, you are judging a diff against nothing.
       </p>
       <p>
-        A completed process is not an accepted task. For the workflow, read
-        <a href="/guides/review-ai-generated-code/">how to review AI-generated code</a>
-        and <a href="/guides/queue-coding-agent-tasks/">how to queue coding agent tasks</a>.
+        When the session finishes, review the diff in its checkout. Run the
+        verification yourself, check files outside the owned paths, then stage
+        and commit what should ship. Workbench does not accept, merge, or push
+        for you.
+      </p>
+      <p>
+        For the workflow, read
+        <a href="/guides/parallel-agents/">how to run multiple coding agents in parallel</a>
+        and <a href="/guides/review-ai-generated-code/">how to review AI-generated code</a>.
       </p>
     </div>
   </section>
@@ -115,11 +127,11 @@
     <div class="container">
       <h2>Status at a glance</h2>
       <p>
-        The session row shows the project, branch, target, and state. OpenCode
-        reports its running and waiting state through Workbench's native adapter;
-        a session that cannot report stays <code>unknown</code> rather than
-        guessing. Sleep a session to stop the process and keep the checkout;
-        wake it to resume where the harness supports it.
+        The session row shows the harness, branch, and a single status line. The
+        managed TUI plugin reports working, permission and question waits, and
+        turn outcomes; a session without a recent report stays
+        <code>unknown</code> rather than guessing. Open a session to mark it read;
+        failed or unexpected exits can be acknowledged in the Attention list.
       </p>
     </div>
   </section>
@@ -128,23 +140,21 @@
     <div class="container">
       <h2>A concrete task</h2>
       <p>
-        Task: “Move the provider configuration into a shared module.”
+        Task: “Fix token refresh when the API returns 401.”
       </p>
       <ol class="feature-list">
-        <li><strong>Create a worktree</strong> from main and name the branch after the task.</li>
-        <li><strong>Scope the session:</strong> owned paths <code>src/config/providers.ts</code> and its tests; model defaults and route tables are out of scope.</li>
-        <li><strong>Launch OpenCode</strong> in the session checkout with the task statement; its provider selection stays in the harness.</li>
-        <li><strong>Queue the task</strong> if you are running another session; one worktree per task.</li>
-        <li><strong>Review the diff</strong> in the checkout: run the config tests, check that every caller still resolves the provider, and look for a changed default.</li>
-        <li><strong>Decide</strong> accept, revise, or reject; merge after the combined result passes.</li>
+        <li><strong>Create a worktree</strong> from main and name the branch after the task, not the agent.</li>
+        <li><strong>Scope the session:</strong> owned paths <code>src/auth/**</code> and <code>tests/auth/**</code>; route tables and public types are out of scope.</li>
+        <li><strong>Launch OpenCode</strong> in the worktree and give it the task statement, including the verification command.</li>
+        <li><strong>Watch the activity line</strong> while it works; answer permissions in the harness's own terminal.</li>
+        <li><strong>Review the diff</strong> in the same checkout: run the auth tests, check for a skipped test, and look for changes outside the owned paths.</li>
+        <li><strong>Commit or push</strong> only after the combined result passes.</li>
       </ol>
       <p>
-        Provider settings are easy to change by accident. The review should
-        confirm that the refactor moved the configuration without changing which
-        model or endpoint a caller uses. If you use a local or self-hosted
-        endpoint, keep it configured in OpenCode; Workbench does not proxy model
-        traffic. The worktree and review gate are the same regardless of
-        provider; only the agent and its model change.
+        The agent's summary is not the review. The diff, the tests, and the
+        caller context are. If you want a second opinion, run the same task with
+        another harness in its own worktree and compare the diffs; do not share a
+        checkout.
       </p>
     </div>
   </section>
@@ -153,8 +163,8 @@
     <div class="container">
       <h2>Limits</h2>
       <ul class="feature-list">
-        <li><strong>Workbench does not change the agent.</strong> OpenCode's model behavior, provider configuration, and permissions are its own.</li>
-        <li><strong>Desktop only.</strong> Workbench is a desktop app; there is no mobile or remote server. If you need those, Orca is the broader tool.</li>
+        <li><strong>Workbench does not change the agent.</strong> OpenCode's model behavior, context management, and permissions are its own.</li>
+        <li><strong>Four harnesses.</strong> Workbench supports Claude Code, Codex, OpenCode, and Pi; it is not a generic launcher for arbitrary CLI agents.</li>
         <li><strong>Pre-1.0.</strong> Workbench is still changing; verify current behavior before standardizing a team on it.</li>
       </ul>
       <div class="actions">

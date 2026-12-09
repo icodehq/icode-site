@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Claude Code in iCode Workbench — parallel sessions</title>
-  <meta name="description" content="Run Claude Code in iCode Workbench: one worktree per session, a durable queue, native provider injection, and a review gate. Setup, status, and limits." />
+  <title>Claude Code in iCode Workbench — real terminals, worktree review</title>
+  <meta name="description" content="Run Claude Code in iCode Workbench: a real terminal inside a Git worktree, harness-reported activity, and review in the checkout where the agent worked." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../../assets/styles.css" />
@@ -21,9 +21,9 @@
       <h1>Claude Code in iCode Workbench</h1>
       <p class="lede">
         Claude Code is the CLI coding agent from Anthropic. In Workbench it runs
-        as one of the primary harnesses: each session gets its own Git worktree,
-        the task sits in a durable queue, and the diff is reviewed in the
-        checkout where it was made.
+        as itself in a real PTY inside a Git worktree: its TUI, credentials, and
+        permission prompts stay intact, and the diff is reviewed in the checkout
+        where it was made.
       </p>
       <!-- BEGIN:article-meta -->
       <!-- END:article-meta -->
@@ -41,8 +41,8 @@
       </ul>
       <p>
         Workbench does not change how Claude Code edits or compacts. It changes
-        where the session runs, how the task is tracked, and how the result is
-        reviewed.
+        where the session runs, how its activity is reported, and where the
+        result is reviewed.
       </p>
     </div>
   </section>
@@ -51,10 +51,11 @@
     <div class="container">
       <h2>Why run it in Workbench</h2>
       <ul class="feature-list">
-        <li><strong>One worktree per session.</strong> Two Claude Code sessions in one checkout can overwrite each other; Workbench gives each its own branch and working directory.</li>
-        <li><strong>A durable queue.</strong> A session is a process; a task has states. Workbench tracks queued, running, waiting, completed, and failed work.</li>
-        <li><strong>Native provider injection.</strong> Claude Code is one of the three harnesses (with Codex and OpenCode) that support provider endpoint injection and Mira's native assistant.</li>
-        <li><strong>Review in place.</strong> Files, Search, and Source Control live beside the terminal, scoped to the session checkout, with line notes and a separate review decision.</li>
+        <li><strong>Worktree-scoped sessions.</strong> Run Claude Code inside a managed worktree on its own branch. Files, diffs, and history stay scoped to that checkout, so parallel work does not collide.</li>
+        <li><strong>A real terminal that survives the window.</strong> The harness's own TUI runs in a PTY owned by a detached host. Quit the app, reopen it, and the session is still there.</li>
+        <li><strong>Harness-reported activity.</strong> Managed HTTP hooks report tool calls, permission and question waits, and turn outcomes, so the session row shows <strong>Working · tool</strong>, <strong>Needs you</strong>, or <strong>Finished</strong>.</li>
+        <li><strong>Review in place.</strong> Changes, Files, and History live beside the terminal in the same worktree; stage, discard, commit, and push as your own action.</li>
+        <li><strong>Your configuration or a provider.</strong> Leave the session on the machine's own Claude login, or choose an explicit provider override in New Session.</li>
       </ul>
     </div>
   </section>
@@ -65,12 +66,13 @@
       <ol class="feature-list">
         <li><strong>Install Claude Code</strong> using its official instructions, then confirm <code>claude --version</code> works in your shell.</li>
         <li><strong>Run it once</strong> in a repository outside Workbench, so the CLI's own authentication and settings are in place.</li>
-        <li><strong>Add the repository to Workbench</strong> and open it. No model configuration is required to start; the harness keeps its own credentials.</li>
+        <li><strong>Enroll the host that holds the repository</strong> and open the project in Workbench.</li>
+        <li><strong>Create or open a worktree</strong> and start a New Session there.</li>
       </ol>
       <p>
         If Claude Code is installed but Workbench does not see it, check that the
-        <code>claude</code> executable is on the <code>PATH</code> of the shell
-        Workbench launches. On Windows, a WSL target needs Claude Code installed
+        <code>claude</code> executable is on the <code>PATH</code> of the host that
+        runs the session. On Windows, a WSL host needs Claude Code installed
         inside the distro, not only on Windows.
       </p>
     </div>
@@ -80,34 +82,38 @@
     <div class="container">
       <h2>Launch and resume</h2>
       <p>
-        Create a new session from <strong>New worktree</strong>, choose Claude
-        Code, and give the task a scope. Workbench launches
-        <code>claude</code> in the session checkout. Each session is independent:
-        its own branch, its own terminal, its own context.
+        Create a session from the worktree's <strong>New session…</strong> menu,
+        choose Claude Code, and either keep the machine configuration or pick a
+        provider. Workbench launches <code>claude</code> in that worktree.
       </p>
       <p>
-        Workbench uses Claude Code's resume recipe: <code>--resume $TOKEN</code>
-        when a session id was captured, and <code>--continue</code> as the
-        fallback. If the app restarts, the detached host keeps the PTY alive;
-        sleep a session to stop the process and keep the checkout, then wake it
-        to resume where the harness supports it.
+        Resume uses Claude Code's own recipe: <code>--resume $TOKEN</code> when a
+        session id was captured, with <code>--continue</code> as the fallback.
+        Stopping a session keeps it in the tree; <strong>Resume</strong> relaunches
+        the harness, and the detached host keeps a live PTY alive across app
+        restarts.
+      </p>
+      <p>
+        Claude Code sessions start with <code>--dangerously-skip-permissions</code>
+        by design; this is not configurable in Workbench. The harness still owns
+        its prompts and model behavior.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <h2>Task and review</h2>
+      <h2>Review the work</h2>
       <p>
-        Give the session a task statement with a goal, owned paths, a done-when
-        command, and an out-of-scope list. The statement is what makes the
-        review possible; without it, you are judging a diff against nothing.
+        Give the session a clear scope: a goal, owned paths, a verification
+        command, and an out-of-scope list. The statement is what makes the review
+        possible; without it, you are judging a diff against nothing.
       </p>
       <p>
         When the session finishes, review the diff in its checkout. Run the
-        done-when command yourself, check files outside the owned paths, and
-        decide: accept, revise, or reject. A completed process is not an
-        accepted task.
+        verification yourself, check files outside the owned paths, then stage
+        and commit what should ship. Workbench does not accept, merge, or push
+        for you.
       </p>
       <p>
         For the workflow, read
@@ -121,11 +127,11 @@
     <div class="container">
       <h2>Status at a glance</h2>
       <p>
-        The session row shows the project, branch, target, and state. Claude Code
-        reports its running and waiting state through Workbench's native adapter;
-        a session that cannot report stays <code>unknown</code> rather than
-        guessing. Sleep a session to stop the process and keep the checkout;
-        wake it to resume where the harness supports it.
+        The session row shows the harness, branch, and a single status line.
+        Claude Code's managed hooks report tool calls, permission requests, and
+        turn endings; a session without a recent report stays
+        <code>unknown</code> rather than guessing. Open a session to mark it read;
+        failed or unexpected exits can be acknowledged in the Attention list.
       </p>
     </div>
   </section>
@@ -139,10 +145,10 @@
       <ol class="feature-list">
         <li><strong>Create a worktree</strong> from main and name the branch after the task, not the agent.</li>
         <li><strong>Scope the session:</strong> owned paths <code>src/auth/**</code> and <code>tests/auth/**</code>; route tables and public types are out of scope.</li>
-        <li><strong>Launch Claude Code</strong> in the session checkout and give it the task statement, including the done-when command.</li>
-        <li><strong>Queue the task</strong> if you have other work waiting; a slot limit of 1 is enough for the first run.</li>
-        <li><strong>Review the diff</strong> in the checkout: run the auth tests, check for a skipped test, and look for changes outside the owned paths.</li>
-        <li><strong>Decide</strong> accept, revise, or reject; merge only after the combined result passes.</li>
+        <li><strong>Launch Claude Code</strong> in the worktree and give it the task statement, including the verification command.</li>
+        <li><strong>Watch the activity line</strong> while it works; answer permission prompts in the harness's own terminal.</li>
+        <li><strong>Review the diff</strong> in the same checkout: run the auth tests, check for a skipped test, and look for changes outside the owned paths.</li>
+        <li><strong>Commit or push</strong> only after the combined result passes.</li>
       </ol>
       <p>
         The agent's summary is not the review. The diff, the tests, and the
@@ -158,7 +164,7 @@
       <h2>Limits</h2>
       <ul class="feature-list">
         <li><strong>Workbench does not change the agent.</strong> Claude Code's model behavior, context management, and tool permissions are its own.</li>
-        <li><strong>Desktop only.</strong> Workbench is a desktop app; there is no mobile or remote server. If you need those, Orca is the broader tool.</li>
+        <li><strong>Four harnesses.</strong> Workbench supports Claude Code, Codex, OpenCode, and Pi; it is not a generic launcher for arbitrary CLI agents.</li>
         <li><strong>Pre-1.0.</strong> Workbench is still changing; verify current behavior before standardizing a team on it.</li>
       </ul>
       <div class="actions">

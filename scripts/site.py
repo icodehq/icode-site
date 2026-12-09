@@ -62,8 +62,6 @@ OG_ALT_KEY = "social.imageAlt"
 ARTICLE_ROUTES = {
     "blog/context-management",
     "blog/agent-review-workflow",
-    "blog/agent-task-queue",
-    "blog/mira-cross-project-assistant",
     "guides/parallel-agents",
     "guides/fix-a-failing-test",
     "guides/refactor-a-module",
@@ -72,21 +70,16 @@ ARTICLE_ROUTES = {
     "guides/what-is-an-agent-development-environment",
     "guides/from-one-agent-to-a-fleet",
     "guides/agent-worktrees-explained",
-    "guides/queue-coding-agent-tasks",
     "guides/review-ai-generated-code",
     "guides/run-claude-code-in-parallel",
     "guides/parallel-agents-without-merge-conflicts",
     "guides/worktrees-vs-branches",
     "guides/how-many-agents-in-parallel",
-    "guides/agent-task-states",
     "guides/agent-review-checklist",
     "workbench/migrate-from-orca",
     "workbench/agents/claude-code",
     "workbench/agents/codex",
     "workbench/agents/opencode",
-    "workbench/agents/cursor-cli",
-    "workbench/agents/gemini-cli",
-    "workbench/agents/copilot",
 }
 
 # Routes that exist only in English. They are built once, canonicalized to the
@@ -96,77 +89,61 @@ ENGLISH_ONLY_ROUTES = {
     "guides/what-is-an-agent-development-environment",
     "guides/from-one-agent-to-a-fleet",
     "guides/agent-worktrees-explained",
-    "guides/queue-coding-agent-tasks",
     "guides/review-ai-generated-code",
     "guides/run-claude-code-in-parallel",
     "guides/parallel-agents-without-merge-conflicts",
     "guides/worktrees-vs-branches",
     "guides/how-many-agents-in-parallel",
-    "guides/agent-task-states",
     "guides/agent-review-checklist",
     "workbench/migrate-from-orca",
     "workbench/agents/claude-code",
     "workbench/agents/codex",
     "workbench/agents/opencode",
-    "workbench/agents/cursor-cli",
-    "workbench/agents/gemini-cli",
-    "workbench/agents/copilot",
     "changelog",
     "privacy",
     "compare/orca",
     "blog/agent-review-workflow",
-    "blog/agent-task-queue",
-    "blog/mira-cross-project-assistant",
 }
 
 # Update a route only when its page content actually changes. These dates drive
 # sitemap <lastmod> and TechArticle dateModified; they must not follow the build.
 CONTENT_DATES = {
-    "": "2026-11-23",
-    "workbench": "2026-11-23",
-    "agent": "2026-11-23",
-    "about": "2026-11-23",
-    "faq": "2026-11-23",
+    "": "2026-12-09",
+    "workbench": "2026-12-09",
+    "agent": "2026-12-09",
+    "about": "2026-12-09",
+    "faq": "2026-12-09",
     "get-started": "2026-11-09",
     "first-investigation": "2026-11-09",
-    "blog": "2026-11-09",
-    "blog/context-management": "2026-11-23",
-    "blog/agent-review-workflow": "2026-11-23",
-    "blog/agent-task-queue": "2026-11-23",
-    "blog/mira-cross-project-assistant": "2026-11-23",
-    "guides": "2026-11-09",
-    "guides/parallel-agents": "2026-11-23",
+    "blog": "2026-12-09",
+    "blog/context-management": "2026-12-09",
+    "blog/agent-review-workflow": "2026-12-09",
+    "guides": "2026-12-09",
+    "guides/parallel-agents": "2026-12-09",
     "guides/fix-a-failing-test": "2026-11-23",
     "guides/refactor-a-module": "2026-11-23",
     "guides/track-down-a-bug": "2026-11-23",
     "guides/automate-in-ci": "2026-11-23",
-    "guides/what-is-an-agent-development-environment": "2026-11-24",
-    "guides/from-one-agent-to-a-fleet": "2026-11-24",
-    "guides/agent-worktrees-explained": "2026-11-24",
-    "guides/queue-coding-agent-tasks": "2026-11-24",
-    "guides/review-ai-generated-code": "2026-11-24",
-    "guides/run-claude-code-in-parallel": "2026-11-24",
-    "guides/parallel-agents-without-merge-conflicts": "2026-11-24",
+    "guides/what-is-an-agent-development-environment": "2026-12-09",
+    "guides/from-one-agent-to-a-fleet": "2026-12-09",
+    "guides/agent-worktrees-explained": "2026-12-09",
+    "guides/review-ai-generated-code": "2026-12-09",
+    "guides/run-claude-code-in-parallel": "2026-12-09",
+    "guides/parallel-agents-without-merge-conflicts": "2026-12-09",
     "guides/worktrees-vs-branches": "2026-11-24",
-    "guides/how-many-agents-in-parallel": "2026-11-24",
-    "guides/agent-task-states": "2026-11-24",
-    "guides/agent-review-checklist": "2026-11-24",
-    "workbench/migrate-from-orca": "2026-11-24",
-    "workbench/agents/claude-code": "2026-11-24",
-    "workbench/agents/codex": "2026-11-24",
-    "workbench/agents/opencode": "2026-11-24",
-    "workbench/agents/cursor-cli": "2026-11-24",
-    "workbench/agents/gemini-cli": "2026-11-24",
-    "workbench/agents/copilot": "2026-11-24",
-    "changelog": "2026-11-24",
+    "guides/how-many-agents-in-parallel": "2026-12-09",
+    "guides/agent-review-checklist": "2026-12-09",
+    "workbench/migrate-from-orca": "2026-12-09",
+    "workbench/agents/claude-code": "2026-12-09",
+    "workbench/agents/codex": "2026-12-09",
+    "workbench/agents/opencode": "2026-12-09",
+    "changelog": "2026-12-09",
     "privacy": "2026-11-25",
-    "compare/orca": "2026-11-24",
+    "compare/orca": "2026-12-09",
 }
 ARTICLE_PUBLISHED = {
     "blog/context-management": "2026-10-14",
     "blog/agent-review-workflow": "2026-11-23",
-    "blog/agent-task-queue": "2026-11-23",
-    "blog/mira-cross-project-assistant": "2026-11-23",
     "guides/parallel-agents": "2026-11-23",
     "guides/fix-a-failing-test": "2026-10-14",
     "guides/refactor-a-module": "2026-10-14",
@@ -175,21 +152,16 @@ ARTICLE_PUBLISHED = {
     "guides/what-is-an-agent-development-environment": "2026-11-24",
     "guides/from-one-agent-to-a-fleet": "2026-11-24",
     "guides/agent-worktrees-explained": "2026-11-24",
-    "guides/queue-coding-agent-tasks": "2026-11-24",
     "guides/review-ai-generated-code": "2026-11-24",
     "guides/run-claude-code-in-parallel": "2026-11-24",
     "guides/parallel-agents-without-merge-conflicts": "2026-11-24",
     "guides/worktrees-vs-branches": "2026-11-24",
     "guides/how-many-agents-in-parallel": "2026-11-24",
-    "guides/agent-task-states": "2026-11-24",
     "guides/agent-review-checklist": "2026-11-24",
     "workbench/migrate-from-orca": "2026-11-24",
     "workbench/agents/claude-code": "2026-11-24",
     "workbench/agents/codex": "2026-11-24",
     "workbench/agents/opencode": "2026-11-24",
-    "workbench/agents/cursor-cli": "2026-11-24",
-    "workbench/agents/gemini-cli": "2026-11-24",
-    "workbench/agents/copilot": "2026-11-24",
 }
 PRODUCTS = {
     "workbench": {
@@ -292,22 +264,6 @@ def _og_locale(locale: dict) -> str:
 
 def _og_image() -> str:
     return SITE_ORIGIN + OG_DEFAULT_PATH
-
-
-def hero_preload(route: str) -> str:
-    if route not in ("", "workbench"):
-        return ""
-    srcset = (
-        "/assets/workbench/shell-640.avif 640w, "
-        "/assets/workbench/shell-1280.avif 1280w, "
-        "/assets/workbench/shell-1600.avif 1600w"
-    )
-    return (
-        '<link rel="preload" as="image" type="image/avif" fetchpriority="high" '
-        'href="/assets/workbench/shell-1280.avif" '
-        f'imagesrcset="{srcset}" '
-        'imagesizes="(max-width: 808px) calc(100vw - 3rem), 712px" />'
-    )
 
 
 def social_meta(locale: dict, route: str, meta: dict, ui: dict) -> str:
@@ -484,7 +440,6 @@ def json_ld(locale: dict, route: str, meta: dict, ui: dict) -> str:
 
 def head_extra(locale: dict, route: str, meta: dict, ui: dict) -> str:
     parts = [
-        hero_preload(route),
         head_links(locale, route),
         social_meta(locale, route, meta, ui),
         json_ld(locale, route, meta, ui),
@@ -915,10 +870,9 @@ def social_meta_ok() -> list[str]:
                         issues.append(f"{page}: WebPage URL/language mismatch")
 
         if route in ("", "workbench"):
-            if not any("shell-1600.avif" in value for value in meta.srcsets):
-                issues.append(f"{page}: missing AVIF hero srcset")
-            if not any("shell-1280.avif" in value for value in meta.links):
-                issues.append(f"{page}: missing AVIF hero preload")
+            # Product screenshots are intentionally absent until the 0.48
+            # workbench UI is captured; no hero source is required.
+            pass
 
     return issues
 

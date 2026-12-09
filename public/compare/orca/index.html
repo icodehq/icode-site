@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Orca IDE Alternative: iCode Workbench vs Orca (2026)</title>
-  <meta name="description" content="Looking for an Orca IDE alternative? Compare iCode Workbench and Orca on task queues, worktrees, review, remote access, mobile, licensing, and maturity." />
+  <meta name="description" content="Looking for an Orca IDE alternative? Compare iCode Workbench and Orca on worktrees, harnesses, multi-host access, review, mobile, licensing, and maturity." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../assets/styles.css" />
@@ -20,27 +20,29 @@
       <p class="eyebrow">iCode Workbench · Comparison</p>
       <h1>Orca IDE alternative: iCode Workbench vs Orca</h1>
       <p class="lede">
-        iCode Workbench is an Orca IDE alternative for teams that want a local,
-        review-first task queue rather than a broad, multi-surface agent IDE.
-        Both run CLI coding agents in isolated Git worktrees. The difference is
-        what happens after the agent finishes.
+        iCode Workbench is an Orca IDE alternative for people who want their
+        agents and their review in one workbench across every machine they use.
+        Both run CLI coding agents against Git worktrees. The difference is in
+        how many hosts, harnesses, and review surfaces the tool owns.
       </p>
       <p>
         Orca is the broader agent IDE: chat and terminal, an embedded browser,
-        Slack, Linear, and GitHub bots, remote servers, and mobile companions.
-        Workbench is narrower: a durable queue, a review gate, and a bounded
-        assistant that cannot merge or push.
+        Slack, Linear, and GitHub bots, remote servers, and native mobile
+        companions. Workbench is narrower: a host tree, real harness terminals,
+        Git worktrees, review in the checkout, and a self-hosted web client. It
+        does not try to be the assistant that decides the work.
       </p>
       <div class="actions">
         <a class="button button-primary" href="/workbench/">Explore iCode Workbench</a>
         <a class="button" href="/guides/parallel-agents/">Read the parallel-agents guide</a>
       </div>
       <p class="muted">
-        Last verified 2026-11-23 against
-        <a href="https://orca.dev/" rel="noopener">orca.dev</a>,
-        <a href="https://github.com/stablyai/orca" rel="noopener">the Orca repository</a>,
-        and the iCode Workbench product page. iCode Workbench is our product.
-        Both products change quickly; verify current details before deciding.
+        Workbench details verified 2026-12-09 against the 0.48 release. Orca
+        details were last verified 2026-11-23 against
+        <a href="https://orca.dev/" rel="noopener">orca.dev</a> and
+        <a href="https://github.com/stablyai/orca" rel="noopener">the Orca repository</a>.
+        iCode Workbench is our product. Both products change quickly; verify
+        current details before deciding.
       </p>
       <p class="muted"><em>This comparison is currently available in English only.</em></p>
     </div>
@@ -56,18 +58,18 @@
           <p>
             Orca fits teams that want chat and terminal in one surface, an
             embedded browser with Design Mode, bots in Slack, Linear, and GitHub,
-            remote servers or SSH worktrees, mobile companions, and an MIT
+            remote servers or SSH worktrees, native mobile companions, and an MIT
             license. It is the closer drop-in for a multi-surface agent workflow.
           </p>
         </article>
         <article class="card">
           <span class="tag">Choose iCode Workbench</span>
-          <h3>You want a review-first task queue.</h3>
+          <h3>You want worktrees and review across your machines.</h3>
           <p>
-            Workbench fits teams that want a local control room: a durable queue
-            with a 1–4 slot limit, explicit task states, review where the agent
-            worked, a separate review decision, and Mira watching the real queue
-            without the power to approve, merge, push, or edit code.
+            Workbench fits people who already use Claude Code, Codex, OpenCode,
+            or Pi and want one tree of local, WSL, and remote hosts; one workspace
+            per worktree; and Changes, Files, and History beside the terminal. No
+            assistant decides for you, and no hosted service sits in the middle.
           </p>
         </article>
       </div>
@@ -78,11 +80,11 @@
     <div class="container">
       <h2>What is an Orca IDE alternative?</h2>
       <p>
-        An Orca IDE alternative is a desktop agent development environment (ADE)
-        that runs multiple CLI coding agents in parallel, usually one Git
-        worktree per task. People look for one when they want a different task
-        model, a stricter review gate, a local-only workflow, or a narrower tool
-        that does less but does it deliberately.
+        An Orca IDE alternative is an agent development environment (ADE) that
+        runs CLI coding agents against isolated checkouts and gives you a place
+        to review their work. People look for one when they want a different
+        review model, a different set of hosts or harnesses, a self-hosted
+        workflow, or a narrower tool that does less but does it deliberately.
       </p>
       <p class="muted">
         “Orca” is also the name of unrelated products. This page is about the
@@ -104,31 +106,30 @@
       </p>
       <ol class="feature-list">
         <li>
-          <strong>They want a task queue, not a session list.</strong> Orca
-          orchestrates agents and automations. Workbench makes the queue itself
-          the primary object: durable tasks, explicit states, retries as new
-          attempts, and schedules that create ordinary queued tasks.
+          <strong>They already run agents on more than one machine.</strong>
+          Workbench treats hosts, projects, worktrees, and sessions as one tree.
+          A local machine, a WSL distro, and a remote box can all be enrolled,
+          and the desktop and browser clients see the same state.
         </li>
         <li>
-          <strong>They want review to be a gate.</strong> In Workbench, a
-          completed process is not an accepted task. The review decision is
-          separate from process exit, so a task can finish and still be
-          rejected.
+          <strong>They want the agent's own terminal.</strong> Workbench runs the
+          harness itself in a real PTY, with its TUI, credentials, and permission
+          prompts intact. It does not replace the agent with a chat surface.
         </li>
         <li>
-          <strong>They want local-only.</strong> No remote server, no cloud
-          workspace, no mobile companion. Projects, sessions, worktrees, tasks,
-          and schedules live on the machine.
+          <strong>They want review in the checkout.</strong> Changes, Files, and
+          History are scoped to the worktree the agent edited. Stage, discard,
+          commit, amend, push, pull, and merge without leaving the workbench.
         </li>
         <li>
-          <strong>They want a bounded assistant.</strong> Mira reads the real
-          queue and routes attention, but has no shell and cannot approve,
-          merge, push, or edit project code.
+          <strong>They want no assistant deciding the work.</strong> Workbench
+          has no bots or automatic merge path. It reports what needs attention
+          and leaves the review, merge, and push decisions to a person.
         </li>
       </ol>
       <p>
-        None of these makes Orca worse. They describe a different bet about
-        where the hard part of running a fleet is.
+        None of these makes Orca worse. They describe a different bet about where
+        the hard part of running agents is.
       </p>
     </div>
   </section>
@@ -149,11 +150,11 @@
           <tbody>
             <tr>
               <th><a href="/workbench/">iCode Workbench</a></th>
-              <td>Local, review-first task queue for a fleet of CLI agents</td>
+              <td>Worktrees, harness terminals, and review across local, WSL, and remote hosts</td>
             </tr>
             <tr>
               <th><a href="https://orca.dev/" rel="noopener">Orca</a></th>
-              <td>Broad agent IDE: chat, embedded browser, bots, remote servers, mobile</td>
+              <td>Broad agent IDE: chat, embedded browser, bots, remote servers, native mobile</td>
             </tr>
             <tr>
               <th><a href="https://conductor.build/" rel="noopener">Conductor</a></th>
@@ -175,13 +176,10 @@
         </table>
       </div>
       <p class="muted">
-        Licenses and platform support differ and change; verify on each
-        project's site. Workbench is AGPL-3.0 and pre-1.0. Orca is MIT and on a
-        1.4.x release line.
+        Licenses and platform support differ and change; verify on each project's
+        site. Workbench is AGPL-3.0 and pre-1.0. Orca is MIT and on a 1.4.x
+        release line.
       </p>
-      <div class="actions">
-        <a class="button button-primary" href="/workbench/#install">Get iCode Workbench</a>
-      </div>
     </div>
   </section>
 
@@ -196,7 +194,7 @@
           <tbody>
             <tr>
               <th>Best for</th>
-              <td>A local, review-first queue for a fleet of CLI agents</td>
+              <td>Worktrees and review across local, WSL, and remote hosts</td>
               <td>A broad agent IDE with chat, terminal, bots, remote, and mobile</td>
             </tr>
             <tr>
@@ -215,48 +213,43 @@
               <td>macOS, Windows, Linux</td>
             </tr>
             <tr>
-              <th>Mobile</th>
-              <td>Not listed in current product docs</td>
-              <td>iOS and Android companion apps (beta)</td>
+              <th>Browser access</th>
+              <td>A self-hosted web client with accounts and admin/member roles; responsive mobile layout</td>
+              <td>Not listed as a browser workbench; native mobile companion apps are</td>
             </tr>
             <tr>
               <th>Agents</th>
-              <td>44 launchable CLI agents; 21 with managed status hooks</td>
+              <td>Four first-class harnesses: Claude Code, Codex, OpenCode, Pi</td>
               <td>Any CLI agent; named integrations include Claude Code, Codex, Cursor CLI, Copilot, Gemini, and OpenCode</td>
             </tr>
             <tr>
               <th>Isolation</th>
-              <td>One Git worktree per session; a queued task runs in a session</td>
+              <td>A primary checkout plus managed Git worktrees; sessions, files, and diffs are worktree-scoped</td>
               <td>One Git worktree per task, with its own terminal and browser tab</td>
             </tr>
             <tr>
-              <th>Task model</th>
-              <td>Durable queue, 1–4 slots, explicit states, schedules, retries as new attempts</td>
-              <td>Agent orchestration, scheduled automations, and bot triggers</td>
+              <th>Activity</th>
+              <td>Harness-reported: Claude hooks and OSC 7501, OpenCode plugin, Codex/Pi OSC 7501; one status line per session</td>
+              <td>Agent status surfaces; chat and terminal views</td>
             </tr>
             <tr>
               <th>Review</th>
-              <td>Files, Search, and Source Control in the session checkout; line notes; stage, commit, amend, push, cherry-pick, revert, reset; review decision separate from process exit</td>
+              <td>Changes, Files, and History in the worktree; stage, discard, commit, amend, fetch, pull, push, publish, merge, conflicts</td>
               <td>Annotated diff review; draft commits and PRs; send review feedback or failed checks back to agents</td>
             </tr>
             <tr>
-              <th>Cross-project assistant</th>
-              <td>Mira reads projects, tasks, sessions, diffs, and review state; no shell; cannot approve, merge, push, or edit code</td>
-              <td>Bots and agent orchestration surfaces; a coordinator can split work across workers</td>
-            </tr>
-            <tr>
-              <th>Remote / SSH</th>
-              <td>Not listed in current product docs</td>
+              <th>Hosts</th>
+              <td>Local, managed WSL, and remote hosts enrolled with <code>icodelet</code>, in one tree</td>
               <td>Remote Orca Servers (beta), SSH worktrees, experimental cloud VMs</td>
             </tr>
             <tr>
               <th>Browser / Design Mode</th>
-              <td>Not listed in current product docs</td>
+              <td>Not a feature of the workbench</td>
               <td>Embedded Chromium; click an element to send its HTML/CSS and screenshot to an agent</td>
             </tr>
             <tr>
               <th>Slack / Linear / GitHub bots</th>
-              <td>Git operations in the session checkout; no Slack or Linear bot integration listed</td>
+              <td>None; iCode has no bot or assistant surface</td>
               <td>Bots in Slack, Linear, and GitHub</td>
             </tr>
             <tr>
@@ -273,8 +266,9 @@
         </table>
       </div>
       <p class="muted">
-        As of 2026-11-23. Orca details come from orca.dev and its public
-        repository; Workbench details come from the product documentation.
+        Workbench details as of 2026-12-09; Orca details as of 2026-11-23. Orca
+        claims come from orca.dev and its public repository; Workbench claims come
+        from the product documentation.
       </p>
     </div>
   </section>
@@ -286,10 +280,11 @@
         If any of these decide your workflow, Orca is the stronger choice today:
       </p>
       <ul class="feature-list">
-        <li><strong>Mobile.</strong> Orca ships beta iOS and Android companions. Workbench is a desktop product; no mobile app is listed.</li>
-        <li><strong>Remote and SSH.</strong> Orca supports remote servers, SSH worktrees, and experimental cloud VMs. Workbench is local.</li>
-        <li><strong>Browser and Design Mode.</strong> Orca embeds Chromium and can send a clicked element's HTML/CSS and screenshot to an agent. Workbench does not list that surface.</li>
-        <li><strong>Slack and Linear bots.</strong> Orca can take work from Slack, Linear, and GitHub. Workbench has Git operations in the session checkout, but no Slack or Linear bot integration listed.</li>
+        <li><strong>Native mobile apps.</strong> Orca ships beta iOS and Android companions. Workbench has a responsive web layout, not a native mobile app.</li>
+        <li><strong>SSH worktrees and cloud VMs.</strong> Orca supports SSH worktrees and experimental cloud VMs; Workbench reaches remote machines by enrolling an <code>icodelet</code> host.</li>
+        <li><strong>Browser and Design Mode.</strong> Orca embeds Chromium and can send a clicked element's HTML/CSS and screenshot to an agent. Workbench does not have that surface.</li>
+        <li><strong>Slack and Linear bots.</strong> Orca can take work from Slack, Linear, and GitHub. Workbench has no bot integration.</li>
+        <li><strong>More agents without limits.</strong> Orca says any CLI agent can run in it. Workbench is deliberately limited to four first-class harnesses.</li>
         <li><strong>Maturity.</strong> Orca is on a 1.4.x public release line. Workbench is pre-1.0 and changing quickly.</li>
         <li><strong>License.</strong> Orca is MIT. Workbench is AGPL-3.0. If your organization cannot accept AGPL-3.0, that is a decisive difference.</li>
       </ul>
@@ -305,13 +300,13 @@
       <h2>Where Workbench is different</h2>
       <p>
         Workbench is not trying to be a smaller Orca. It makes four different
-        bets about how a fleet should be run.
+        bets about how agents should be run.
       </p>
       <ol class="feature-list">
-        <li><strong>A task queue, not just a session list.</strong> Workbench queues durable tasks with a global 1–4 slot limit and explicit states: queued, dispatching, running, waiting, completed, failed, cancelled. A retry is a new attempt, not an erased failure. Schedules create ordinary queued tasks on a cadence.</li>
-        <li><strong>Review is a gate, not a summary.</strong> The review happens in the checkout where the agent worked: Files, Search, and Source Control, with line notes and commit/amend/push/cherry-pick/revert/reset. A review decision is separate from process exit, so a completed task can still be rejected.</li>
-        <li><strong>Mira is deliberately bounded.</strong> Mira reads the real projects, tasks, sessions, diffs, and review state across repositories. She has no shell and cannot approve a proposal, decide a review, merge, push, or edit project code. She tells you what needs you; the judgment stays with you.</li>
-        <li><strong>Status hooks over guesses.</strong> 21 of the 44 agents have managed status hooks. Agents without a hook stay <code>unknown</code> rather than showing a false <code>running</code>. In a fleet, a false green is worse than an honest unknown.</li>
+        <li><strong>The worktree is the unit, not the chat.</strong> A repository opens its primary checkout and any managed worktrees. Each worktree is a workspace with terminals, files, and diffs, and every review surface stays scoped to it.</li>
+        <li><strong>Hosts are first-class.</strong> Local, WSL, and remote machines share one tree. The desktop app embeds the host and API; the same workbench can be served by a standalone API for browser access.</li>
+        <li><strong>Activity comes from the harness.</strong> Claude hooks, OpenCode's plugin, and Codex/Pi OSC 7501 feed one status line per session. Activity is advisory and resets on host restart instead of showing a stale green.</li>
+        <li><strong>No assistant owns the decision.</strong> Workbench does not queue tasks, dispatch bots, or merge on its own. It shows the diff, names what needs you, and leaves accept/reject/merge/push to a person.</li>
       </ol>
     </div>
   </section>
@@ -320,22 +315,23 @@
     <div class="container">
       <h2>The practical difference</h2>
       <p>
-        Imagine five independent tasks: an auth fix, a billing refactor, a flaky
-        test, a migration, and a docs update. In Orca, you can fan out the work
-        across worktrees, use the embedded browser and Design Mode for UI tasks,
-        route Slack or Linear requests into the same workspace, and check in from
-        your phone.
+        Imagine the same repository on a laptop, a WSL distro, and a build box,
+        with agents working on three branches. In Orca, you fan out work across
+        worktrees, use the embedded browser and Design Mode for UI tasks, route
+        Slack or Linear requests into the workspace, and check in from your
+        phone.
       </p>
       <p>
-        In Workbench, you queue the same tasks into a bounded queue, watch the
-        states, review each diff in its own checkout, and decide what merges.
-        There is no phone app and no remote server. The bet is that the queue and
-        the review gate are the hard parts, and that a local, opinionated tool
-        should do those well before adding surfaces.
+        In Workbench, all three hosts appear in one tree. You open the worktree
+        where an agent is working, watch its activity line, and review the diff
+        in the same checkout. There is no phone app, no bot intake, and no
+        assistant between you and the merge. The bet is that the worktree, the
+        terminal, and the review gate are the hard parts, and that a local,
+        opinionated tool should do those well before adding surfaces.
       </p>
       <p>
         Neither bet is universally right. Pick the one that matches the failure
-        you are actually trying to prevent: lost work across surfaces, or
+        you are actually trying to prevent: work scattered across surfaces, or
         unreviewed agent output entering main.
       </p>
     </div>
@@ -345,20 +341,21 @@
     <div class="container">
       <h2>How to switch from Orca to iCode Workbench</h2>
       <p>
-        You do not need to migrate a queue. Start with one task and keep Orca
-        installed while you evaluate. For the full checklist, read
+        Start with one repository and keep Orca installed while you evaluate. For
+        the full checklist, read
         <a href="/workbench/migrate-from-orca/">migrate from Orca to iCode Workbench</a>.
       </p>
       <ol class="feature-list">
         <li><strong>Install Workbench.</strong> Keep Orca installed; the two tools can coexist on the same machine.</li>
-        <li><strong>Open the same repository.</strong> Workbench creates a worktree per session. Existing Orca worktrees are untouched.</li>
-        <li><strong>Move one task, not the whole queue.</strong> Queue a single task and set the slot limit to 1. Pick a task that needs review, not a trivial one.</li>
-        <li><strong>Review in the checkout where the agent worked.</strong> Use Files, Search, and Source Control; make the review decision separately from process exit.</li>
-        <li><strong>Decide after a week.</strong> If you need mobile, remote servers, Design Mode, or Slack/Linear bots, keep Orca for those and use Workbench for review-gated work.</li>
+        <li><strong>Enroll the machine that holds the repository.</strong> The desktop app starts a local host; add a WSL or remote host if the checkout lives there.</li>
+        <li><strong>Open the repository and create a worktree.</strong> Existing Orca worktrees are untouched; the primary checkout stays available.</li>
+        <li><strong>Start a session.</strong> Pick Claude Code, Codex, OpenCode, or Pi, and choose the machine configuration or a provider.</li>
+        <li><strong>Review in the checkout where the agent worked.</strong> Use Changes, Files, and History; commit or push only after you decide.</li>
+        <li><strong>Decide after a week.</strong> If you need native mobile, Design Mode, SSH worktrees, or Slack/Linear bots, keep Orca for those and use Workbench for worktree-first review.</li>
       </ol>
       <p class="muted">
-        Tasks are not imported from Orca. There is no migration wizard; the unit
-        of migration is one task at a time.
+        Worktrees are not imported from Orca. There is no migration wizard; the
+        unit of migration is one repository and one worktree at a time.
       </p>
       <div class="actions">
         <a class="button button-primary" href="/workbench/#install">Install iCode Workbench</a>
@@ -372,19 +369,19 @@
       <h2>FAQ</h2>
       <details>
         <summary><strong>What is the best Orca IDE alternative?</strong></summary>
-        <p>It depends on the workflow. iCode Workbench is the closest fit for a local, review-first task queue. Conductor fits a polished Mac-only workflow, Paradev (formerly Superset) fits teams, Emdash fits cloud ticket-intake work, and Paseo fits remote or CLI control. If review is the bottleneck, start with Workbench.</p>
+        <p>It depends on the workflow. iCode Workbench is the closest fit for worktrees and review across local, WSL, and remote hosts. Conductor fits a polished Mac-only workflow, Paradev (formerly Superset) fits teams, Emdash fits cloud ticket-intake work, and Paseo fits remote or CLI control. If review is the bottleneck, start with Workbench.</p>
       </details>
       <details>
         <summary><strong>Is iCode Workbench a drop-in Orca replacement?</strong></summary>
-        <p>No. Orca is broader: mobile, remote servers, Design Mode, and Slack/Linear/GitHub bots. Workbench is a narrower, review-first desktop queue. If you need Orca's extra surfaces, use Orca.</p>
+        <p>No. Orca is broader: native mobile apps, Design Mode, SSH worktrees, cloud VMs, and Slack/Linear/GitHub bots. Workbench is narrower: four harnesses, a host tree, worktrees, and review. If you need Orca's extra surfaces, use Orca.</p>
       </details>
       <details>
         <summary><strong>Can I use both?</strong></summary>
-        <p>Yes. They are separate desktop tools and can coexist on the same machine. Some teams use Orca for broad agent work and Workbench for the tasks that need a review gate; others standardize on one.</p>
+        <p>Yes. They are separate tools and can coexist on the same machine. Some teams use Orca for broad agent work and Workbench for the repositories where review matters most; others standardize on one.</p>
       </details>
       <details>
-        <summary><strong>Does Workbench support remote or SSH worktrees?</strong></summary>
-        <p>Not currently listed in the product documentation. Workbench runs locally on Windows, Linux, and macOS. If remote execution is a requirement, Orca is the better fit today.</p>
+        <summary><strong>Does Workbench support remote machines?</strong></summary>
+        <p>Yes, by enrolling a host. A remote machine runs <code>icodelet</code>, and the workbench connects to it through the API. This is not the same as Orca's SSH worktrees or cloud VMs; the checkout must live on the enrolled host.</p>
       </details>
       <details>
         <summary><strong>Is Workbench free?</strong></summary>
@@ -392,7 +389,7 @@
       </details>
       <details>
         <summary><strong>Which tool supports more agents?</strong></summary>
-        <p>Orca says any CLI agent can run in it and lists named integrations. Workbench lists 44 launchable CLI agents, with managed status hooks for 21. The counts are not directly comparable; check the specific agent you need in each tool.</p>
+        <p>Orca says any CLI agent can run in it and lists named integrations. Workbench supports four first-class harnesses: Claude Code, Codex, OpenCode, and Pi. Check the specific agent you need in each tool.</p>
       </details>
     </div>
   </section>
@@ -404,8 +401,8 @@
         iCode Workbench is our product. We compared public documentation and the
         products' documented behavior. Orca claims link to orca.dev and its
         public repository; Workbench claims come from the product documentation.
-        Last verified 2026-11-23. We update this page when either product ships a
-        major change.
+        Workbench was re-verified on 2026-12-09; Orca details remain from
+        2026-11-23. We update this page when either product ships a major change.
       </p>
     </div>
   </section>

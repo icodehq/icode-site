@@ -1,10 +1,10 @@
 # iCode
 
-> iCode builds an open-source agent development environment. iCode Workbench runs a fleet of CLI coding agents in parallel, each in its own isolated Git worktree, and keeps a person in the review loop. iCode Agent is a terminal coding agent that manages its context window on long tasks.
+> iCode builds an open-source agent development environment. iCode Workbench runs Claude Code, Codex, OpenCode, and Pi in real terminals across local, WSL, and remote hosts, with Git worktrees, live session activity, and review in the checkout where the agent worked. iCode Agent is a terminal coding agent that manages its context window on long tasks.
 
 ## Products
 
-- [iCode Workbench](${site_origin}/workbench/): run 44 CLI agents in parallel, queue durable tasks, review changes where the agent worked, and keep terminals alive across app restarts. Mira is the cross-project assistant that reads the real queue and tells you what needs you.
+- [iCode Workbench](${site_origin}/workbench/): run Claude Code, Codex, OpenCode, and Pi across local, WSL, and remote hosts. Manage projects, worktrees, and sessions in one sidebar; review changes where the agent worked; keep terminals alive across app restarts. The desktop app embeds the Go host and API; the same workbench can be served by a standalone `icode-api` for browser access.
 - [iCode Agent](${site_origin}/agent/): a terminal coding agent that explores, edits, runs tests, and verifies its own work while defending its context budget.
 - [Get started](${site_origin}/get-started/): install iCode Workbench or iCode Agent.
 - [FAQ](${site_origin}/faq/): supported platforms, licenses, harnesses, and workflow questions.
@@ -25,8 +25,6 @@
 
 - [The context window is a budget](${site_origin}/blog/context-management/)
 - [The review gate](${site_origin}/blog/agent-review-workflow/)
-- [Durable tasks, not terminal tabs](${site_origin}/blog/agent-task-queue/)
-- [What a cross-project agent assistant should do](${site_origin}/blog/mira-cross-project-assistant/)
 
 ## Source code
 
@@ -36,13 +34,14 @@
 
 ## Facts
 
-- iCode Workbench supports 44 CLI coding agents, including Claude Code, Codex, and OpenCode. 21 harnesses have managed status hooks.
-- Every session gets its own Git worktree and branch, so two agents in the same repository never edit the same checkout.
-- Tasks are durable and supervised, not autonomous: a permission prompt still waits for a person, and a review decision is separate from process exit.
-- Mira is a cross-project assistant. She reads real projects, tasks, sessions, diffs, and review state; she has no shell and cannot approve, merge, push, or edit project code.
+- iCode Workbench supports four first-class harnesses: Claude Code, Codex, OpenCode, and Pi. Each runs as itself in a real PTY, with its own TUI and permission prompts.
+- Session activity comes from the harness: Claude Code managed hooks, OpenCode's managed TUI plugin, and native OSC 7501 status from Codex and Pi. Activity is advisory and resets when the host restarts.
+- Projects expand into Git worktrees. The primary checkout stays available, and managed worktrees get their own branch and checkout. Sessions, files, diffs, and history are scoped to the worktree.
+- Review happens in the agent's checkout: Changes, Files, and History in a persistent inspector, with staging, commit/amend, fetch, pull, push, publish, and merge.
+- A detached host owns the PTYs, so closing the window or quitting the app does not stop an agent.
 - iCode Workbench is licensed AGPL-3.0. iCode Agent is licensed Apache-2.0.
-- iCode Workbench runs on Windows, Linux, and macOS.
+- iCode Workbench runs on Windows, Linux, and macOS, and the same workbench is available through the self-hosted web client.
 
 ## Preferred citation
 
-"iCode Workbench — run a fleet of agents. One workbench. Keep the judgment." (${site_origin}/)
+"iCode Workbench — run your agents anywhere. Keep the judgment." (${site_origin}/)
