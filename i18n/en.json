@@ -1787,7 +1787,6 @@
       },
       "blocks": {
         "0a046cdfef2f": "Download the latest release",
-        "0b652b54c517": "Open Files beside the diff and work in the worktree the agent is editing. Monaco adds editing, quick diffs against HEAD, inline blame when you want it, and file history; the explorer can create, rename, move, trash, restore, and undo.",
         "0b8f02ec1be5": "Source Control is worktree-scoped; it does not manage stashes, tags, submodules, or arbitrary branch checkouts.",
         "0c77991f082d": "View on GitHub",
         "126808a24492": "A session without a provider runs on the host's own CLI configuration: its login, settings, and environment. A provider is an explicit per-session override with a model endpoint and key, managed in Settings. A provider that was removed fails with a clear message, not a generic host error.",
@@ -1808,6 +1807,7 @@
         "40d4170e94d3": "Status from the agent, not from the screen.",
         "43165c8de740": "One environment, from first prompt to reviewed change.",
         "4a215bf99f6d": "<strong>Build from source.</strong> Requirements: Node 24.x (the repository pins 24.15.0), Corepack with pnpm 11.16.0, Go 1.26, Git, and at least one harness on <code>PATH</code>. Linux also needs <code>build-essential</code> and <code>python3</code>; macOS needs Xcode Command Line Tools.",
+        "4c56d45ae542": "Open Files beside the diff and work in the worktree the agent is editing. Monaco adds editing, quick diffs against HEAD, inline blame when you want it, and file history; the explorer can create, rename, move, trash, restore, and undo. Markdown opens as a GitHub-style preview with a Source toggle, images preview in place, and PDFs open read-only with continuous scroll, text selection, find, and zoom — pages stream from the host in bounded ranges, so a large document opens without copying the whole file.",
         "4cd09b21b568": "Session rows carry a colored state dot and one status line: <strong>Working · tool</strong>, <strong>Needs you</strong>, <strong>Needs permission</strong>, <strong>Needs an answer</strong>, <strong>Finished</strong>, <strong>Finished with errors</strong>, <strong>Stopped</strong> (with a real exit code), or <strong>Failed</strong>. Unread activity is emphasized.",
         "4f17d3d2f83b": "Packaging details and platform notes are in the <a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">repository README</a>. For the publicly available terminal agent, see <a href=\"../agent/\">iCode Agent</a>.",
         "5192a62b748d": "iCode does not send OS notifications. Waiting and unread sessions appear in the in-app Attention list and session rows.",
@@ -1827,7 +1827,6 @@
         "78c8fced4f4d": "Every repository has its primary checkout plus any number of managed Git worktrees on their own branches. Sessions, files, diffs, and history are scoped to the worktree you opened, so parallel work never edits the same checkout by accident. One worktree can hold more than one session.",
         "814b2520869e": "Terminals",
         "8301229c3f40": "Desktop and browser, one source of truth.",
-        "839ae9c01883": "Open Files beside the terminal and work in the same worktree the agent is editing. Create, rename, duplicate, move, trash, and undo; search the tree; Monaco adds editing, quick diffs against HEAD, inline blame, and file history. Unsaved buffers survive an ordinary restart through hot exit.",
         "87b7c08baed1": "Providers",
         "9215d244187f": "<strong>Codex.</strong> Native OSC 7501 and titles. Working, needs you, and finished; no tool name.",
         "950b9a0c4f2d": "Activity is advisory. It never changes process state, and a host restart resets it to <code>unknown</code> rather than showing stale work.",
@@ -1852,6 +1851,7 @@
         "ebaba80efb36": "Hosts, worktrees, and sessions on the left; the diff under review in the center; Changes in the inspector.",
         "ec5f9d4b6940": "A control room for a fleet of CLI agents.",
         "f5171c931c5c": "Sidebar",
+        "fbbd85738d15": "Open Files beside the terminal and work in the same worktree the agent is editing. Create, rename, duplicate, move, trash, and undo; search the tree; Monaco adds editing, quick diffs against HEAD, inline blame, and file history. Markdown renders GitHub-style, images preview in place, and PDFs open in a read-only viewer with text selection, find, and zoom. Unsaved buffers survive an ordinary restart through hot exit.",
         "fff8462087ea": "Edit in the same checkout."
       },
       "meta": {

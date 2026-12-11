@@ -112,7 +112,9 @@
             Open Files beside the terminal and work in the same worktree the
             agent is editing. Create, rename, duplicate, move, trash, and undo;
             search the tree; Monaco adds editing, quick diffs against HEAD,
-            inline blame, and file history. Unsaved buffers survive an ordinary
+            inline blame, and file history. Markdown renders GitHub-style,
+            images preview in place, and PDFs open in a read-only viewer with
+            text selection, find, and zoom. Unsaved buffers survive an ordinary
             restart through hot exit.
           </p>
         </article>
@@ -202,7 +204,11 @@
         Open Files beside the diff and work in the worktree the agent is
         editing. Monaco adds editing, quick diffs against HEAD, inline blame
         when you want it, and file history; the explorer can create, rename,
-        move, trash, restore, and undo.
+        move, trash, restore, and undo. Markdown opens as a GitHub-style
+        preview with a Source toggle, images preview in place, and PDFs open
+        read-only with continuous scroll, text selection, find, and zoom —
+        pages stream from the host in bounded ranges, so a large document
+        opens without copying the whole file.
       </p>
       <figure class="product-shot">
         <img src="../assets/workbench/files-editor.png" width="1600" height="1000" loading="lazy" decoding="async" alt="The Files inspector with a worktree explorer, and Monaco open on a TypeScript auth module beside the diff; Blame, History, Save, and Copy path are in the editor toolbar." />
@@ -237,8 +243,8 @@
       <div class="code-block" data-copy><pre>git clone https://github.com/icodehq/icode-workbench.git
 cd icode-workbench
 corepack enable
-(cd web && pnpm install --ignore-workspace --frozen-lockfile)
-(cd desktop/renderer && pnpm install --ignore-workspace --frozen-lockfile)
+(cd web && pnpm install --frozen-lockfile)
+(cd desktop/renderer && pnpm install --frozen-lockfile)
 (cd desktop && pnpm install --ignore-workspace --frozen-lockfile --config.strict-dep-builds=false)
 (cd server && go build ./...)
 node desktop/scripts/package.cjs --platform linux --arch x64</pre></div>

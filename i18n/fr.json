@@ -534,7 +534,6 @@
       },
       "blocks": {
         "0a046cdfef2f": "Télécharger la dernière version",
-        "0b652b54c517": "Ouvrez Files à côté du diff et travaillez dans le worktree que l’agent modifie. Monaco apporte l’édition, des diffs rapides par rapport à HEAD, le blame en ligne quand vous le souhaitez et l’historique des fichiers ; l’explorateur permet de créer, renommer, déplacer, mettre à la corbeille, restaurer et annuler.",
         "0b8f02ec1be5": "Le Contrôle de code source est limité au worktree ; il ne gère pas les stash, les tags, les sous-modules ni les checkouts de branches arbitraires.",
         "0c77991f082d": "Voir sur GitHub",
         "126808a24492": "Une session sans fournisseur s’exécute avec la configuration CLI propre à l’hôte : son authentification, ses paramètres et son environnement. Un fournisseur est une substitution explicite, propre à la session, avec un endpoint de modèle et une clé, gérée dans les paramètres. Un fournisseur supprimé échoue avec un message clair, et non avec une erreur d’hôte générique.",
@@ -555,6 +554,7 @@
         "40d4170e94d3": "Le statut vient de l’agent, pas de l’écran.",
         "43165c8de740": "Un seul environnement, du premier prompt au changement relu.",
         "4a215bf99f6d": "<strong>Compiler depuis les sources.</strong> Prérequis : Node 24.x (le dépôt épingle la version 24.15.0), Corepack avec pnpm 11.16.0, Go 1.26, Git et au moins un harness dans le <code>PATH</code>. Linux nécessite aussi <code>build-essential</code> et <code>python3</code> ; macOS nécessite les Xcode Command Line Tools.",
+        "4c56d45ae542": "Ouvrez Fichiers à côté du diff et travaillez dans le worktree que l’agent modifie. Monaco apporte l’édition, des diffs rapides par rapport à HEAD, le blame en ligne quand vous le souhaitez et l’historique des fichiers ; l’explorateur permet de créer, renommer, déplacer, mettre à la corbeille, restaurer et annuler. Markdown s’ouvre en aperçu de style GitHub avec un basculement vers le code source, les images sont prévisualisées sur place et les PDF s’ouvrent en lecture seule avec défilement continu, sélection de texte, recherche et zoom — les pages sont diffusées depuis l’hôte par plages bornées, si bien qu’un grand document s’ouvre sans copier le fichier entier.",
         "4cd09b21b568": "Les lignes de session portent un point d’état coloré et une seule ligne de statut : <strong>En cours · outil</strong>, <strong>Vous attend</strong>, <strong>Autorisation requise</strong>, <strong>Réponse attendue</strong>, <strong>Terminée</strong>, <strong>Terminée avec erreurs</strong>, <strong>Arrêtée</strong> (avec un vrai code de sortie) ou <strong>Échouée</strong>. L’activité non lue est mise en évidence.",
         "4f17d3d2f83b": "Les détails de packaging et les notes par plateforme se trouvent dans le <a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">README du dépôt</a>. Pour l’agent terminal disponible publiquement, voir <a href=\"../agent/\">iCode Agent</a>.",
         "5192a62b748d": "iCode n’envoie pas de notifications système. Les sessions en attente et non lues apparaissent dans la liste Attention de l’application et dans les lignes de session.",
@@ -574,7 +574,6 @@
         "78c8fced4f4d": "Chaque dépôt possède son checkout principal, plus autant de worktrees Git gérés que nécessaire, chacun sur sa propre branche. Les sessions, fichiers, diffs et historique sont limités au worktree que vous avez ouvert, de sorte que le travail en parallèle ne modifie jamais le même checkout par accident. Un worktree peut contenir plusieurs sessions.",
         "814b2520869e": "Terminaux",
         "8301229c3f40": "Bureau et navigateur, une seule source de vérité.",
-        "839ae9c01883": "Ouvrez Fichiers à côté du terminal et travaillez dans le worktree que l’agent est en train de modifier. Créez, renommez, dupliquez, déplacez, mettez à la corbeille et annulez ; recherchez dans l’arborescence ; Monaco apporte l’édition, des diffs rapides par rapport à HEAD, le blame en ligne et l’historique des fichiers. Les tampons non enregistrés survivent à un redémarrage ordinaire grâce à la sortie rapide (hot exit).",
         "87b7c08baed1": "Fournisseurs",
         "9215d244187f": "<strong>Codex.</strong> OSC 7501 natif et titres. En cours, vous attend et terminée ; pas de nom d’outil.",
         "950b9a0c4f2d": "L’activité est indicative. Elle ne modifie jamais l’état du processus et, au redémarrage de l’hôte, revient à <code>unknown</code> au lieu d’afficher un travail obsolète.",
@@ -599,6 +598,7 @@
         "ebaba80efb36": "Hôtes, worktrees et sessions à gauche ; le diff en cours de relecture au centre ; Changes dans l’inspecteur.",
         "ec5f9d4b6940": "Une salle de contrôle pour une flotte d’agents CLI.",
         "f5171c931c5c": "Barre latérale",
+        "fbbd85738d15": "Ouvrez Fichiers à côté du terminal et travaillez dans le même worktree que l’agent modifie. Créez, renommez, dupliquez, déplacez, mettez à la corbeille et annulez ; recherchez dans l’arborescence ; Monaco apporte l’édition, des diffs rapides par rapport à HEAD, le blame en ligne et l’historique des fichiers. Markdown est rendu dans le style GitHub, les images sont prévisualisées sur place et les PDF s’ouvrent dans un lecteur en lecture seule avec sélection de texte, recherche et zoom. Les tampons non enregistrés survivent à un redémarrage ordinaire grâce à la sortie rapide (hot exit).",
         "fff8462087ea": "Modifiez dans le même checkout."
       },
       "meta": {

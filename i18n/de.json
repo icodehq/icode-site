@@ -534,7 +534,6 @@
       },
       "blocks": {
         "0a046cdfef2f": "Die neueste Version herunterladen",
-        "0b652b54c517": "Öffne Files neben dem Diff und arbeite im Worktree, den der Agent gerade bearbeitet. Monaco bietet Bearbeiten, schnelle Diffs gegen HEAD, Inline-Blame bei Bedarf und Dateiverlauf; der Explorer kann erstellen, umbenennen, verschieben, in den Papierkorb legen, wiederherstellen und rückgängig machen.",
         "0b8f02ec1be5": "Die Quellcodeverwaltung ist auf den Worktree beschränkt; sie verwaltet keine Stashes, Tags, Submodule oder beliebige Branch-Checkouts.",
         "0c77991f082d": "Auf GitHub ansehen",
         "126808a24492": "Eine Sitzung ohne Provider läuft mit der CLI-Konfiguration des Hosts: seinem Login, seinen Einstellungen und seiner Umgebung. Ein Provider ist ein ausdrücklicher Override pro Sitzung mit Modell-Endpunkt und Schlüssel, verwaltet in den Einstellungen. Ein Provider, der entfernt wurde, schlägt mit einer klaren Meldung fehl, nicht mit einem allgemeinen Host-Fehler.",
@@ -555,6 +554,7 @@
         "40d4170e94d3": "Status vom Agenten, nicht vom Bildschirm.",
         "43165c8de740": "Eine Umgebung, vom ersten Prompt bis zur überprüften Änderung.",
         "4a215bf99f6d": "<strong>Aus dem Quellcode bauen.</strong> Voraussetzungen: Node 24.x (im Repository ist 24.15.0 festgelegt), Corepack mit pnpm 11.16.0, Go 1.26, Git und mindestens ein Harness im <code>PATH</code>. Linux benötigt zusätzlich <code>build-essential</code> und <code>python3</code>; macOS benötigt die Xcode Command Line Tools.",
+        "4c56d45ae542": "Öffne Dateien neben dem Diff und arbeite im Worktree, den der Agent gerade bearbeitet. Monaco bietet Bearbeiten, schnelle Diffs gegen HEAD, Inline-Blame bei Bedarf und Dateiverlauf; der Explorer kann erstellen, umbenennen, verschieben, in den Papierkorb legen, wiederherstellen und rückgängig machen. Markdown öffnet als GitHub-Stil-Vorschau mit Umschalter für den Quelltext, Bilder werden an Ort und Stelle angezeigt und PDFs öffnen schreibgeschützt mit fortlaufendem Scrollen, Textauswahl, Suche und Zoom — Seiten werden in begrenzten Bereichen vom Host gestreamt, sodass ein großes Dokument ohne Kopieren der ganzen Datei öffnet.",
         "4cd09b21b568": "Sitzungszeilen tragen einen farbigen Statuspunkt und eine Statuszeile: <strong>Arbeitet · Tool</strong>, <strong>Braucht dich</strong>, <strong>Berechtigung nötig</strong>, <strong>Antwort nötig</strong>, <strong>Abgeschlossen</strong>, <strong>Abgeschlossen mit Fehlern</strong>, <strong>Gestoppt</strong> (mit echtem Exit-Code) oder <strong>Fehlgeschlagen</strong>. Ungelesene Aktivität wird hervorgehoben.",
         "4f17d3d2f83b": "Details zur Paketierung und Hinweise zu Plattformen stehen im <a href=\"https://github.com/icodehq/icode-workbench#readme\" rel=\"noopener\">README des Repositories</a>. Den öffentlich verfügbaren Terminal-Agenten findest du unter <a href=\"../agent/\">iCode Agent</a>.",
         "5192a62b748d": "iCode sendet keine Betriebssystem-Benachrichtigungen. Wartende und ungelesene Sitzungen erscheinen in der Aufmerksamkeitsliste der App und in den Sitzungszeilen.",
@@ -574,7 +574,6 @@
         "78c8fced4f4d": "Jedes Repository hat seinen Haupt-Checkout plus beliebig viele verwaltete Git-Worktrees auf eigenen Branches. Sitzungen, Dateien, Diffs und Verlauf sind auf den Worktree beschränkt, den du geöffnet hast, sodass parallele Arbeit nie versehentlich denselben Checkout bearbeitet. Ein Worktree kann mehr als eine Sitzung enthalten.",
         "814b2520869e": "Terminals",
         "8301229c3f40": "Desktop und Browser, eine einzige Quelle der Wahrheit.",
-        "839ae9c01883": "Öffne Dateien neben dem Terminal und arbeite im selben Worktree, den der Agent bearbeitet. Erstelle, benenne um, dupliziere, verschiebe, lege in den Papierkorb und mache rückgängig; durchsuche den Baum; Monaco ergänzt Bearbeitung, Schnelldiffs gegen HEAD, Inline-Blame und Dateiverlauf. Ungespeicherte Puffer überleben einen normalen Neustart durch Hot Exit.",
         "87b7c08baed1": "Provider",
         "9215d244187f": "<strong>Codex.</strong> Natives OSC 7501 und Titel. Arbeitet, braucht dich und abgeschlossen; kein Tool-Name.",
         "950b9a0c4f2d": "Aktivität ist rein informativ. Sie ändert nie den Prozesszustand, und ein Neustart des Hosts setzt sie auf <code>unknown</code> zurück, statt veraltete Arbeit anzuzeigen.",
@@ -599,6 +598,7 @@
         "ebaba80efb36": "Links Hosts, Worktrees und Sitzungen; in der Mitte der Diff zur Prüfung; im Inspector Changes.",
         "ec5f9d4b6940": "Ein Kontrollraum für eine Flotte von CLI-Agenten.",
         "f5171c931c5c": "Seitenleiste",
+        "fbbd85738d15": "Öffne Dateien neben dem Terminal und arbeite im selben Worktree, den der Agent bearbeitet. Erstelle, benenne um, dupliziere, verschiebe, lege in den Papierkorb und mache rückgängig; durchsuche den Baum; Monaco ergänzt Bearbeitung, Schnelldiffs gegen HEAD, Inline-Blame und Dateiverlauf. Markdown wird im GitHub-Stil gerendert, Bilder werden an Ort und Stelle angezeigt und PDFs öffnen in einem schreibgeschützten Viewer mit Textauswahl, Suche und Zoom. Ungespeicherte Puffer überleben einen normalen Neustart durch Hot Exit.",
         "fff8462087ea": "Bearbeite im selben Checkout."
       },
       "meta": {
