@@ -99,10 +99,12 @@
           <span class="tag">Review</span>
           <h3>Review where the agent worked.</h3>
           <p>
-            Changes, Files, and History share the persistent inspector. Diffs
-            open beside the terminal; stage or unstage by file, folder, or hunk;
-            discard what should not ship; then commit or amend. Fetch, pull,
-            push, publish, merge, and conflicted merges are in the same surface.
+            Changes, Files, and History share the persistent inspector, and the
+            panel resizes to fit long paths. Diffs open beside the terminal;
+            stage or unstage by file, folder, or hunk; discard what should not
+            ship; then commit or amend. Fetch, pull, push, publish, merge, and
+            conflicted merges are in the same surface, and Changes and file
+            decorations stay in sync from one live Git status.
           </p>
         </article>
         <article class="card">
@@ -110,12 +112,27 @@
           <h3>Edit in the same checkout.</h3>
           <p>
             Open Files beside the terminal and work in the same worktree the
-            agent is editing. Create, rename, duplicate, move, trash, and undo;
-            search the tree; Monaco adds editing, quick diffs against HEAD,
-            inline blame, and file history. Markdown renders GitHub-style,
-            images preview in place, and PDFs open in a read-only viewer with
-            text selection, find, and zoom. Unsaved buffers survive an ordinary
-            restart through hot exit.
+            agent is editing. Filter inline, sort by name, type, or modified
+            time, scope to a folder, toggle ignored and dotfiles, and watch only
+            the folders that change. Drop files or folders from your system to
+            upload them without overwriting existing names, or open a folder in
+            a plain terminal tab. Create, rename, duplicate, move, trash,
+            restore, and undo; search the tree; Monaco adds editing, quick diffs
+            against HEAD, inline blame, and file history. Unsaved buffers
+            survive an ordinary restart through hot exit.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">Previews</span>
+          <h3>Look before opening another app.</h3>
+          <p>
+            HTML opens in a sandboxed preview with a Source toggle and Design
+            Mode: pick an element, attach a change request or question, then
+            copy the notes as Markdown or send them to a chat composer. Markdown
+            renders GitHub-style with KaTeX and Mermaid; CSV and TSV open as
+            editable virtualized tables; Word, Excel, and PowerPoint preview
+            read-only; PDF, images, audio, and video open in place. Previews
+            never run macros.
           </p>
         </article>
         <article class="card">
@@ -202,13 +219,15 @@
       <h2>The same checkout, without swapping tools.</h2>
       <p class="lede container-lede">
         Open Files beside the diff and work in the worktree the agent is
-        editing. Monaco adds editing, quick diffs against HEAD, inline blame
-        when you want it, and file history; the explorer can create, rename,
-        move, trash, restore, and undo. Markdown opens as a GitHub-style
-        preview with a Source toggle, images preview in place, and PDFs open
-        read-only with continuous scroll, text selection, find, and zoom —
-        pages stream from the host in bounded ranges, so a large document
-        opens without copying the whole file.
+        editing. Filter, sort, scope, and watch the tree as it changes; drag
+        files or folders from your system to upload them; create, rename, move,
+        trash, restore, and undo; or open a folder in a terminal tab. Monaco
+        adds editing, quick diffs against HEAD, inline blame when you want it,
+        and file history. HTML opens in a sandboxed preview with Design Mode
+        annotations; Markdown renders GitHub-style; CSV and TSV open as editable
+        tables; Word, Excel, and PowerPoint preview read-only; images, PDF,
+        audio, and video open in place, with PDF pages streamed in bounded
+        ranges.
       </p>
       <figure class="product-shot">
         <img src="../assets/workbench/files-editor.png" width="1600" height="1000" loading="lazy" decoding="async" alt="The Files inspector with a worktree explorer, and Monaco open on a TypeScript auth module beside the diff; Blame, History, Save, and Copy path are in the editor toolbar." />

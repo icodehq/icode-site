@@ -53,6 +53,31 @@
 
   <section class="section">
     <div class="container">
+      <h2>0.74.0 — 2026-12-18</h2>
+      <ul class="feature-list">
+        <li><strong>Inspector polish.</strong> The right inspector animates one tab underline between Changes, Files, and History, settles switched panes into place, offers larger press-responsive controls and arrow-key tab navigation, and shows clearer empty and clean-tree states. Resizing the desktop inspector now resizes the column instead of only updating the stored width.</li>
+      </ul>
+
+      <h2>0.73.0 — 2026-12-17</h2>
+      <ul class="feature-list">
+        <li><strong>Faster review and Files.</strong> Files decorations and Changes share one worktree Git status; directory listings cache snapshots with consistent revision pagination; the Files tree virtualizes work and cancels superseded requests; and the host keeps an incremental worktree file index for fast host-side filter queries and Quick Open.</li>
+      </ul>
+
+      <h2>0.72.1 — 2026-12-17</h2>
+      <ul class="feature-list">
+        <li><strong>Files overhaul.</strong> Inline filtering, name/type/modified sorting, folder scope, ignored and dotfile toggles, live watch updates, and paged directories. Drag files or folders from the OS to upload them in chunks with progress, Cancel, Retry, and Undo; folder menus can open a plain terminal tab at that folder.</li>
+      </ul>
+
+      <h2>0.71.0 — 2026-12-16</h2>
+      <ul class="feature-list">
+        <li><strong>HTML previews and Design Mode.</strong> HTML and HTM files open in a sandboxed preview with a Source toggle, folder-scoped asset grants, and blocked external requests. Design Mode picks an element, collects change requests or questions, and copies them as Markdown or inserts them into a chat composer; desktop previews run in an isolated webview.</li>
+      </ul>
+
+      <h2>0.70.0 — 2026-12-15</h2>
+      <ul class="feature-list">
+        <li><strong>CSV and TSV previews.</strong> Spreadsheets open as virtualized tables with sticky headers, delimiter detection, inline editing, keyboard navigation, cell copy, and a Source toggle that preserves untouched quoting and line endings.</li>
+      </ul>
+
       <h2>0.48.6 — 2026-12-09</h2>
       <ul class="feature-list">
         <li><strong>Cold-cache Git status.</strong> <code>git status</code> gets the 30-second mutation budget instead of the 10-second read budget, and the status API waits long enough, so the first Review load on a slow Windows-mounted checkout no longer fails with a timeout.</li>

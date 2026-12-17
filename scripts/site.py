@@ -109,7 +109,7 @@ ENGLISH_ONLY_ROUTES = {
 # sitemap <lastmod> and TechArticle dateModified; they must not follow the build.
 CONTENT_DATES = {
     "": "2026-12-09",
-    "workbench": "2026-12-09",
+    "workbench": "2026-12-18",
     "agent": "2026-12-09",
     "about": "2026-12-09",
     "faq": "2026-12-09",
@@ -137,7 +137,7 @@ CONTENT_DATES = {
     "workbench/agents/claude-code": "2026-12-09",
     "workbench/agents/codex": "2026-12-09",
     "workbench/agents/opencode": "2026-12-09",
-    "changelog": "2026-12-09",
+    "changelog": "2026-12-18",
     "privacy": "2026-11-25",
     "compare/orca": "2026-12-09",
 }

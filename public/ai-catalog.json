@@ -6,7 +6,7 @@
     {
       "name": "iCode Workbench",
       "url": "${site_origin}/workbench/",
-      "description": "Run Claude Code, Codex, OpenCode, and Pi across local, WSL, and remote hosts. Manage projects, Git worktrees, and sessions in one workbench; review changes where the agent worked; keep terminals alive across app restarts.",
+      "description": "Run Claude Code, Codex, OpenCode, and Pi across local, WSL, and remote hosts. Manage projects, Git worktrees, and sessions in one workbench; review changes where the agent worked; preview Markdown, HTML with Design Mode, CSV/TSV, Office, PDF, images, audio, and video; keep terminals alive across app restarts.",
       "license": "AGPL-3.0",
       "platforms": ["Windows", "Linux", "macOS"]
     },
