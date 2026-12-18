@@ -124,7 +124,7 @@ CONTENT_DATES = {
     "guides/refactor-a-module": "2026-11-23",
     "guides/track-down-a-bug": "2026-11-23",
     "guides/automate-in-ci": "2026-11-23",
-    "guides/what-is-an-agent-development-environment": "2026-12-09",
+    "guides/what-is-an-agent-development-environment": "2026-12-18",
     "guides/from-one-agent-to-a-fleet": "2026-12-18",
     "guides/agent-worktrees-explained": "2026-12-09",
     "guides/review-ai-generated-code": "2026-12-09",
@@ -167,7 +167,7 @@ PRODUCTS = {
     "workbench": {
         "name": "iCode Workbench",
         "operatingSystem": "Windows, Linux, macOS",
-        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "codeRepository": "https://github.com/icodehq/icode-workbench",
     },
     "agent": {

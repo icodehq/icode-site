@@ -48,7 +48,7 @@ vercel.json             Vercel config (framework: null, output: _site)
   not a recorded run.
 - **Workbench screenshots are real UI captures.** They show the app, not a mockup.
   Keep their captions tied to what is visible. The product pages use 0.48 captures from a demo repository.
-- **Workbench is pre-1.0.** Its source is public under AGPL-3.0-only.
+- **Workbench is pre-1.0.** Its source is public under Apache-2.0.
   Unsigned installers are published on GitHub Releases; public pages point to
   the Releases page and the build-from-source path, and state the expected
   Windows SmartScreen and macOS Gatekeeper warnings.
@@ -124,5 +124,4 @@ and serves `_site/`. No framework preset is needed.
 
 - `scripts/site.py` is modelled on REA's MIT-licensed website tooling; see
   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- The site is proprietary. iCode Workbench is AGPL-3.0-only; iCode Agent is
-  Apache-2.0.
+- The site is proprietary. iCode Workbench and iCode Agent are Apache-2.0.
