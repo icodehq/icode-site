@@ -4,7 +4,7 @@
 
 ## Products
 
-- [iCode Workbench](${site_origin}/workbench/): run Claude Code, Codex, OpenCode, and Pi across local, WSL, and remote hosts. Manage projects, worktrees, and sessions in one sidebar; review changes where the agent worked; preview Markdown, HTML, CSV/TSV, Office, PDF, images, audio, and video; keep terminals alive across app restarts. The desktop app embeds the Go host and API; the same workbench can be served by a standalone `icode-api` for browser access.
+- [iCode Workbench](${site_origin}/workbench/): run Claude Code, Codex, OpenCode, and Pi across local, WSL, and remote hosts. Manage projects, worktrees, and sessions in one sidebar; review changes where the agent worked; preview Markdown, HTML, CSV/TSV, Office, PDF, images, audio, and video; keep terminals alive across app restarts. The desktop app embeds the Go host and API; the Go servers can also run standalone for remote hosts.
 - [iCode Agent](${site_origin}/agent/): a terminal coding agent that explores, edits, runs tests, and verifies its own work while defending its context budget.
 - [Get started](${site_origin}/get-started/): install iCode Workbench or iCode Agent.
 - [FAQ](${site_origin}/faq/): supported platforms, licenses, harnesses, and workflow questions.
@@ -42,7 +42,7 @@
 - Preview tabs cover Markdown, HTML with Design Mode annotations, CSV/TSV tables, Word/Excel/PowerPoint, PDF, images, audio, and video.
 - A detached host owns the PTYs, so closing the window or quitting the app does not stop an agent.
 - iCode Workbench is licensed AGPL-3.0. iCode Agent is licensed Apache-2.0.
-- iCode Workbench runs on Windows, Linux, and macOS, and the same workbench is available through the self-hosted web client.
+- iCode Workbench runs on Windows, Linux, and macOS.
 
 ## Preferred citation
 

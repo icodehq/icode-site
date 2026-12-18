@@ -29,8 +29,8 @@
         Orca is the broader agent IDE: chat and terminal, an embedded browser,
         Slack, Linear, and GitHub bots, remote servers, and native mobile
         companions. Workbench is narrower: a host tree, real harness terminals,
-        Git worktrees, review in the checkout, and a self-hosted web client. It
-        does not try to be the assistant that decides the work.
+        Git worktrees, review in the checkout, and a desktop app. It does not
+        try to be the assistant that decides the work.
       </p>
       <div class="actions">
         <a class="button button-primary" href="/workbench/">Explore iCode Workbench</a>
@@ -109,7 +109,7 @@
           <strong>They already run agents on more than one machine.</strong>
           Workbench treats hosts, projects, worktrees, and sessions as one tree.
           A local machine, a WSL distro, and a remote box can all be enrolled,
-          and the desktop and browser clients see the same state.
+          and the desktop app sees one shared state.
         </li>
         <li>
           <strong>They want the agent's own terminal.</strong> Workbench runs the
@@ -214,7 +214,7 @@
             </tr>
             <tr>
               <th>Browser access</th>
-              <td>A self-hosted web client with accounts and admin/member roles; responsive mobile layout</td>
+              <td>Desktop app only; no browser client</td>
               <td>Not listed as a browser workbench; native mobile companion apps are</td>
             </tr>
             <tr>
@@ -280,7 +280,7 @@
         If any of these decide your workflow, Orca is the stronger choice today:
       </p>
       <ul class="feature-list">
-        <li><strong>Native mobile apps.</strong> Orca ships beta iOS and Android companions. Workbench has a responsive web layout, not a native mobile app.</li>
+        <li><strong>Native mobile apps.</strong> Orca ships beta iOS and Android companions. Workbench is desktop-only and has no native mobile app.</li>
         <li><strong>SSH worktrees and cloud VMs.</strong> Orca supports SSH worktrees and experimental cloud VMs; Workbench reaches remote machines by enrolling an <code>icodelet</code> host.</li>
         <li><strong>Browser and Design Mode.</strong> Orca embeds Chromium and can send a clicked element's HTML/CSS and screenshot to an agent. Workbench does not have that surface.</li>
         <li><strong>Slack and Linear bots.</strong> Orca can take work from Slack, Linear, and GitHub. Workbench has no bot integration.</li>
@@ -304,7 +304,7 @@
       </p>
       <ol class="feature-list">
         <li><strong>The worktree is the unit, not the chat.</strong> A repository opens its primary checkout and any managed worktrees. Each worktree is a workspace with terminals, files, and diffs, and every review surface stays scoped to it.</li>
-        <li><strong>Hosts are first-class.</strong> Local, WSL, and remote machines share one tree. The desktop app embeds the host and API; the same workbench can be served by a standalone API for browser access.</li>
+        <li><strong>Hosts are first-class.</strong> Local, WSL, and remote machines share one tree. The desktop app embeds the host and API; the same Go servers can run standalone for remote hosts.</li>
         <li><strong>Activity comes from the harness.</strong> Claude hooks, OpenCode's plugin, and Codex/Pi OSC 7501 feed one status line per session. Activity is advisory and resets on host restart instead of showing a stale green.</li>
         <li><strong>No assistant owns the decision.</strong> Workbench does not queue tasks, dispatch bots, or merge on its own. It shows the diff, names what needs you, and leaves accept/reject/merge/push to a person.</li>
       </ol>

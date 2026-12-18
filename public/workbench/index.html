@@ -147,14 +147,13 @@
           </p>
         </article>
         <article class="card">
-          <span class="tag">Web</span>
-          <h3>Desktop and browser, one source of truth.</h3>
+          <span class="tag">Desktop · API</span>
+          <h3>One workbench, local or remote.</h3>
           <p>
-            The desktop app embeds the host and API. The same web client can be
-            served by a standalone <code>icode-api</code>: sign in from a
-            browser, use the responsive mobile layout, and manage users and roles
-            from Settings. Every client goes through the API and shares the
-            host's durable state.
+            The desktop app embeds the host and API. The same Go servers can
+            run standalone for remote machines, so local, WSL, and remote hosts
+            share one durable state. Review, merge, and push remain human
+            decisions.
           </p>
         </article>
       </div>
@@ -262,7 +261,6 @@
       <div class="code-block" data-copy><pre>git clone https://github.com/icodehq/icode-workbench.git
 cd icode-workbench
 corepack enable
-(cd web && pnpm install --frozen-lockfile)
 (cd desktop/renderer && pnpm install --frozen-lockfile)
 (cd desktop && pnpm install --ignore-workspace --frozen-lockfile --config.strict-dep-builds=false)
 (cd server && go build ./...)
@@ -297,7 +295,7 @@ node desktop/scripts/package.cjs --platform linux --arch x64</pre></div>
           <li>iCode does not send OS notifications. Waiting and unread sessions appear in the in-app Attention list and session rows.</li>
           <li>Activity is advisory and resets to <code>unknown</code> when the host restarts.</li>
           <li>Source Control is worktree-scoped; it does not manage stashes, tags, submodules, or arbitrary branch checkouts.</li>
-          <li>The desktop and web clients share the same workbench, but the desktop app is the only bundled shell today.</li>
+          <li>The desktop app is the only UI client today; <code>icode-api</code> is a headless API and a native mobile app is not available yet.</li>
         </ul>
       </div>
       <div class="actions">
