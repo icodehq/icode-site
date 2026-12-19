@@ -53,6 +53,18 @@
 
   <section class="section">
     <div class="container">
+      <h2>0.80.0 — 2026-12-19</h2>
+      <ul class="feature-list">
+        <li><strong>iCode Mobile preview.</strong> A native Expo companion for paired desktops: QR pairing with an Ed25519 device-key proof and certificate-pinned HTTPS/WebSockets; an Inbox that aggregates live attention with inline approval and question actions; a searchable host tree; native session chat with streaming, queued prompts, steer/stop, attachments, @ file mentions, and / commands; and Settings with appearance, motion, notifications, and paired-device management.</li>
+        <li><strong>Host-delivered workbench shell.</strong> The desktop serves a versioned single-file shell at <code>GET /m/v1/shell</code> plus read-only file and git routes on the mobile listener. The mobile Session screen adds Terminal, Changes, and Files in a hardened WebView with a native key rail and a read-only allowlist.</li>
+        <li><strong>Mobile packaging in CI.</strong> New Android and iOS package jobs build APK/AAB and IPA/unsigned iOS artifacts; releases attach Android packages and any signed IPA. Unsigned builds remain available for testing.</li>
+      </ul>
+
+      <h2>0.79.0 — 2026-12-18</h2>
+      <ul class="feature-list">
+        <li><strong>WSL hosts in Settings.</strong> Installed WSL distributions can be added as hosts in one click, removed, retried, and inspected from Settings → WSL hosts; multiple distros can run side by side and existing identities are adopted automatically.</li>
+      </ul>
+
       <h2>0.74.0 — 2026-12-18</h2>
       <ul class="feature-list">
         <li><strong>Inspector polish.</strong> The right inspector animates one tab underline between Changes, Files, and History, settles switched panes into place, offers larger press-responsive controls and arrow-key tab navigation, and shows clearer empty and clean-tree states. Resizing the desktop inspector now resizes the column instead of only updating the stored width.</li>

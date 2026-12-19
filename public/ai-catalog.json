@@ -1,21 +1,39 @@
 {
   "name": "iCode",
   "url": "${site_origin}/",
-  "description": "iCode builds an open-source agent development environment. iCode Workbench runs Claude Code, Codex, OpenCode, and Pi in real terminals across local, WSL, and remote hosts, with Git worktrees and review in place. iCode Agent is a terminal coding agent that manages its context window on long tasks.",
+  "description": "iCode builds open-source tools for working with CLI agents: iCode Workbench for a fleet across local, WSL, and remote hosts, the preview iCode Mobile companion for approvals and review away from the desk, and iCode Agent for focused terminal work.",
   "products": [
     {
       "name": "iCode Workbench",
       "url": "${site_origin}/workbench/",
       "description": "Run Claude Code, Codex, OpenCode, and Pi across local, WSL, and remote hosts. Manage projects, Git worktrees, and sessions in one workbench; review changes where the agent worked; preview Markdown, HTML with Design Mode, CSV/TSV, Office, PDF, images, audio, and video; keep terminals alive across app restarts.",
       "license": "Apache-2.0",
-      "platforms": ["Windows", "Linux", "macOS"]
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ]
+    },
+    {
+      "name": "iCode Mobile",
+      "url": "${site_origin}/mobile/",
+      "description": "Preview native Expo companion for paired iCode Workbench desktops: QR pairing with an Ed25519 key proof and pinned HTTPS/WebSockets, an attention Inbox with inline approvals and questions, native session chat, and a host-delivered read-only Terminal / Changes / Files shell.",
+      "license": "Apache-2.0",
+      "platforms": [
+        "Android",
+        "iOS"
+      ]
     },
     {
       "name": "iCode Agent",
       "url": "${site_origin}/agent/",
       "description": "A terminal coding agent that explores, edits, runs tests, and verifies its own work while defending its context budget.",
       "license": "Apache-2.0",
-      "platforms": ["Windows", "macOS", "Linux"]
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ]
     }
   ],
   "guides": [

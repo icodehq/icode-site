@@ -103,13 +103,15 @@ ENGLISH_ONLY_ROUTES = {
     "privacy",
     "compare/orca",
     "blog/agent-review-workflow",
+    "mobile",
 }
 
 # Update a route only when its page content actually changes. These dates drive
 # sitemap <lastmod> and TechArticle dateModified; they must not follow the build.
 CONTENT_DATES = {
-    "": "2026-12-18",
-    "workbench": "2026-12-18",
+    "": "2026-12-19",
+    "workbench": "2026-12-19",
+    "mobile": "2026-12-19",
     "agent": "2026-12-09",
     "about": "2026-12-18",
     "faq": "2026-12-09",
@@ -596,6 +598,7 @@ def inject_regions(html: str, locale: dict, route: str, ui: dict, href, language
         "home_href": href(""),
         "workbench_href": href("workbench"),
         "agent_href": href("agent"),
+        "mobile_href": href("mobile"),
         "guides_href": href("guides"),
         "blog_href": href("blog"),
         "changelog_href": href("changelog"),
@@ -609,6 +612,7 @@ def inject_regions(html: str, locale: dict, route: str, ui: dict, href, language
         "nav.main": ui["nav.main"],
         "nav.workbench": ui["nav.workbench"],
         "nav.agent": ui["nav.agent"],
+        "nav.mobile": ui["nav.mobile"],
         "nav.guides": ui["nav.guides"],
         "nav.blog": ui["nav.blog"],
         "nav.compare": ui["nav.compare"],
@@ -627,6 +631,9 @@ def inject_regions(html: str, locale: dict, route: str, ui: dict, href, language
         "footer.tagline": ui["footer.tagline"],
         "footer.workbench": ui["footer.workbench"],
         "footer.agent": ui["footer.agent"],
+        "footer.mobile": ui["footer.mobile"],
+        "footer.dive": ui["footer.dive"],
+        "dive_url": "https://icodehq.github.io/icode-dive/",
         "footer.getStarted": ui["footer.getStarted"],
         "footer.guides": ui["footer.guides"],
         "footer.blog": ui["footer.blog"],

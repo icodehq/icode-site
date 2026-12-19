@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>iCode — run a fleet of agents. Keep the judgment.</title>
-  <meta name="description" content="iCode Workbench is the open-source agent development environment for Claude Code, Codex, OpenCode, and Pi. Local, WSL, and remote hosts in one workbench, with real terminals, Git worktrees, and review in place." />
+  <meta name="description" content="Open-source, cross-platform agent development environment for Claude Code, Codex, OpenCode, and Pi — local, WSL, and remote hosts, plus a mobile preview." />
   <meta name="theme-color" content="#ffffff" />
   <meta name="google-site-verification" content="_OnRq2GimsNzZHTnZFGV-zIrWjEi4xl2hxerXBrnTKc" />
   <meta name="msvalidate.01" content="1111C951BD53BAD47E930C830BDC1616" />
@@ -19,20 +19,22 @@
 <main>
   <section class="hero">
     <div class="container">
-      <p class="eyebrow">The open-source agent development environment</p>
-      <h1>Run a fleet of agents. One workbench. Keep the judgment.</h1>
+      <p class="eyebrow">The open-source, cross-platform agent development environment</p>
+      <h1>Run a fleet of agents. Keep the judgment.</h1>
       <p class="lede">
         iCode Workbench runs Claude Code, Codex, OpenCode, and Pi in real
-        terminals across your machines — a local host, a managed WSL distro,
-        and remote machines enrolled with <code>icodelet</code>. Each managed
-        worktree gets its own branch and checkout, and every change is reviewed
-        in the checkout where the agent worked.
+        terminals across Windows, Linux, and macOS — a local host, a managed
+        WSL distro, and remote machines enrolled with <code>icodelet</code>. Each managed
+        worktree gets its own branch and checkout, every change is reviewed in
+        the checkout where the agent worked, and the preview mobile companion
+        keeps approvals and attention within reach.
       </p>
       <div class="actions">
         <a class="button button-primary" href="./workbench/">Explore iCode Workbench</a>
-        <a class="button" href="./agent/">Meet iCode Agent</a>
+        <a class="button" href="/mobile/">Meet iCode Mobile</a>
+        <a class="button" href="https://github.com/icodehq/icode-workbench/releases/latest" rel="noopener">Download</a>
       </div>
-      <p class="hero-note">Local-first · Pre-1.0 · Windows, Linux, macOS</p>
+      <p class="hero-note">Local-first · Pre-1.0 · Desktop: Windows, Linux, macOS · Mobile preview: Android, iOS</p>
 
       <figure class="product-shot hero-shot">
         <picture>
@@ -47,13 +49,14 @@
 
   <section class="section">
     <div class="container-wide">
-      <p class="eyebrow">Two surfaces</p>
+      <p class="eyebrow">Three surfaces</p>
       <h2>One environment for the whole loop.</h2>
       <p class="lede container-lede">
         Workbench is the control room for the CLI agents you already run, on
-        every machine you work on. Agent is the focused terminal surface for one
-        task at a time. Both work in your real repository, and both leave the
-        decisions to you.
+        every machine you work on. Mobile is the native companion for approvals,
+        chat, and review away from the desk. Agent is the focused terminal
+        surface for one task at a time. All three work in your real repository,
+        and all three leave the decisions to you.
       </p>
       <div class="grid product-grid">
         <article class="card product-card">
@@ -69,9 +72,25 @@
           <ul class="mini-list">
             <li>Four first-class harnesses with native activity reporting</li>
             <li>Worktree-scoped tabs and review in the agent's checkout</li>
-            <li>Desktop app with an embedded Go host and API</li>
+            <li>Embedded Go host and API; standalone servers for remote hosts</li>
           </ul>
           <a class="more" href="./workbench/">Explore iCode Workbench →</a>
+        </article>
+        <article class="card product-card">
+          <span class="tag">Mobile · Preview</span>
+          <h3>iCode Mobile</h3>
+          <p>
+            A native Expo companion for paired desktops. Follow live attention
+            across your machines, answer permission requests and questions
+            inline, chat with a session, and open Terminal, Changes, and Files
+            through a host-delivered workbench shell.
+          </p>
+          <ul class="mini-list">
+            <li>QR pairing with a pinned desktop certificate</li>
+            <li>Inbox with inline approvals and a searchable host tree</li>
+            <li>Read-only Changes, Files, and Terminal in a hardened WebView</li>
+          </ul>
+          <a class="more" href="/mobile/">Explore iCode Mobile →</a>
         </article>
         <article class="card product-card">
           <span class="tag">Terminal · CLI</span>
@@ -93,6 +112,43 @@
     </div>
   </section>
 
+  <section class="section" id="mobile-preview">
+    <div class="container-wide">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Mobile companion · Preview</p>
+          <h2>The attention queue, in your pocket.</h2>
+          <p>
+            Pair a phone with your desktop by QR over a certificate-pinned
+            connection, then leave the desk. The Inbox mirrors the desktop's
+            attention rules across paired desktops: answer a permission or
+            question inline, start a chat, or step into Terminal, Changes, and
+            Files through the host-delivered workbench shell.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Pinned by design.</strong> An Ed25519 device key proves the phone, the desktop certificate is pinned for HTTPS and WebSockets, and device tokens reach only the mobile <code>/m/v1</code> gateway.</li>
+            <li><strong>Native where it matters.</strong> Streaming chat, queue and stop, attachments, swipe to dismiss, haptics, and a native terminal key rail.</li>
+            <li><strong>Honest preview.</strong> CI builds Android APK/AAB and an unsigned iOS device app today; signed store packages, remote relay, and remote push are still ahead.</li>
+          </ul>
+          <div class="actions">
+            <a class="button button-primary" href="/mobile/">Explore iCode Mobile</a>
+            <a class="button" href="https://github.com/icodehq/icode-workbench/blob/master/mobile/README.md" rel="noopener">Mobile README</a>
+          </div>
+        </div>
+        <div class="phone-row">
+          <figure class="phone-shot">
+            <img src="./assets/mobile/inbox.png" width="780" height="1688" loading="lazy" decoding="async" alt="iCode Mobile preview: the Inbox with needs-you-now cards, Working now, and Done rows" />
+            <figcaption>Inbox: live attention across paired desktops, with inline Deny/Allow and question choices.</figcaption>
+          </figure>
+          <figure class="phone-shot">
+            <img src="./assets/mobile/session.png" width="780" height="1688" loading="lazy" decoding="async" alt="iCode Mobile preview: a session chat with an inline approval card for running the checkout tests" />
+            <figcaption>Session: native chat with an inline approval and a two-row composer.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container-wide split">
       <div>
@@ -102,7 +158,7 @@
           The sidebar is a tree of hosts, projects, worktrees, and sessions. A
           host can be this machine, a WSL distribution, or another computer
           running <code>icodelet</code>. Sessions run where the code lives, and
-          every client comes through the same API.
+          every client — desktop or phone — comes through the same API.
         </p>
         <ul class="feature-list">
           <li><strong>One workbench.</strong> Local, WSL, and remote hosts share one sidebar, one set of projects, and one review surface.</li>
@@ -121,11 +177,12 @@
           status from Codex and Pi feed the session row and the needs-attention
           list. A session shows <strong>Working · tool</strong>,
           <strong>Needs you</strong>, <strong>Finished</strong>, or
-          <strong>Failed</strong> without iCode reading the terminal output.
+          <strong>Failed</strong> without iCode reading the terminal output —
+          and the same vocabulary powers the mobile Inbox.
         </p>
         <ul class="feature-list">
           <li><strong>One line per session.</strong> A colored state dot and the agent's activity, with unread emphasis.</li>
-          <li><strong>A real queue.</strong> Waiting, unread, and failed sessions collect in Attention above the tree; opening one marks it read.</li>
+          <li><strong>A real queue.</strong> Waiting, unread, and failed sessions collect in Attention above the tree; on the phone, needs-you items appear as actionable cards.</li>
           <li><strong>Advisory by design.</strong> Activity never changes process state, and a host restart resets it instead of showing stale work.</li>
         </ul>
         <div class="actions">
@@ -156,7 +213,7 @@
           <p>
             Stage, inspect, and commit the change yourself. iCode never commits,
             merges, or pushes on your behalf; a diff is reviewed in the checkout
-            where the agent made it.
+            where the agent made it. The mobile shell is deliberately read-only.
           </p>
         </article>
         <article class="card">
@@ -164,10 +221,27 @@
           <h3>Your machine holds the state.</h3>
           <p>
             Projects, worktrees, and sessions live in SQLite on each host. There
-            is no telemetry and no hosted service; model traffic belongs to the
-            harness you chose.
+            is no telemetry, no hosted service, and no mobile relay; model
+            traffic belongs to the harness you chose.
           </p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Also from iCode</p>
+      <h2>Say it. Dive does it.</h2>
+      <p class="lede">
+        <a href="https://github.com/icodehq/icode-dive" rel="noopener">iCode Dive</a>
+        is the open-source, voice-first computer-use harness: one voice for
+        desktop actions and your coding agents, with a dry-run/review/auto policy
+        engine, local audit, and replay.
+      </p>
+      <div class="actions">
+        <a class="button" href="https://github.com/icodehq/icode-dive" rel="noopener">View iCode Dive on GitHub</a>
+        <a class="button" href="https://icodehq.github.io/icode-dive/" rel="noopener">Dive website</a>
       </div>
     </div>
   </section>
@@ -177,11 +251,13 @@
       <h2>Start with the surface that fits.</h2>
       <p class="lede">
         Use Workbench when you want your agents, your machines, and your review
-        in one place. Use Agent when you want one focused session in the
-        terminal. Neither takes the judgment away from you.
+        in one place. Use Mobile when you step away and still need the attention
+        queue and approvals. Use Agent when you want one focused session in the
+        terminal. None of them takes the judgment away from you.
       </p>
       <div class="actions">
         <a class="button button-primary" href="./workbench/#install">Get iCode Workbench</a>
+        <a class="button" href="/mobile/">Explore iCode Mobile</a>
         <a class="button" href="./get-started/">Install iCode Agent</a>
       </div>
     </div>

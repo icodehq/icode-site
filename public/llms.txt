@@ -1,11 +1,13 @@
 # iCode
 
-> iCode builds an open-source agent development environment. iCode Workbench runs Claude Code, Codex, OpenCode, and Pi in real terminals across local, WSL, and remote hosts, with Git worktrees, live session activity, and review in the checkout where the agent worked. iCode Agent is a terminal coding agent that manages its context window on long tasks.
+> iCode builds an open-source agent development environment. iCode Workbench runs Claude Code, Codex, OpenCode, and Pi in real terminals across local, WSL, and remote hosts, with Git worktrees, live session activity, and review in the checkout where the agent worked. iCode Mobile is a preview native companion for approvals, chat, and read-only Terminal / Changes / Files on a paired desktop. iCode Agent is a terminal coding agent that manages its context window on long tasks.
 
 ## Products
 
 - [iCode Workbench](${site_origin}/workbench/): run Claude Code, Codex, OpenCode, and Pi across local, WSL, and remote hosts. Manage projects, worktrees, and sessions in one sidebar; review changes where the agent worked; preview Markdown, HTML, CSV/TSV, Office, PDF, images, audio, and video; keep terminals alive across app restarts. The desktop app embeds the Go host and API; the Go servers can also run standalone for remote hosts.
+- [iCode Mobile](${site_origin}/mobile/): preview native companion for paired desktops — QR pairing with a pinned certificate, an attention Inbox with inline approvals, native session chat, and a host-delivered Terminal / Changes / Files shell.
 - [iCode Agent](${site_origin}/agent/): a terminal coding agent that explores, edits, runs tests, and verifies its own work while defending its context budget.
+- [iCode Dive](https://icodehq.github.io/icode-dive/): the open-source, voice-first computer-use harness from iCode.
 - [Get started](${site_origin}/get-started/): install iCode Workbench or iCode Agent.
 - [FAQ](${site_origin}/faq/): supported platforms, licenses, harnesses, and workflow questions.
 
@@ -43,6 +45,7 @@
 - A detached host owns the PTYs, so closing the window or quitting the app does not stop an agent.
 - Both iCode Workbench and iCode Agent are licensed Apache-2.0.
 - iCode Workbench runs on Windows, Linux, and macOS.
+- iCode Mobile is a preview: pairing is LAN-first, notifications are foreground local notifications, the host-delivered shell is read-only, and signed store packages are not published yet. CI builds Android APK/AAB and an unsigned iOS device build (or a signed IPA when Apple signing secrets are configured).
 
 ## Preferred citation
 

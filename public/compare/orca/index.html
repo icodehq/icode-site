@@ -29,15 +29,16 @@
         Orca is the broader agent IDE: chat and terminal, an embedded browser,
         Slack, Linear, and GitHub bots, remote servers, and native mobile
         companions. Workbench is narrower: a host tree, real harness terminals,
-        Git worktrees, review in the checkout, and a desktop app. It does not
-        try to be the assistant that decides the work.
+        Git worktrees, review in the checkout, a desktop app, and a preview
+        mobile companion. It does not try to be the assistant that decides the
+        work.
       </p>
       <div class="actions">
         <a class="button button-primary" href="/workbench/">Explore iCode Workbench</a>
         <a class="button" href="/guides/parallel-agents/">Read the parallel-agents guide</a>
       </div>
       <p class="muted">
-        Workbench details verified 2026-12-09 against the 0.48 release. Orca
+        Workbench details verified 2026-12-19 against the 0.80 release. Orca
         details were last verified 2026-11-23 against
         <a href="https://orca.dev/" rel="noopener">orca.dev</a> and
         <a href="https://github.com/stablyai/orca" rel="noopener">the Orca repository</a>.
@@ -214,7 +215,7 @@
             </tr>
             <tr>
               <th>Browser access</th>
-              <td>Desktop app only; no browser client</td>
+              <td>Desktop app plus a preview native mobile companion; no browser client</td>
               <td>Not listed as a browser workbench; native mobile companion apps are</td>
             </tr>
             <tr>
@@ -243,8 +244,13 @@
               <td>Remote Orca Servers (beta), SSH worktrees, experimental cloud VMs</td>
             </tr>
             <tr>
+              <th>Mobile</th>
+              <td>A preview native Expo companion: attention Inbox, inline approvals, chat, and a read-only Terminal / Changes / Files shell; LAN-first</td>
+              <td>Native mobile companion apps (beta)</td>
+            </tr>
+            <tr>
               <th>Browser / Design Mode</th>
-              <td>Not a feature of the workbench</td>
+              <td>HTML previews open in a sandboxed frame with Design Mode annotations; not a general embedded browser</td>
               <td>Embedded Chromium; click an element to send its HTML/CSS and screenshot to an agent</td>
             </tr>
             <tr>
@@ -266,7 +272,7 @@
         </table>
       </div>
       <p class="muted">
-        Workbench details as of 2026-12-09; Orca details as of 2026-11-23. Orca
+        Workbench details as of 2026-12-19; Orca details as of 2026-11-23. Orca
         claims come from orca.dev and its public repository; Workbench claims come
         from the product documentation.
       </p>
@@ -280,7 +286,7 @@
         If any of these decide your workflow, Orca is the stronger choice today:
       </p>
       <ul class="feature-list">
-        <li><strong>Native mobile apps.</strong> Orca ships beta iOS and Android companions. Workbench is desktop-only and has no native mobile app.</li>
+        <li><strong>Native mobile maturity.</strong> Orca's iOS and Android companions are more mature today. Workbench has a preview mobile companion with an attention Inbox, approvals, chat, and a read-only workbench shell, but pairing is LAN-first and there is no remote relay yet.</li>
         <li><strong>SSH worktrees and cloud VMs.</strong> Orca supports SSH worktrees and experimental cloud VMs; Workbench reaches remote machines by enrolling an <code>icodelet</code> host.</li>
         <li><strong>Browser and Design Mode.</strong> Orca embeds Chromium and can send a clicked element's HTML/CSS and screenshot to an agent. Workbench does not have that surface.</li>
         <li><strong>Slack and Linear bots.</strong> Orca can take work from Slack, Linear, and GitHub. Workbench has no bot integration.</li>
@@ -372,7 +378,7 @@
       </details>
       <details>
         <summary><strong>Is iCode Workbench a drop-in Orca replacement?</strong></summary>
-        <p>No. Orca is broader: native mobile apps, Design Mode, SSH worktrees, cloud VMs, and Slack/Linear/GitHub bots. Workbench is narrower: four harnesses, a host tree, worktrees, and review. If you need Orca's extra surfaces, use Orca.</p>
+        <p>No. Orca is broader: more mature native mobile apps, Design Mode, SSH worktrees, cloud VMs, and Slack/Linear/GitHub bots. Workbench is narrower: four harnesses, a host tree, worktrees, review, and a preview mobile companion. If you need Orca's extra surfaces, use Orca.</p>
       </details>
       <details>
         <summary><strong>Can I use both?</strong></summary>
@@ -400,7 +406,7 @@
         iCode Workbench is our product. We compared public documentation and the
         products' documented behavior. Orca claims link to orca.dev and its
         public repository; Workbench claims come from the product documentation.
-        Workbench was re-verified on 2026-12-09; Orca details remain from
+        Workbench was re-verified on 2026-12-19; Orca details remain from
         2026-11-23. We update this page when either product ships a major change.
       </p>
     </div>

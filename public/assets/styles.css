@@ -523,3 +523,33 @@ details p { margin: 0.7rem 0 0; color: var(--muted); }
   .section { padding: 2.75rem 0; }
   .site-footer-inner { padding-bottom: 2rem; }
 }
+
+/* Mobile screenshots ------------------------------------------------------ */
+
+.phone-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+  justify-items: center;
+}
+.phone-shot { width: 100%; max-width: 250px; margin: 0; }
+.phone-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--soft);
+  box-shadow: var(--shadow);
+}
+.phone-shot figcaption {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+@media (max-width: 480px) {
+  .phone-row { grid-template-columns: minmax(0, 1fr); }
+  .phone-shot { max-width: 230px; }
+}

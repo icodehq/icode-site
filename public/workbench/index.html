@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>iCode Workbench — run a fleet of agents. Keep the judgment.</title>
-  <meta name="description" content="iCode Workbench is the open-source agent development environment for Claude Code, Codex, OpenCode, and Pi. Local, WSL, and remote hosts in one workbench, with worktrees, real terminals, and review in place." />
+  <meta name="description" content="Open-source, cross-platform agent environment for Claude Code, Codex, OpenCode, and Pi: Windows, Linux, macOS; WSL and remote hosts, worktrees, review." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../assets/styles.css" />
@@ -17,22 +17,25 @@
 <main>
   <section class="hero">
     <div class="container">
-      <p class="eyebrow">iCode Workbench · Open-source agent development environment</p>
-      <h1>A control room for a fleet of CLI agents.</h1>
+      <p class="eyebrow">iCode Workbench · Cross-platform open-source agent development environment</p>
+      <h1>Run a fleet of agents. Keep the judgment.</h1>
       <p class="lede">
-        iCode Workbench runs Claude Code, Codex, OpenCode, and Pi in real
-        terminals across local, WSL, and remote hosts. Projects expand into Git
+        iCode Workbench is a cross-platform agent development environment: it
+        runs Claude Code, Codex, OpenCode, and Pi in real terminals across
+        Windows, Linux, and macOS — local, WSL, and remote hosts. Projects expand into Git
         worktrees; each worktree opens as a workspace with terminals, files, and
         diffs; and the persistent inspector keeps Changes, Files, and History
         beside the work. The agent keeps its TUI, credentials, and permission
-        prompts. You keep the review.
+        prompts. You keep the review. The preview mobile companion extends the
+        same attention and review surfaces to your phone.
       </p>
       <div class="actions">
         <a class="button button-primary" href="#workbench">Explore the workbench</a>
         <a class="button" href="https://github.com/icodehq/icode-workbench/releases/latest" rel="noopener">Download the latest release</a>
         <a class="button" href="https://github.com/icodehq/icode-workbench" rel="noopener">View on GitHub</a>
+        <a class="button" href="/mobile/">iCode Mobile</a>
       </div>
-      <p class="hero-note">Pre-1.0 · Windows x64 · Linux x64 (WSL2/WSLg) · macOS x64 / arm64</p>
+      <p class="hero-note">Pre-1.0 · Desktop: Windows x64 · Linux x64 (WSL2/WSLg) · macOS x64 / arm64 · Mobile preview: Android, iOS</p>
 
       <figure class="product-shot hero-shot">
         <picture>
@@ -136,6 +139,17 @@
           </p>
         </article>
         <article class="card">
+          <span class="tag">Attention</span>
+          <h3>Status from the harness, not the screen.</h3>
+          <p>
+            Claude Code hooks, OpenCode's managed TUI plugin, and native OSC 7501
+            status from Codex and Pi feed one status line per session. Working,
+            needs you, needs permission, needs an answer, finished, stopped, and
+            failed are reported without scraping the terminal — and the same
+            rules power the mobile Inbox.
+          </p>
+        </article>
+        <article class="card">
           <span class="tag">Providers</span>
           <h3>The machine's login, or your own endpoint.</h3>
           <p>
@@ -152,10 +166,48 @@
           <p>
             The desktop app embeds the host and API. The same Go servers can
             run standalone for remote machines, so local, WSL, and remote hosts
-            share one durable state. Review, merge, and push remain human
-            decisions.
+            share one durable state. Every client — desktop or phone — goes
+            through the same API. Review, merge, and push remain human decisions.
           </p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mobile">
+    <div class="container-wide">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Mobile companion · Preview</p>
+          <h2>The same attention, in your pocket.</h2>
+          <p>
+            iCode Mobile pairs with your desktop by QR over a certificate-pinned
+            connection. Its Inbox mirrors the desktop's attention rules across
+            paired desktops; permission and question cards can be answered
+            inline; native session chat carries streaming, queue, stop, and
+            attachments; and Terminal, Changes, and Files open in a
+            host-delivered workbench shell.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Pinned transport.</strong> An Ed25519 device key proves the phone and the desktop certificate is pinned for HTTPS and WebSockets.</li>
+            <li><strong>Scoped by default.</strong> Device tokens reach only the mobile <code>/m/v1</code> gateway; the mobile listener is off by default and never mounts admin routes.</li>
+            <li><strong>Read-only shell.</strong> Changes, Files, and Terminal are served by the host as one versioned bundle, bridged through a native read-only allowlist and a session-scoped terminal socket.</li>
+          </ul>
+          <div class="actions">
+            <a class="button button-primary" href="/mobile/">Explore iCode Mobile</a>
+            <a class="button" href="https://github.com/icodehq/icode-workbench/blob/master/mobile/README.md" rel="noopener">Mobile README</a>
+          </div>
+        </div>
+        <div class="phone-row">
+          <figure class="phone-shot">
+            <img src="../assets/mobile/inbox.png" width="780" height="1688" loading="lazy" decoding="async" alt="iCode Mobile preview: the Inbox with needs-you-now cards, Working now, and Done rows" />
+            <figcaption>Inbox: live attention across paired desktops.</figcaption>
+          </figure>
+          <figure class="phone-shot">
+            <img src="../assets/mobile/session.png" width="780" height="1688" loading="lazy" decoding="async" alt="iCode Mobile preview: a session chat with an inline approval card for running the checkout tests" />
+            <figcaption>Session: inline approval inside native chat.</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -176,7 +228,9 @@
         <p>
           The Attention list above the tree collects waiting, unread, and failed
           sessions across projects. Opening a session marks it read; a failed or
-          unexpected exit can be acknowledged and dismissed.
+          unexpected exit can be acknowledged and dismissed. The mobile Inbox
+          uses the same vocabulary and turns permission and question waits into
+          inline actions.
         </p>
       </div>
       <div>
@@ -240,15 +294,18 @@
       <p class="eyebrow">Availability</p>
       <h2>Available now, before 1.0.</h2>
       <p>
-        iCode Workbench is pre-1.0 and ships as an unsigned build. CI produces
-        Linux x64, Windows x64, and macOS x64 / arm64 packages for every tagged
-        release, and the installers are published on GitHub Releases. Windows
-        SmartScreen and macOS Gatekeeper warn on first launch; on macOS,
-        right-click the app and choose <strong>Open</strong>. The source is public
-        under Apache-2.0.
+        iCode Workbench is pre-1.0. CI produces Linux x64, Windows x64, and
+        macOS x64 / arm64 packages for every tagged release, and the installers
+        are published on GitHub Releases. Unsigned builds warn on first launch;
+        on macOS, right-click the app and choose <strong>Open</strong>. The
+        source is public under Apache-2.0. The preview mobile companion ships
+        as CI artifacts: an Android APK/AAB (debug-signed until release signing
+        secrets are configured) and an unsigned iOS device build, or a signed
+        IPA when Apple signing secrets are configured.
       </p>
       <div class="actions">
         <a class="button button-primary" href="https://github.com/icodehq/icode-workbench/releases/latest" rel="noopener">Download the latest release</a>
+        <a class="button" href="/mobile/">iCode Mobile preview</a>
       </div>
       <p>
         <strong>Build from source.</strong> Requirements: Node 24.x (the
@@ -280,7 +337,8 @@ node desktop/scripts/package.cjs --platform linux --arch x64</pre></div>
         Packaging details and platform notes are in the
         <a href="https://github.com/icodehq/icode-workbench#readme" rel="noopener">repository README</a>.
         For the publicly available terminal agent, see
-        <a href="../agent/">iCode Agent</a>.
+        <a href="../agent/">iCode Agent</a>; for the voice-first computer-use
+        harness, see <a href="https://github.com/icodehq/icode-dive" rel="noopener">iCode Dive</a>.
       </p>
     </div>
   </section>
@@ -291,14 +349,16 @@ node desktop/scripts/package.cjs --platform linux --arch x64</pre></div>
         <p><strong>Current limits, deliberately stated.</strong></p>
         <ul class="feature-list">
           <li>Four harnesses are first-class: Claude Code, Codex, OpenCode, and Pi. Activity detail varies by harness; rows without activity show lifecycle state only.</li>
-          <li>iCode does not send OS notifications. Waiting and unread sessions appear in the in-app Attention list and session rows.</li>
           <li>Activity is advisory and resets to <code>unknown</code> when the host restarts.</li>
+          <li>iCode Mobile is a preview: pairing is LAN-first, notifications are foreground local notifications, there is no remote relay or remote push, and Android artifacts are debug-signed until release signing secrets are configured. iOS builds are unsigned device apps until Apple signing secrets are set.</li>
+          <li>The host-delivered mobile shell is read-only (Terminal, Changes, and Files); stage, commit, discard, and edit actions are not available yet.</li>
           <li>Source Control is worktree-scoped; it does not manage stashes, tags, submodules, or arbitrary branch checkouts.</li>
-          <li>The desktop app is the only UI client today; <code>icode-api</code> is a headless API and a native mobile app is not available yet.</li>
+          <li>The desktop app and mobile companion are the UI clients; <code>icode-api</code> is a headless API. The old browser Web client was removed in 0.78.0.</li>
         </ul>
       </div>
       <div class="actions">
-        <a class="button button-primary" href="../agent/">Prefer the terminal? Meet iCode Agent</a>
+        <a class="button button-primary" href="/mobile/">Meet iCode Mobile</a>
+        <a class="button" href="../agent/">Prefer the terminal? Meet iCode Agent</a>
         <a class="button" href="../about/">About iCode</a>
       </div>
     </div>

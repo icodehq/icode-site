@@ -1,9 +1,11 @@
 # iCode website
 
-Static marketing site for iCode and its two products:
+Static marketing site for iCode and its products:
 
 - **iCode Workbench** — the open-source agent development environment for a fleet of CLI agents.
+- **iCode Mobile** *(preview)* — the native Expo companion for approvals, chat, and the read-only workbench shell.
 - **iCode Agent** — the terminal coding agent.
+- **iCode Dive** — linked to its separate site as another iCode product.
 
 Framework-free, by design: authored HTML in `public/`, shared regions injected
 from `templates/`, translations in `i18n/`, output generated into `_site/`. No
@@ -18,8 +20,9 @@ under their language code (`/zh-CN/`, `/ja/`, …) with localized metadata,
 
 ```
 public/                 authored source
-  index.html            home (umbrella hero, products, Mira, principles)
+  index.html            home (umbrella hero, products, mobile preview, principles)
   workbench/            iCode Workbench product page, availability, and build notes
+  mobile/               iCode Mobile preview product page (English-only route)
   agent/                iCode Agent product page (context, demo, workflows)
   get-started/          install iCode Agent, model setup, first run
   first-investigation/  a guided first Agent task
@@ -27,7 +30,7 @@ public/                 authored source
   blog/                 index + "The context window is a budget"
   faq/                  Agent objection-handling Q&A
   about/                company and product overview
-  assets/               styles, theme/main/demo JS, logo, Workbench screenshots
+  assets/               styles, theme/main/demo JS, logo, Workbench and mobile screenshots
 templates/              shared header/footer partials
 i18n/                   locale list, English source catalog and translations
 scripts/site.py         build / check / serve / extract
@@ -48,6 +51,7 @@ vercel.json             Vercel config (framework: null, output: _site)
   not a recorded run.
 - **Workbench screenshots are real UI captures.** They show the app, not a mockup.
   Keep their captions tied to what is visible. The product pages use 0.48 captures from a demo repository.
+- **Mobile screenshots are real web-preview captures** of the Expo app with the in-memory demo desktop. Captions and pages state that mobile is a preview: LAN-first pairing, foreground local notifications, read-only shell, CI artifacts only (Android debug-signed until secrets are configured; iOS unsigned device build unless Apple secrets are configured).
 - **Workbench is pre-1.0.** Its source is public under Apache-2.0.
   Unsigned installers are published on GitHub Releases; public pages point to
   the Releases page and the build-from-source path, and state the expected

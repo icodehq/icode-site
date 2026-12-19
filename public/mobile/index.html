@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iCode Mobile — approvals in your pocket (preview)</title>
+  <meta name="description" content="iCode Mobile preview for Android and iOS: pair by QR, follow the attention Inbox, answer approvals inline, chat, and open Terminal, Changes, and Files." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <script src="../assets/theme.js"></script>
+</head>
+<body>
+<!-- BEGIN:site-header -->
+<!-- END:site-header -->
+
+<main>
+  <section class="hero">
+    <div class="container-wide split">
+      <div>
+        <p class="eyebrow">iCode Mobile · Preview</p>
+        <h1>The attention queue, in your pocket.</h1>
+        <p class="lede">
+          iCode Mobile is a native Expo companion for paired iCode Workbench
+          desktops. It carries the same attention rules into an Inbox, lets you
+          answer permission requests and questions inline, opens native session
+          chat, and serves Terminal, Changes, and Files through a
+          host-delivered workbench shell — all over a certificate-pinned
+          connection.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="https://github.com/icodehq/icode-workbench/releases/latest" rel="noopener">Get the latest release</a>
+          <a class="button" href="https://github.com/icodehq/icode-workbench/blob/master/mobile/README.md" rel="noopener">Mobile README</a>
+          <a class="button" href="../workbench/">iCode Workbench</a>
+        </div>
+        <p class="hero-note">Preview · Cross-platform: Android and iOS · Android APK/AAB CI artifacts · Unsigned iOS device build · LAN-first, no remote relay yet</p>
+      </div>
+      <div class="phone-row">
+        <figure class="phone-shot">
+          <img src="../assets/mobile/inbox.png" width="780" height="1688" fetchpriority="high" decoding="async" alt="iCode Mobile preview: the Inbox with needs-you-now cards, Working now, and Done rows" />
+          <figcaption>Inbox: live attention across paired desktops, with inline Deny/Allow and question choices.</figcaption>
+        </figure>
+        <figure class="phone-shot">
+          <img src="../assets/mobile/session.png" width="780" height="1688" loading="lazy" decoding="async" alt="iCode Mobile preview: a session chat with an inline approval card for running the checkout tests" />
+          <figcaption>Session: a native chat transcript with an inline approval and a two-row composer.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-wide">
+      <p class="eyebrow">Pairing</p>
+      <h2>Pair once with a pinned key.</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Desktop</span>
+          <h3>Settings → Mobile.</h3>
+          <p>
+            Mobile access is off by default. Enabling it starts a separate TLS
+            mobile listener inside <code>icode-api</code>, shows one-time QR
+            pairing and LAN endpoints, and lets you rename or revoke paired
+            devices. The admin API remains loopback-only and is never mounted on
+            the mobile listener.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">Phone</span>
+          <h3>Scan, prove, pin.</h3>
+          <p>
+            The phone scans the QR code, signs the single-use pairing ticket
+            with an Ed25519 device key, verifies the desktop's certificate
+            fingerprint, and stores the scoped device token in Keychain or
+            Android Keystore. Every later HTTPS request and WebSocket is pinned
+            to that certificate.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">Access</span>
+          <h3>Scoped to the mobile gateway.</h3>
+          <p>
+            Device tokens work only against the <code>/m/v1</code> session and
+            read-only workbench routes. Revoking a device invalidates its token
+            immediately.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-wide">
+      <p class="eyebrow">Inbox and chat</p>
+      <h2>Answer what needs you, then keep the context.</h2>
+      <div class="split">
+        <div>
+          <h3>Inbox</h3>
+          <p>
+            The Inbox aggregates live attention across every paired desktop with
+            the same rules as the desktop app: needs permission or answer,
+            working, finished, failed, and dismissible terminal exits. Permission
+            cards offer Deny and Allow once; question cards show the choices in
+            place, including recommended options. Working now and Done stay
+            compact, and terminal attention can be dismissed with a swipe.
+          </p>
+        </div>
+        <div>
+          <h3>Native session chat</h3>
+          <p>
+            Sessions open a native chat transcript with streaming replies,
+            collapsible reasoning and tool/file rows, inline request cards, and a
+            two-row composer with a harness chip, <code>@</code> file mentions,
+            and <code>/</code> commands. Queue a follow-up, steer it, send it
+            now, stop the active turn, or attach photos and files.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-wide">
+      <p class="eyebrow">Host-delivered shell</p>
+      <h2>Terminal, Changes, and Files from the host.</h2>
+      <p class="lede container-lede">
+        The Session screen adds Terminal and Changes tabs beside Chat. A
+        versioned, single-file workbench shell is served by the desktop at
+        <code>GET /m/v1/shell</code> and rendered in a hardened WebView (or a
+        sandboxed iframe in the web preview). The shell has no network origin of
+        its own: its <code>fetch</code> and <code>WebSocket</code> calls bridge
+        back through the pinned transport and a native allowlist.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Terminal</span>
+          <h3>The same terminal pane.</h3>
+          <p>
+            Terminal reuses the shared workbench terminal component with an
+            attach snapshot and live stream, plus a native key rail for Esc, Tab,
+            Ctrl+C, symbols, arrows, and Enter. Input follows the same lease
+            rules as desktop clients.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">Changes</span>
+          <h3>Read-only status and diffs.</h3>
+          <p>
+            Changes shows the worktree branch, staged and unstaged files,
+            untracked files, and unified diffs with line numbers. The bridge
+            allowlist only exposes read-only git routes scoped to the configured
+            worktree.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">Files</span>
+          <h3>Browse and preview.</h3>
+          <p>
+            Files navigates the worktree, reads text files with line numbers,
+            and previews images. Nothing in the mobile shell mutates files,
+            stages changes, or commits; those remain desktop decisions.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Privacy and security</p>
+      <h2>Your desktop is the server.</h2>
+      <p>
+        There is no iCode cloud, account service, telemetry, or mobile relay in
+        the data path. The phone talks directly to the paired desktop's mobile
+        listener. Session, worktree, and workspace data leaves the phone only
+        for the screen you opened; model traffic stays between the harness and
+        the endpoint you configured.
+      </p>
+      <ul class="feature-list">
+        <li><strong>Off by default.</strong> The mobile listener starts only when you enable Settings → Mobile.</li>
+        <li><strong>Pinned by default.</strong> Certificate pinning covers HTTPS requests and WebSockets; pairing tickets are single-use and short-lived.</li>
+        <li><strong>Read-only shell allowlist.</strong> The mobile shell can request only files, previews, file-index, git status/diff/log/blame/revision, and the active session's terminal socket.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Preview status</p>
+      <h2>What works today, and what does not.</h2>
+      <div class="notice">
+        <p><strong>Preview limits, deliberately stated.</strong></p>
+        <ul class="feature-list">
+          <li>Pairing is LAN-first. There is no remote relay yet, and notifications are foreground local notifications (no remote push).</li>
+          <li>CI builds an Android APK/AAB and an unsigned iOS device build. Android packages are debug-signed until <code>ANDROID_KEYSTORE_*</code> secrets are configured; a signed iOS IPA needs <code>IOS_CERTIFICATE_*</code>, <code>IOS_PROVISIONING_PROFILE_*</code>, and <code>IOS_TEAM_ID</code>. No app-store packages are published yet.</li>
+          <li>The host-delivered shell is read-only: Terminal, Changes, and Files. Stage, commit, discard, and edit actions are not available yet.</li>
+          <li>Native pairing and pinned WebSockets require a native development or CI build; the browser web preview uses an in-memory demo desktop.</li>
+          <li>Physical-device validation is ongoing. Use normal care with real repositories.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Build and try</p>
+      <h2>Run the companion from source.</h2>
+      <div class="code-block" data-copy><pre>cd mobile
+pnpm install --frozen-lockfile
+pnpm typecheck && pnpm test
+pnpm web          # React Native Web preview with the demo desktop
+pnpm ios          # native development build (macOS + Xcode)
+pnpm android      # native development build (Android SDK)</pre></div>
+      <p class="muted">
+        See the <a href="https://github.com/icodehq/icode-workbench/blob/master/mobile/README.md" rel="noopener">mobile README</a>
+        for pairing details, release-signing secrets, and the host-delivered shell build command.
+        Read the <a href="../workbench/">Workbench page</a> for the desktop product, or
+        <a href="https://github.com/icodehq/icode-workbench/releases" rel="noopener">browse releases</a>.
+      </p>
+      <div class="actions">
+        <a class="button button-primary" href="../workbench/#install">Get iCode Workbench</a>
+        <a class="button" href="https://github.com/icodehq/icode-workbench" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- BEGIN:site-footer -->
+<!-- END:site-footer -->
+<script src="../assets/main.js"></script>
+</body>
+</html>
